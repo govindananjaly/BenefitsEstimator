@@ -1,0 +1,45 @@
+﻿(*CreatedBy: Anjaly     CreatedOn: 13-Jul-2026
+PeerReviewedBy:          PeerReviewedOn:
+Description: This handler helps to enter into the search bar
+Pre-Conditions: 
+EditedBy:       EditedOn: 
+Usage: Run "BE_Admin/CrewDetails/Search".inputToSearchBar "Mark","FIRST NAME" *)
+
+"BE_Admin/SummaryStats/Search".inputToSearchBar "Anjaly","FIRST NAME"
+
+"BE_Admin/SummaryStats/Search".inputToSearchBar "1000047","EMPLOYEE #"
+to inputToSearchBar input,fieldname
+	Try
+		set the SearchRectangle to "Utility/UtilityScritps".ScreenPart("TopHalf")
+		Click ImageLocation(text:"Summary Stats Published")+[0,80]
+		typeText input
+		set the SearchRectangle to empty
+		"Utility/UtilityScritps".SetCaptureScreenPath "Entered value into the search bar",Global TestCaseName
+		put ImageRectangle(text:"STORE#", waitFor:60,ignoreSpaces:"yes")+[-10,-10,1200,60] into firstRow
+		put ImageRectangle(text:fieldname, waitFor:60,ignoreSpaces:"yes",SearchRectangle:firstRow)+[-10,45,40,55] into fNameRectFirst
+		put ReadText(fNameRectFirst) into fNameText
+		if fNameText is input then
+			LogSuccess input && " validation done for "&&fieldname
+		Else 
+			Assert that [ImageFound(text:"No records match your search", waitFor:60)]
+			LogSuccess "No records match your search validation done for "&&fieldname
+			set the SearchRectangle to "Utility/UtilityScritps".ScreenPart("TopHalf")
+			Click ImageLocation(text:"Summary Stats Published")+[0,80]
+			TypeText controlKey,a
+			typeText controlKey,backspace
+			Assert that ImageFound(text:"STORE#", waitFor:60)
+			LogSuccess input && " validation done for "&&fieldname
+			
+		end if
+		"Utility/UtilityScritps".SetCaptureScreenPath "Search Validation Passed",Global TestCaseName
+	Catch theException
+		"Utility/UtilityScritps".SetCaptureScreenPath "Not able to enter in the search bar",Global TestCaseName
+		throw theException — re-throw the exception (if desired)
+	End try
+end inputToSearchBar
+
+
+
+
+
+

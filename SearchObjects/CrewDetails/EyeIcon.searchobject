@@ -1,0 +1,48 @@
+{
+	"originalcapturelocation": [
+		1776,
+		506,
+		24,
+		24
+	],
+	"lastmodifieddate": 1782733017.763,
+	"createddate": 1782733017.763,
+	"name": "CrewDetails/EyeIcon",
+	"lastfounddate": 1785219130.8509998,
+	"ocrcapturestring": "<°>",
+	"lastfoundlocation": [
+		1775,
+		507,
+		24,
+		24
+	],
+	"testlocationdata": [
+		{
+				"connectionportnum": 3389,
+				"properties": {
+					"CropRectangle": "[0,0,0,0]",
+					"Rotate": 0,
+					"Scale": "    1",
+					"HotSpot": "[5,23]",
+					"Tolerance": "_45",
+					"Discrepancy": "_0",
+					"SearchType": "Tolerant of Background"
+				},
+				"sutinfo": {
+					"type": "Unknown RDP"
+				},
+				"name": "CrewDetails/EyeIcon.png",
+				"connectionname": "10.232.97.70",
+				"type": 1,
+				"connectionserverid": "10.232.97.70",
+				"capturerect": [
+					1776,
+					506,
+					24,
+					24
+				],
+				"connectiontype": "RDP",
+				"capturedocrtext": "<°>"
+			}
+	]
+}

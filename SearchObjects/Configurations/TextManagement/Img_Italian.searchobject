@@ -1,0 +1,48 @@
+{
+	"originalcapturelocation": [
+		380,
+		235,
+		12,
+		22
+	],
+	"lastmodifieddate": 1786003177.454,
+	"createddate": 1786003177.454,
+	"name": "Configurations/TextManagement/Img_Italian",
+	"lastfounddate": 1787037895.575,
+	"ocrcapturestring": "I",
+	"lastfoundlocation": [
+		380,
+		547,
+		12,
+		22
+	],
+	"testlocationdata": [
+		{
+				"connectionportnum": 3389,
+				"properties": {
+					"CropRectangle": "[0,0,0,0]",
+					"Rotate": 0,
+					"Scale": "    1",
+					"HotSpot": "[6,11]",
+					"Tolerance": "_45",
+					"Discrepancy": "_0",
+					"SearchType": "Tolerant of Background"
+				},
+				"sutinfo": {
+					"type": "Unknown RDP"
+				},
+				"name": "Configurations/TextManagement/Img_Italian.png",
+				"connectionname": "10.232.97.70",
+				"type": 1,
+				"connectionserverid": "10.232.97.70",
+				"capturerect": [
+					380,
+					235,
+					12,
+					22
+				],
+				"connectiontype": "RDP",
+				"capturedocrtext": "I"
+			}
+	]
+}

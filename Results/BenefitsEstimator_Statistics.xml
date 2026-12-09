@@ -1,0 +1,11 @@
+﻿<?xml version="1.0" encoding="UTF-8" ?>
+<statistics>
+ <script name="BE_Admin/CrewDetails/EligibilityDetails">
+  <LastStatus>Success</LastStatus>
+  <NumberOfRuns>1</NumberOfRuns>
+  <NumberOfFails>0</NumberOfFails>
+  <FirstRun>2026-06-30 09:38:58 +0000</FirstRun>
+  <LastRun>2026-06-30 09:38:58 +0000</LastRun>
+  <TotalTimeOnSuccess>0.183000</TotalTimeOnSuccess>
+ </script>
+</statistics>

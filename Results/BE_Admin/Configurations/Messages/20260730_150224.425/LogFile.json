@@ -1,0 +1,20 @@
+{
+	"entries": [
+		{
+				"message": "Running BE_Admin/Configurations/Messages.script",
+				"identifier": "START",
+				"timestamp": "2026-07-30 15:02:24.440 +0000"
+			},
+		{
+				"message": "(Duration:\"0.133\", Errors:\"0\", Exceptions:\"0\", StartTime:\"2026-07-30 15:02:24 +0000\", Successes:\"1\", TestCase:\"BE_Admin/Configurations/Messages.script\", Warnings:\"0\")",
+				"identifier": "EndTestCase",
+				"timestamp": "2026-07-30 15:02:24.578 +0000"
+			},
+		{
+				"message": "Execution Time 0:00:00 BE_Admin/Configurations/Messages.script",
+				"identifier": "ABORTED",
+				"timestamp": "2026-07-30 15:02:24.594 +0000"
+			}
+	],
+	"createdTimestamp": "2026-07-30 15:02:24.443 +0000"
+}

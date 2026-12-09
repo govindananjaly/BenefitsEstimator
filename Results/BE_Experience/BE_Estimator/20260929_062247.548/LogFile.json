@@ -1,0 +1,36 @@
+{
+	"entries": [
+		{
+				"message": "Running BE_Experience/BE_Estimator.script",
+				"identifier": "START",
+				"timestamp": "2026-09-29 06:22:47.566 +0000"
+			},
+		{
+				"handlerName": "on_validateestimatorpage",
+				"timestamp": "2026-09-29 06:22:47.749 +0000",
+				"message": "moved 6",
+				"scriptName": "BE_Experience/BE_Estimator.script",
+				"handlerLine": 18,
+				"identifier": "scrollwheeldown"
+			},
+		{
+				"handlerName": "on_validateestimatorpage",
+				"timestamp": "2026-09-29 06:22:50.546 +0000",
+				"message": "Searching For Image: OCR Error: Operation was aborted",
+				"scriptName": "BE_Experience/BE_Estimator.script",
+				"handlerLine": 19,
+				"identifier": "Exception"
+			},
+		{
+				"message": "(Duration:\"3.024\", Errors:\"1\", Exceptions:\"1\", StartTime:\"2026-09-29 06:22:47 +0000\", Successes:\"0\", TestCase:\"BE_Experience/BE_Estimator.script\", Warnings:\"0\")",
+				"identifier": "EndTestCase",
+				"timestamp": "2026-09-29 06:22:50.597 +0000"
+			},
+		{
+				"message": "Execution Time 0:00:03 BE_Experience/BE_Estimator.script",
+				"identifier": "ABORTED",
+				"timestamp": "2026-09-29 06:22:50.620 +0000"
+			}
+	],
+	"createdTimestamp": "2026-09-29 06:22:47.570 +0000"
+}

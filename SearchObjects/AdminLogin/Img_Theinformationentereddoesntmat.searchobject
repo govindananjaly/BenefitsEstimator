@@ -1,0 +1,48 @@
+{
+	"originalcapturelocation": [
+		742,
+		350,
+		422,
+		29
+	],
+	"lastmodifieddate": 1788776095.862,
+	"createddate": 1788776095.862,
+	"name": "AdminLogin/Img_Theinformationentereddoesntmat",
+	"lastfounddate": 1788777735.8299999,
+	"ocrcapturestring": "The information entered doesn't match our records. Please try again or contact Human Resources.",
+	"lastfoundlocation": [
+		742,
+		350,
+		422,
+		29
+	],
+	"testlocationdata": [
+		{
+				"connectionportnum": 3389,
+				"properties": {
+					"CropRectangle": "[0,0,0,0]",
+					"Rotate": 0,
+					"Scale": "    1",
+					"HotSpot": "[211,14]",
+					"Tolerance": "_65",
+					"Discrepancy": "_0",
+					"SearchType": "Smoothed for Text"
+				},
+				"sutinfo": {
+					"type": "Unknown RDP"
+				},
+				"name": "AdminLogin/Img_Theinformationentereddoesntmat.png",
+				"connectionname": "10.232.97.70",
+				"type": 1,
+				"connectionserverid": "10.232.97.70",
+				"capturerect": [
+					742,
+					350,
+					422,
+					29
+				],
+				"connectiontype": "RDP",
+				"capturedocrtext": "The information entered doesn't match our records. Please try again or contact Human Resources."
+			}
+	]
+}

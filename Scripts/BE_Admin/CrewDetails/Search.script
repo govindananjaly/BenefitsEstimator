@@ -1,0 +1,253 @@
+﻿(*CreatedBy: Arijit     CreatedOn: 13-Jul-2026
+PeerReviewedBy:          PeerReviewedOn:
+Description: This handler helps to enter into the search bar
+Pre-Conditions: 
+EditedBy:       EditedOn: 
+Usage: Run "BE_Admin/CrewDetails/Search".inputToSearchBar "ar" *)
+to inputToSearchBar input
+	Try
+		set the SearchRectangle to "Utility/UtilityScritps".ScreenPart("TopHalf")
+		Click ImageLocation(text:"Eligibility Details")+[0,70]
+		TypeText controlKey,a
+		typeText input
+		set the SearchRectangle to empty
+		"Utility/UtilityScritps".SetCaptureScreenPath "Entered value into the search bar",Global TestCaseName
+	Catch theException
+		"Utility/UtilityScritps".SetCaptureScreenPath "Not able to enter in the search bar",Global TestCaseName
+		throw theException — re-throw the exception (if desired)
+	End try
+end inputToSearchBar
+
+(*CreatedBy: Arijit     CreatedOn: 15-Jul-2026
+PeerReviewedBy:          PeerReviewedOn:
+Description: This handler helps to validate scope of the search criteria limits the active tab (Eligibility Details/Transitional Duty) and to validate valid search criterial for both the tabs (Eligibility Details/Transitional Duty)
+Pre-Conditions: 
+EditedBy:       EditedOn: 
+Usage: Run "BE_Admin/CrewDetails/Search".validateScope ED_Scope *)
+to validateScope typee
+	Try
+		if typee is "ED_scope" then
+			"BE_Admin/CrewDetails/Search".inputToSearchBar "ar"
+			wait 4
+			set the SearchRectangle to "Utility/UtilityScritps".ScreenPart("TopHalf")
+			"BE_Admin/CrewDetails/Pagination".switchTab "Transitional Duty"
+			"Utility/UtilityScritps".SetCaptureScreenPath "Switched to Transitional Duty Tab",Global TestCaseName
+			put ImageRectangle(text:"Eligibility Details", waitFor:20)+[0,50,150,80] into searchBarRect
+			put ReadText(searchBarRect) into inputTextTD
+			Assert that inputTextTD <> "ar"
+			"BE_Admin/CrewDetails/Pagination".switchTab "Eligibility Details"
+			"Utility/UtilityScritps".SetCaptureScreenPath "Switched toEligility Details Tab",Global TestCaseName
+			put ReadText(searchBarRect) into inputTextED
+			Assert that inputTextED is "ar"
+			"Utility/UtilityScritps".SetCaptureScreenPath "Search Applies to the Eligibility Details Tab Only",Global TestCaseName
+			set the SearchRectangle to empty
+		else if typee is "TD_scope" then
+			"BE_Admin/CrewDetails/Pagination".switchTab "Transitional Duty"
+			"Utility/UtilityScritps".SetCaptureScreenPath "Switched to Transitional Duty Tab",Global TestCaseName
+			"BE_Admin/CrewDetails/Search".inputToSearchBar "ar"
+			wait 4
+			set the SearchRectangle to "Utility/UtilityScritps".ScreenPart("TopHalf")
+			"BE_Admin/CrewDetails/Pagination".switchTab "Eligibility Details"
+			"Utility/UtilityScritps".SetCaptureScreenPath "Switched toEligibility Details Tab",Global TestCaseName
+			put ImageRectangle(text:"Eligibility Details", waitFor:20)+[0,50,150,80] into searchBarRect
+			put ReadText(searchBarRect) into inputTextED
+			Assert that inputTextED <> "ar"
+			"BE_Admin/CrewDetails/Pagination".switchTab "Transitional Duty"
+			"Utility/UtilityScritps".SetCaptureScreenPath "Switched to Transitional Duty Tab",Global TestCaseName
+			put ReadText(searchBarRect) into inputTextTD
+			Assert that inputTextTD is "ar"
+			"Utility/UtilityScritps".SetCaptureScreenPath "Search only scoped to Eligibility Details Tab",Global TestCaseName
+		else if typee is "ED_name" then
+			"BE_Admin/CrewDetails/Search".inputToSearchBar "ar"
+			wait 4
+			set the SearchRectangle to "Utility/UtilityScritps".ScreenPart("TopHalf")
+			put ImageRectangle(text:"STORE#", waitFor:20,ignoreSpaces:"yes")+[-10,-10,1200,60] into firstRow
+			put ImageRectangle(text:"FIRST NAME", waitFor:20,SearchRectangle:firstRow)+[-10,45,40,55] into fNameRectFirst
+			put ReadText(fNameRectFirst) into fNameText
+			put ImageRectangle(text:"LAST NAME", waitFor:20,SearchRectangle:firstRow)+[-10,45,40,55] into lNameRectFirst
+			put ReadText(lNameRectFirst) into lNameText
+			Assert that (fNameText contains "ar" or lNameText contains "ar") ," "&&fNameText&&lNameText
+			set the SearchRectangle to empty
+			repeat with i=0 to 8
+				set topp to 50+(50*i)
+				set bottomm to topp
+				put fNameRectFirst+[0,topp,0,bottomm] into fNameRect
+				put lNameRectFirst+[0,topp,0,bottomm] into lNameRect
+				put ReadText(fNameRect) into fNameText
+				put ReadText(lNameRect) into lNameText
+				if (fNameText is "" or lNameText is "") then
+					Exit repeat
+				end if
+				Assert that (fNameText contains "ar" or lNameText contains "ar") ,"Row number is:"&&i&&fNameText&&lNameText
+				
+			end repeat
+			"Utility/UtilityScritps".SetCaptureScreenPath "Search Result is according to the search input",Global TestCaseName
+		else if typee is "ED_number" then
+			"BE_Admin/CrewDetails/Search".inputToSearchBar "12"
+			wait 4
+			set the SearchRectangle to "Utility/UtilityScritps".ScreenPart("TopHalf")
+			put ImageRectangle(text:"STORE#", waitFor:20,ignoreSpaces:"yes")+[-10,-10,1200,60] into firstRow
+			put ImageRectangle(text:"FIRST NAME", waitFor:20,SearchRectangle:firstRow)+[-10,45,40,55] into fNameRectFirst
+			put ReadText(fNameRectFirst) into fNameText
+			put ImageRectangle(text:"LAST NAME", waitFor:20,SearchRectangle:firstRow)+[-10,45,40,55] into lNameRectFirst
+			put ReadText(lNameRectFirst) into lNameText
+			put ImageRectangle(text:"EMPLOYEE #", waitFor:20,SearchRectangle:firstRow)+[-10,45,40,55] into eNumberRectFirst
+			put ReadText(eNumberRectFirst) into eNumberText
+			Assert that (fNameText contains "12" or lNameText contains "12" or eNumberText contains "12")
+			set the SearchRectangle to empty
+			repeat with i=0 to 8
+				set topp to 50+(50*i)
+				set bottomm to topp
+				put fNameRectFirst+[0,topp,0,bottomm] into fNameRect
+				put lNameRectFirst+[0,topp,0,bottomm] into lNameRect
+				put eNumberRectFirst+[0,topp,0,bottomm] into eNumberRect
+				put ReadText(eNumberRect) into eNumberText
+				put ReadText(fNameRect) into fNameText
+				put ReadText(lNameRect) into lNameText
+				if (fNameText is "" or lNameText is "" or  eNumberText is "") then
+					Exit repeat
+				else if (fNameText matches pattern "^(?=.*[A-Za-z])(?=.*[0-9]).+$" or lNameText matches pattern "^(?=.*[A-Za-z])(?=.*[0-9]).+$" or eNumberText matches pattern "^(?=.*[A-Za-z])(?=.*[0-9]).+$")
+					log "inside alphanumaric"
+					doubleClick bottomLeft of fNameRect +[3,3]
+					typeText controlKey,c
+					put RemoteClipboard() into fNameText
+					doubleClick bottomLeft of lNameRect +[3,3]
+					typeText controlKey,c
+					put RemoteClipboard() into lNameText
+					doubleClick bottomLeft of eNumberRect +[3,3]
+					typeText controlKey,c
+					put RemoteClipboard() into eNumberText
+					
+				end if
+				Assert that (fNameText contains "12" or lNameText contains "12" or eNumberText contains "12") ,"Row number is:"&&i&&eNumberText&&fNameText&&lNameText
+			end repeat
+			"Utility/UtilityScritps".SetCaptureScreenPath "Search Result is according to the search input",Global TestCaseName
+		else if typee is "TD_name" then
+			"BE_Admin/CrewDetails/Search".inputToSearchBar "ar"
+			wait 4
+			set the SearchRectangle to "Utility/UtilityScritps".ScreenPart("TopHalf")
+			put ImageRectangle(text:"STORE#", waitFor:20,ignoreSpaces:"yes")+[-10,-10,1200,60] into firstRow
+			put ImageRectangle(text:"EMPLOYEE NAME", waitFor:20,SearchRectangle:firstRow)+[-10,45,40,55] into eNameRectFirst
+			put ReadText(eNameRectFirst) into eNameText
+			Assert that (eNameText contains "ar") ," "&&eNameText
+			set the SearchRectangle to empty
+			repeat with i=0 to 8
+				set topp to 45+(45*i)
+				set bottomm to topp
+				put eNameRectFirst+[0,topp,0,bottomm] into eNameRect
+				put ReadText(eNameRect) into eNameText
+				if eNameText is "" then
+					Exit repeat
+				end if
+				Assert that (eNameText contains "ar") ,"Row number is:"&&i&&eNameText
+			end repeat
+			"Utility/UtilityScritps".SetCaptureScreenPath "Search Result is according to the search input",Global TestCaseName
+		else if typee is "TD_number" then
+			"BE_Admin/CrewDetails/Search".inputToSearchBar "12"
+			wait 4
+			set the SearchRectangle to "Utility/UtilityScritps".ScreenPart("TopHalf")
+			put ImageRectangle(text:"STORE#", waitFor:20,ignoreSpaces:"yes")+[-10,-10,1200,60] into firstRow
+			put ImageRectangle(text:"EMPLOYEE NAME", waitFor:20,SearchRectangle:firstRow)+[-10,45,40,55] into eNameRectFirst
+			put ReadText(eNameRectFirst) into eNameText
+			
+			put ImageRectangle(text:"EMPLOYEE #", waitFor:20,SearchRectangle:firstRow)+[-10,40,40,55] into eNumberRectFirst
+			set the SearchRectangle to eNumberRectFirst
+			put ReadText(eNumberRectFirst) into eNumberText
+			Assert that (eNameText contains "12" or eNumberText contains "12") ," "&&eNameText&&eNameText
+			set the SearchRectangle to empty
+			repeat with i=0 to 8
+				set topp to 46+(46*i)
+				set bottomm to topp
+				
+				put eNameRectFirst+[0,topp,0,bottomm] into eNameRect
+				put ReadText(eNameRect) into eNameText
+				put eNumberRectFirst+[0,topp,0,bottomm] into eNumberRect
+				put ReadText(eNumberRect) into eNumberText
+				if (eNameText is "" or eNumberText is "") then
+					Exit repeat
+				else if (eNameText matches pattern "^(?=.*[A-Za-z])(?=.*[0-9]).+$" or eNumberText matches pattern "^(?=.*[A-Za-z])(?=.*[0-9]).+$")
+					log "inside alphanumaric"&&eNameText&&eNumberText
+					doubleClick bottomLeft of eNameRect +[3,3]
+					typeText controlKey,c
+					put RemoteClipboard() into eNameText
+					doubleClick bottomLeft of eNumberRect +[3,3]
+					typeText controlKey,c
+					put RemoteClipboard() into eNumberText
+				end if
+				Assert that (eNameText contains "12" or eNumberText contains "12") ,"Row number is:"&&i&&eNumberText&&eNameText
+				
+			end repeat
+			"Utility/UtilityScritps".SetCaptureScreenPath "Search Result is according to the search input",Global TestCaseName
+			
+		end if
+	Catch theException
+		"Utility/UtilityScritps".SetCaptureScreenPath "Search Result is NOT according to the search input.TC Failed !",Global TestCaseName
+		throw theException — re-throw the exception (if desired)
+	End try
+	
+end validateScope
+
+(*CreatedBy: Arijit     CreatedOn: 15-Jul-2026
+PeerReviewedBy:          PeerReviewedOn:
+Description: This handler helps to validate invalid search criterial for both the tabs (Eligibility Details/Transitional Duty)
+Pre-Conditions: 
+EditedBy:       EditedOn: 
+Usage: Run "BE_Admin/CrewDetails/Search".validateInvalidInput "invalid_input" *)
+to validateInvalidInput typee
+	Try
+		if typee is "invalid_input" then
+			"BE_Admin/CrewDetails/Search".inputToSearchBar "x@z"
+			wait 4
+			set the SearchRectangle to "Utility/UtilityScritps".ScreenPart("TopHalf")
+			put ImageRectangle(text:"STORE#", waitFor:20,ignoreSpaces:"yes")+[-10,30,1200,60] into errMsgRect
+			put ReadText(errMsgRect) into errMsgRectText
+			Assert that errMsgRectText is "No records match your search."
+			"Utility/UtilityScritps".SetCaptureScreenPath "No Result Found for the invalid search input",Global TestCaseName
+		else if typee is "invalid_input_spl" then
+			"BE_Admin/CrewDetails/Search".inputToSearchBar "!@#$%^&*("
+			wait 4
+			set the SearchRectangle to "Utility/UtilityScritps".ScreenPart("TopHalf")
+			put ImageRectangle(text:"STORE#", waitFor:20,ignoreSpaces:"yes")+[-10,30,1200,60] into errMsgRect
+			put ReadText(errMsgRect) into errMsgRectText
+			Assert that errMsgRectText is "No records match your search."
+			"Utility/UtilityScritps".SetCaptureScreenPath "No Result Found for the Special character search input",Global TestCaseName
+		else if typee is "invalid_input_emoji" then
+			"BE_Admin/CrewDetails/Search".inputToSearchBar "😀😀😀😀"
+			wait 4
+			set the SearchRectangle to "Utility/UtilityScritps".ScreenPart("TopHalf")
+			put ImageRectangle(text:"STORE#", waitFor:20,ignoreSpaces:"yes")+[-10,30,1200,60] into errMsgRect
+			put ReadText(errMsgRect) into errMsgRectText
+			Assert that errMsgRectText is "No records match your search."
+			"Utility/UtilityScritps".SetCaptureScreenPath "No Result Found for the emoji search input",Global TestCaseName
+		else if typee is "invalid_input_date" then
+			"BE_Admin/CrewDetails/Search".inputToSearchBar "01/01"
+			wait 4
+			set the SearchRectangle to "Utility/UtilityScritps".ScreenPart("TopHalf")
+			put ImageRectangle(text:"STORE#", waitFor:20,ignoreSpaces:"yes")+[-10,30,1200,60] into errMsgRect
+			put ReadText(errMsgRect) into errMsgRectText
+			Assert that errMsgRectText is "No records match your search."
+			"Utility/UtilityScritps".SetCaptureScreenPath "No Result Found for the date value search input",Global TestCaseName
+		else if typee is "invalid_input_blank" then
+			"BE_Admin/CrewDetails/Search".inputToSearchBar "      "
+			wait 4
+			moveTo[0,0]
+			set the SearchRectangle to "Utility/UtilityScritps".ScreenPart("TopHalf")
+			put ImageRectangle(text:"Eligibility Details", waitFor:20,ignoreSpaces:"yes")+[-10,95,250,100] into errMsgRect
+			put ReadText(errMsgRect) into errMsgRectText
+			Assert that errMsgRectText is "At least 2 characters are required to perform search."
+			"Utility/UtilityScritps".SetCaptureScreenPath "Error message shown for empty input in the search bar",Global TestCaseName
+		else if typee is "invalid_input_one_char" then
+			"BE_Admin/CrewDetails/Search".inputToSearchBar "a"
+			wait 4
+			moveTo[0,0]
+			set the SearchRectangle to "Utility/UtilityScritps".ScreenPart("TopHalf")
+			put ImageRectangle(text:"Eligibility Details", waitFor:20,ignoreSpaces:"yes")+[-10,95,250,100] into errMsgRect
+			put ReadText(errMsgRect) into errMsgRectText
+			Assert that errMsgRectText is "At least 2 characters are required to perform search."
+			"Utility/UtilityScritps".SetCaptureScreenPath "Error message shown for single character input in the search bar",Global TestCaseName
+		end if
+	Catch theException
+		"Utility/UtilityScritps".SetCaptureScreenPath "Invalid Input validation failed for the search bar!",Global TestCaseName
+		throw theException — re-throw the exception (if desired)
+	End try
+end validateInvalidInput

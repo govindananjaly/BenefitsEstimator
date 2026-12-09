@@ -1,0 +1,451 @@
+﻿(*CreatedBy: Anjaly     CreatedOn: 20-Jul-2026
+PeerReviewedBy: Done         PeerReviewedOn: 
+Description: This handler navigates to the Measurement Period & Threshold Hours tab.
+Pre-Conditions:
+EditedBy:       EditedOn:
+Usage: Run "BE_Admin/Configurations/MPTH".clickMeasurementPeriodTab
+input: "Measurement Period & Threshold Hours"*)
+To clickMeasurementPeriodTab input
+	Try
+		set the SearchRectangle to "Utility/UtilityScritps".ScreenPart("TopHalf")
+		Assert that ImageFound(text:input,waitfor:10)
+		Click ImageLocation(text:input)
+		"Utility/UtilityScritps".SetCaptureScreenPath "Successfully clicked Measurement Period & Threshold Hours",Global TestCaseName
+		LogSuccess "Navigated successfully to " && input
+		set the SearchRectangle to empty
+		
+	Catch theException
+		LogError "Failed Screen " & theException
+		"Utility/UtilityScritps".SetCaptureScreenPath  "Unable to Measurement Period tab", Global TestCaseName
+		throw theException — re-throw the exception (if desired)
+	End try
+	
+End clickMeasurementPeriodTab
+
+(*CreatedBy: Anjaly     CreatedOn: 27-Jul-2026
+PeerReviewedBy: Done         PeerReviewedOn: 
+Description: This handler verify Readonly, Editable functionality under Measurement period and threashold hours
+Pre-Conditions:
+EditedBy:       EditedOn:
+Usage: Run "BE_Admin/Configurations/MeasurementPeriod".VerifyReadonlyEditablecolumn "Medical, Dental & Vision","ABC" *)
+
+to VerifyReadonlyEditablecolumn typee,fieldname,inputValue
+
+	Try
+		Click Text:fieldname
+		put ImageRectangle(text:fieldname, waitFor:2)+[0,30,150,70] into searchBarRect
+		click center of searchBarRect
+		TypeText controlKey,a
+		TypeText backspace
+		typeText inputvalue
+		typetext tabKey
+		
+		put ReadText(searchBarRect) into actualValue
+		Log actualValue
+		If typee is "readonly" then
+			Assert that inputValue is not equal to actualValue
+			LogSuccess "Read Only Column Validation is successful"
+			"Utility/UtilityScritps".SetCaptureScreenPath "Read Only Column Validation is successful", Global TestCaseName
+		else if type is "editable" then
+			Assert that inputValue is actualValue
+			LogSuccess "Editable Column Validation is successful"
+			"Utility/UtilityScritps".SetCaptureScreenPath "Editable Column Validation is successful", Global TestCaseName
+		End if 
+		
+	Catch theException
+		
+		"Utility/UtilityScritps".SetCaptureScreenPath "Invalid input validation failed", Global TestCaseName
+		throw theException
+	End try
+end VerifyReadonlyEditablecolumn
+
+
+(*CreatedBy: Anjaly     CreatedOn: 20-Jul-2026
+PeerReviewedBy: Done         PeerReviewedOn: 
+Description: Verifies the measurement period record.
+Pre-Conditions:
+EditedBy:       EditedOn:
+Usage: verifyMeasurementPeriodRecord "DEC-MAY","12/01/2025"
+       verifyMeasurementPeriodRecord "JUN-NOV","06/01/2025*)
+
+to verifyMeasurementPeriodRecord FieldName,input
+
+	Try
+		Assert that ImageFound(text:FieldName)
+		put ImageRectangle(text:FieldName, waitFor:2)+[0,30,150,70] into searchBarRect
+		put ReadText(searchBarRect) into actualValue
+		
+		If  fieldname is "Period Name" then
+			if  actualValue is equal to input
+				LogSuccess input && " validation done for "&&FieldName
+				"Utility/UtilityScritps".SetCaptureScreenPath "Period Name Validation Passed",Global TestCaseName
+				LogSuccess "Period Name " && input
+			Else
+				LogError "Period Name Validation Failed"
+				"Utility/UtilityScritps".SetCaptureScreenPath "Period Name Validation Failed", Global TestCaseName
+End If
+			
+			exit handler
+			
+		End if 
+		
+		
+		if fieldname is "Start Date" then
+			if  actualValue is equal to input
+				LogSuccess input && " validation done for "&&FieldName
+				"Utility/UtilityScritps".SetCaptureScreenPath "Start Date Validation Passed",Global TestCaseName
+			Else
+				LogError "Start Date Validation Failed"
+				"Utility/UtilityScritps".SetCaptureScreenPath "Start Date Validation Failed",Global TestCaseName
+				
+			End If
+			exit handler
+		End if
+		
+		if fieldname is "End Date" then
+			
+			if  actualValue is equal to input
+				LogSuccess input && " validation done for "&&FieldName
+				"Utility/UtilityScritps".SetCaptureScreenPath "End Date Validation Passed",Global TestCaseName
+			Else
+				LogError "End Date Validation Failed"
+				"Utility/UtilityScritps".SetCaptureScreenPath "End Date Validation Failed", Global TestCaseName
+				
+			End If
+			
+			exit handler
+		End If 
+		
+	Catch theException
+		LogError "Failed Screen " & theException
+		"Utility/UtilityScritps".SetCaptureScreenPath  "Validation missing", Global TestCaseName
+		throw theException — re-throw the exception (if desired)
+	End try
+	
+end verifyMeasurementPeriodRecord
+
+
+
+(*CreatedBy: Anjaly     CreatedOn: 20-Jul-2026
+PeerReviewedBy: Done         PeerReviewedOn: 
+Description: This handler verifies save , cancel,proceed functionality
+Pre-Conditions:
+EditedBy:       EditedOn:
+Usage: Run "BE_Admin/Configurations/MPTH".VerifySave "PROCEED"
+input : "Save"*)
+
+To VerifySave input
+
+	Assert that ImageFound(text:"SAVE", waitFor:5)
+	Click Text:"SAVE"
+	"Utility/UtilityScritps".SetCaptureScreenPath "Clicked on Save button successfully", Global TestCaseName
+	set the SearchRectangle to "Utility/UtilityScritps".ScreenPart("HorizontalMiddle")
+	if input is "PROCEED" then 
+		Click Text:"PROCEED"
+		"Utility/UtilityScritps".SetCaptureScreenPath "Click on PROCEED Button successfully", Global TestCaseName
+		set the SearchRectangle to "Utility/UtilityScritps".ScreenPart("TopRightQuadrant")
+		Assert that ImageFound(text:"Measurement Period updated", waitFor:2)
+		LogSuccess "Saved Successfully"
+		"Utility/UtilityScritps".SetCaptureScreenPath "Clicked on PROCEED Button successfully", Global TestCaseName
+	Else if input is "CANCEL" then
+		Click Text:"CANCEL"
+		"Utility/UtilityScritps".SetCaptureScreenPath "Clicked on CANCEL Button successfully", Global TestCaseName
+	End if 
+	
+End VerifySave
+(*CreatedBy: Anjaly     CreatedOn: 05-Aug-2026
+PeerReviewedBy: Done         PeerReviewedOn: 
+Description: This handler verifies Save, Proceed and Cancel functionality
+Pre-Conditions:
+EditedBy:       EditedOn:
+Usage: Run "BE_Admin/Configurations/MPTH".verifysavevalidation  *)
+
+
+To verifysavevalidation typee,fieldname,value,inputsave,fieldname2,value2,fieldtype
+	Try
+		if typee is "ThresholdHours" then
+			
+			set the SearchRectangle to "Utility/UtilityScritps".ScreenPart("HorizontalMiddle")
+			"BE_Admin/Configurations/MPTH".verifyMeasurementPeriodRecord fieldname,value
+			set the SearchRectangle to "Utility/UtilityScritps".ScreenPart("BottomHalf")
+			"BE_Admin/Configurations/MPTH".VerifySave inputsave
+			"Utility/UtilityScritps".SetCaptureScreenPath "ThresholdHoursforMedical",Global TestCaseName
+			LogSuccess fieldName && " Save functionality verified successfully."
+			set the SearchRectangle to empty
+			
+		Else if typee is  "PersonalSummaryEndDate" then
+			set the SearchRectangle to "Utility/UtilityScritps".ScreenPart("HorizontalMiddle")
+			"BE_Admin/Configurations/MPTH".VerifyPersonalSummaryDate value
+			set the SearchRectangle to "Utility/UtilityScritps".ScreenPart("BottomHalf")
+			"BE_Admin/Configurations/MPTH".VerifySave inputsave
+			"Utility/UtilityScritps".SetCaptureScreenPath "PersonalSummaryEndDate",Global TestCaseName
+			LogSuccess fieldName && " Save functionality verified successfully."
+			set the SearchRectangle to empty
+			
+		Else if typee is "saveconfirmation" then
+			
+			set the SearchRectangle to "Utility/UtilityScritps".ScreenPart("HorizontalMiddle")
+			"BE_Admin/Configurations/MPTH".verifyMeasurementPeriodRecord fieldname,value
+			set the SearchRectangle to "Utility/UtilityScritps".ScreenPart("BottomHalf")
+			"BE_Admin/Configurations/MPTH".VerifySave inputsave
+			"Utility/UtilityScritps".SetCaptureScreenPath "saveconfirmation",Global TestCaseName
+			LogSuccess fieldName && " Save functionality verified successfully."
+			set the SearchRectangle to empty
+		Else if typee is "savewithoutchange" then
+			
+			set the SearchRectangle to "Utility/UtilityScritps".ScreenPart("BottomHalf")
+			"BE_Admin/Configurations/MPTH".VerifySave inputsave
+			"Utility/UtilityScritps".SetCaptureScreenPath "saveconfirmation",Global TestCaseName
+			LogSuccess ieldName && " Save functionality verified successfully."
+			set the SearchRectangle to empty
+			
+		Else if typee is "Multiplefieldsave" then
+			
+			set the SearchRectangle to "Utility/UtilityScritps".ScreenPart("HorizontalMiddle")
+			"BE_Admin/Configurations/MPTH".VerifyReadonlyEditablecolumn fieldtype,fieldname,value
+			"BE_Admin/Configurations/MPTH".VerifyReadonlyEditablecolumn fieldtype,fieldname2,value2
+			"BE_Admin/Configurations/MPTH".VerifySave inputsave
+			"Utility/UtilityScritps".SetCaptureScreenPath "Multiplefieldsave",Global TestCaseName
+			LogSuccess ieldName && " Save functionality verified successfully."
+			set the SearchRectangle to empty
+			
+			
+		End if
+	Catch theException
+		Logerror "Save Validation Failed"
+		"Utility/UtilityScritps".SetCaptureScreenPath "Save Validation Failed"&fieldName,Global TestCaseName
+		throw theException
+	End try
+	
+	
+	
+End verifysavevalidation
+(*CreatedBy: Anjaly     CreatedOn: 20-Jul-2026
+PeerReviewedBy: Done         PeerReviewedOn: 
+Description: This handler updates Personal Summary Date 
+Pre-Conditions:
+EditedBy:       EditedOn:
+Usage: Run "BE_Admin/Configurations/MPTH".VerifyPersonalSummaryDate  *)
+
+to VerifyPersonalSummaryDate date1
+
+	Try
+		
+		set the SearchRectangle to "Utility/UtilityScritps".ScreenPart("RightHalf")
+		Click ImageLocation(text:"Personal Summary End Date")+[150,40]
+		Click Text:date1
+		put ImageRectangle(text:"Personal Summary End Date", waitFor:2)+[0,30,150,70] into searchBarRect
+		put ReadText(searchBarRect) into inputTextTD
+		"Utility/UtilityScritps".SetCaptureScreenPath "Personal Summary Date successfully selected", Global TestCaseName
+		Logsuccess "Personal Summary Date successfully selected"
+	Catch theException
+		Logerror "Personal Summary Date not selected"
+		"Utility/UtilityScritps".SetCaptureScreenPath "Personal Summary Date not selected"&fieldName,Global TestCaseName
+		throw theException
+		
+	End try
+	
+end VerifyPersonalSummaryDate
+
+(*CreatedBy: Anjaly     CreatedOn: 20-Jul-2026
+PeerReviewedBy: Done         PeerReviewedOn: 
+Description: This handler updates Personal Summary Date 
+Pre-Conditions:
+EditedBy:       EditedOn:
+Usage: Run "BE_Admin/Configurations/MPTH".verifyLastupdateByField  *)
+
+to verifyLastupdateByField 
+
+	Try
+		
+		set the SearchRectangle to "Utility/UtilityScritps".ScreenPart("RightHalf")
+		Assert that ImageFound(text:"Last updated by SYSTEM on")
+		LogSuccess "Last updated by SYSTEM verified."
+		"Utility/UtilityScritps".SetCaptureScreenPath " Last updated by SYSTEM verified.", Global TestCaseName
+		
+	Catch theException
+		
+		Logerror "Last updated by SYSTEM verified Text not available"
+		"Utility/UtilityScritps".SetCaptureScreenPath " Last updated by SYSTEM verified Text not available ", Global TestCaseName
+		throw theException
+		
+	End try
+	
+end verifyLastupdateByField
+(*CreatedBy: Anjaly     CreatedOn: 27-Jul-2026
+PeerReviewedBy: Done         PeerReviewedOn: 
+Description: This handler validate UIFields under Measurement period and threashold hours
+Pre-Conditions:
+EditedBy:       EditedOn:
+Usage: Run "BE_Admin/Configurations/MeasurementPeriod".validateUIFields "f_m_details"*)
+
+To Verifyreadonlyfield typee,fieldtype,fieldname,inputvalue
+	Try
+		
+		if typee is "readonlyPeriodName" then
+			
+			set the SearchRectangle to "Utility/UtilityScritps".ScreenPart("TopHalf")
+			"BE_Admin/Configurations/MPTH".VerifyReadonlyEditablecolumn fieldtype,fieldname,inputvalue
+			"Utility/UtilityScritps".SetCaptureScreenPath "Field available and readonly",Global TestCaseName
+			LogSuccess ieldName && " Field displayed."
+			set the SearchRectangle to empty
+			
+		Else if typee is  "readonlyStartDate" then	
+			
+			Set the SearchRectangle to "Utility/UtilityScritps".ScreenPart("TopHalf")
+			"BE_Admin/Configurations/MPTH".VerifyReadonlyEditablecolumn fieldtype,fieldname,inputvalue
+			"Utility/UtilityScritps".SetCaptureScreenPath "Field available and readonly",Global TestCaseName
+			LogSuccess ieldName && " Field displayed."
+			set the SearchRectangle to empty
+			
+		Else if typee is  "readonlyEndDate" then		
+			Set the SearchRectangle to "Utility/UtilityScritps".ScreenPart("TopHalf")
+			"BE_Admin/Configurations/MPTH".VerifyReadonlyEditablecolumn fieldtype,fieldname,inputvalue
+			"Utility/UtilityScritps".SetCaptureScreenPath "Field available and readonly",Global TestCaseName
+			LogSuccess ieldName && " Field displayed."
+			set the SearchRectangle to empty
+		end if
+	Catch theException
+		Logerror "Readonly Validation Failed"
+		"Utility/UtilityScritps".SetCaptureScreenPath " Readonly Validation Failed ", Global TestCaseName
+		throw theException
+	End try
+	
+	
+End Verifyreadonlyfield
+
+
+(*CreatedBy: Anjaly     CreatedOn: 27-Jul-2026
+PeerReviewedBy: Done         PeerReviewedOn: 
+Description: This handler validate UIFields under Measurement period and threashold hours
+Pre-Conditions:
+EditedBy:       EditedOn:
+Usage: Run "BE_Admin/Configurations/MeasurementPeriod".validateUIFields "f_m_details"*)
+
+
+to validateUIFields typee,fieldtype,fieldname,value
+	Try
+		
+		
+		if typee is "col_val" then
+			
+			set the SearchRectangle to "Utility/UtilityScritps".ScreenPart("TopHalf")		
+			Assert that ImageFound(text:fieldname)
+			"Utility/UtilityScritps".SetCaptureScreenPath "Field available",Global TestCaseName
+			LogSuccess FieldName && " Field displayed."
+			"Utility/UtilityScritps".SetCaptureScreenPath  "Field Name Available", Global TestCaseName
+			
+		Else if typee is "f_m_details" then
+			
+			set the SearchRectangle to "Utility/UtilityScritps".ScreenPart("TopHalf")
+			"BE_Admin/Configurations/MPTH".verifyMeasurementPeriodRecord fieldname,value
+			"Utility/UtilityScritps".SetCaptureScreenPath "Field available",Global TestCaseName
+			set the SearchRectangle to empty
+			
+		Else if  typee is "sec_m_details" then
+			set the SearchRectangle to "Utility/UtilityScritps".ScreenPart("BottomHalf")		
+			"BE_Admin/Configurations/MPTH".verifyMeasurementPeriodRecord fieldname,value
+			"Utility/UtilityScritps".SetCaptureScreenPath "Field available",Global TestCaseName
+			set the SearchRectangle to empty
+			
+		Else if typee is "2_msmt_perds" then
+			
+			set the SearchRectangle to "Utility/UtilityScritps".ScreenPart("HorizontalMiddle")
+			Assert that ImageFound(text:"DEC-MAY", waitFor:20) and ImageFound(text:"JUN-NOV", waitFor:20)
+			"Utility/UtilityScritps".SetCaptureScreenPath  "Only 2 Measurement Period details are present", Global TestCaseName
+			set the SearchRectangle to empty
+			"Utility/UtilityScritps".SetCaptureScreenPath "Field available",Global TestCaseName
+			
+		end if
+	Catch theException
+		
+		Logerror "UI Validation Failed"
+		"Utility/UtilityScritps".SetCaptureScreenPath " UI Validation Failed ", Global TestCaseName
+		throw theException
+		
+	End try
+end validateUIFields
+
+
+
+(* BE-186 Handlers *)
+(*CreatedBy: Anjaly     CreatedOn: 27-Jul-2026
+PeerReviewedBy: Done         PeerReviewedOn: 
+Description: This handler Verify Edit field Validation under Measurement period and threashold hours
+Pre-Conditions:
+EditedBy:       EditedOn:
+Usage: Run "BE_Admin/Configurations/MeasurementPeriod".VerifyUIValidationThresholdHours "specialcharacters"*)
+
+To VerifyEditfieldValidation  typee,fieldtype,fieldname,inputValue,fieldname2
+	Try
+		
+		if typee is  "MedicalThresholdEditable" then	
+			
+			set the SearchRectangle to "Utility/UtilityScritps".ScreenPart("HorizontalMiddle")
+			"BE_Admin/Configurations/MPTH".VerifyReadonlyEditablecolumn typee,fieldname,inputValue
+			"Utility/UtilityScritps".SetCaptureScreenPath " MedicalThresholdEditable ", Global TestCaseName
+			
+		Else if typee is  "ThresholdhoursDentalEditable" then	
+			set the SearchRectangle to "Utility/UtilityScritps".ScreenPart("HorizontalMiddle")
+			"BE_Admin/Configurations/MPTH".VerifyReadonlyEditablecolumn typee,fieldname,inputValue
+			"Utility/UtilityScritps".SetCaptureScreenPath "ThresholdhoursDentalEditable",Global TestCaseName
+		Else if  typee is  "PersonalSummaryDateEditable" then	
+			"BE_Admin/Configurations/MPTH".VerifyPersonalSummaryDate inputValue
+			"Utility/UtilityScritps".SetCaptureScreenPath "PersonalSummaryDateEditable",Global TestCaseName
+		Else if typee is "verifyLastupdateByField" then
+			
+			"BE_Admin/Configurations/MPTH".verifyLastupdateByField
+			"Utility/UtilityScritps".SetCaptureScreenPath "verifyLastupdateByField",Global TestCaseName
+			
+		Else if typee is  "specialcharacters" then	
+			Set the SearchRectangle to "Utility/UtilityScritps".ScreenPart("HorizontalMiddle")
+			"BE_Admin/Configurations/MPTH".VerifyReadonlyEditablecolumn typee,fieldname,inputValue
+			"Utility/UtilityScritps".SetCaptureScreenPath "specialcharacters Not Accepted",Global TestCaseName
+		Else if typee is  "Verifyblankvalue" then	
+			Set the SearchRectangle to "Utility/UtilityScritps".ScreenPart("HorizontalMiddle")
+			"BE_Admin/Configurations/MPTH".VerifyReadonlyEditablecolumn typee,fieldname,inputValue
+			"Utility/UtilityScritps".SetCaptureScreenPath "Verifyblankvalue",Global TestCaseName
+			verifyLastupdateByField
+			set the SearchRectangle to "Utility/UtilityScritps".ScreenPart("BottomRightQuadrant")
+			If ImageFound("Configurations/rSAVE.png") then 
+				Logsuccess "Blank value can not be Saved"
+			End If
+		Else if typee is "verifyzero" then
+			Set the SearchRectangle to "Utility/UtilityScritps".ScreenPart("HorizontalMiddle")
+			"BE_Admin/Configurations/MPTH".VerifyReadonlyEditablecolumn typee,fieldname,inputValue 
+			(*"editable","Threshold hours for Medical, Dental and Vision coverage","0"*) 
+			Assert that ImageFound(text:"Threshold must be at least 1.00", waitFor:5) 
+			Logsuccess "Zero value can not be Saved"
+			"Utility/UtilityScritps".SetCaptureScreenPath "verifyzero",Global TestCaseName
+		Else if typee is "verifybothfieldzero" then
+			Set the SearchRectangle to "Utility/UtilityScritps".ScreenPart("HorizontalMiddle")
+			"BE_Admin/Configurations/MPTH".VerifyReadonlyEditablecolumn typee,fieldname,inputValue 
+			Assert that ImageFound(text:"Threshold must be at least 1.00", waitFor:5) 
+			Logsuccess "Zero value can not be Saved"
+			"BE_Admin/Configurations/MPTH".VerifyReadonlyEditablecolumn typee,fieldname2,inputValue 
+			(*"editable","Threshold hours for Medical, Dental and Vision coverage","0"*) 
+			Assert that ImageFound(text:"Threshold must be at least 1.00", waitFor:5) 
+			Logsuccess "Zero value can not be Saved"
+			"Utility/UtilityScritps".SetCaptureScreenPath "verifyzero",Global TestCaseName
+		Else if typee is  "Verifynegativevalue" then	
+			
+			Set the SearchRectangle to "Utility/UtilityScritps".ScreenPart("HorizontalMiddle")
+			"BE_Admin/Configurations/MPTH".VerifyReadonlyEditablecolumn typee,fieldname,inputValue 
+			"Utility/UtilityScritps".SetCaptureScreenPath "Verifynegativevalue",Global TestCaseName
+		Else if typee is  "Verifybothnegativevalue" then	
+			
+			Set the SearchRectangle to "Utility/UtilityScritps".ScreenPart("HorizontalMiddle")
+			"BE_Admin/Configurations/MPTH".VerifyReadonlyEditablecolumn typee,fieldname,inputValue 
+			"Utility/UtilityScritps".SetCaptureScreenPath "Verifynegativevalue",Global TestCaseName
+			
+			"BE_Admin/Configurations/MPTH".VerifyReadonlyEditablecolumn typee,fieldname2,inputValue 
+			"Utility/UtilityScritps".SetCaptureScreenPath "Verifynegativevalue",Global TestCaseName
+			
+		End if 
+	Catch theException
+		Logerror "UI Validation Failed"
+		"Utility/UtilityScritps".SetCaptureScreenPath " UI Validation Failed ", Global TestCaseName
+		throw theException
+	End try
+	
+End VerifyEditfieldValidation

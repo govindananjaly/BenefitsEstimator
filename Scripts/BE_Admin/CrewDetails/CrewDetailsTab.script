@@ -1,0 +1,130 @@
+﻿(*CreatedBy: Rekha B     CreatedOn: 29-Jun-2026
+PeerReviewedBy:          PeerReviewedOn:
+Description: This handler helps to open the Eligibility Details Popup
+Pre-Conditions: 
+EditedBy:       EditedOn: 
+Usage: Run "CrewDetails".NavigateToCrewDetails *)
+To NavigateToCrewDetails
+	Try
+		Click Text:"Crew Details"
+		WaitFor 1min, Text:"Crew Details"
+		Assert that ImageFound(text:"Eligibility Details",SearchRectangle:"Utility/UtilityScritps".ScreenPart("TopHalf")) 
+		"Utility/UtilityScritps".SetCaptureScreenPath "Crew Details Clicked",Global TestCaseName
+	Catch theException
+		LogError "Failed Screen " & theException
+		"Utility/UtilityScritps".SetCaptureScreenPath  "Crew Details tab failed to Load", Global TestCaseName
+		throw theException — re-throw the exception (if desired)
+	End try
+End NavigateToCrewDetails
+
+
+(*CreatedBy: Rekha B     CreatedOn: 14-Jul-2026
+PeerReviewedBy:          PeerReviewedOn:
+Description: This handler helps to validate the Eligibility/Transitional Duty Details summary count
+Pre-Conditions: 
+EditedBy:       EditedOn: 
+Usage: Run "BE_Admin/CrewDetails/CrewDetailsTab".SummaryCount *)
+To SummaryCount crewdetailtype
+	Try
+		If ImageFound(Text:crewdetailtype, waitFor:2)
+			Click Text:crewdetailtype
+			Put ImageRectangle(text:"Active", waitFor:2) +[-10,-10,290,5]  into TotalEmployees
+			set the SearchRectangle to TotalEmployees
+			put ReadText(TotalEmployees) into TotalEmployeesCount
+			Log "Total Summary Count is : " & TotalEmployeesCount
+		end if 
+	Catch theException
+		LogError "Failed Screen " & theException
+		"Utility/UtilityScritps".SetCaptureScreenPath  "Summary Count UI Validation is failed", Global TestCaseName
+		throw theException — re-throw the exception (if desired)
+	End try
+	
+End SummaryCount
+
+(*CreatedBy: Rekha B     CreatedOn: 14-Jul-2026
+PeerReviewedBy:          PeerReviewedOn:
+Description: This handler helps to validate the Eligibility/Transitional Duty Details summary count
+Pre-Conditions: 
+EditedBy:       EditedOn: 
+Usage: Run "BE_Admin/CrewDetails/CrewDetailsTab".SummaryCountVal *)
+
+To SummaryCountVal crewdetailtype, summaryData, VarData
+	Try
+		If ImageFound(Text:crewdetailtype, waitFor:2)
+			Click Text:crewdetailtype
+			LogSuccess "Summary Count validating for" & crewdetailtype
+			if summaryData is "Active"
+				Put ImageRectangle(text:summaryData, waitFor:2) +[-10,-10,60,10]  into Active
+				set the SearchRectangle to Active
+				put ReadText(Active) into restrictedData
+				Log "Restricted Summary Count is: " & restrictedData
+				Put VarData into Inavlidata
+				click ImageLocation(text:summaryData)+[10,10]
+				Typetext Inavlidata
+				If Inavlidata is not restrictedData
+					LogSuccess "The Grid Summary Data is not editable"
+				else If Inavlidata equal restrictedData
+					LogError "User Can able to enter/Modify the Active grid"
+				End If
+				set the SearchRectangle to []
+			else	if summaryData is "Leave"
+				Put ImageRectangle(text:summaryData, waitFor:2) +[-10,-10,50,10]  into Leave
+				set the SearchRectangle to Leave
+				put ReadText(Leave) into restrictedData
+				Log "Restricted Leave Summary Count is: " & restrictedData
+				Put VarData into Inavlidata
+				click ImageLocation(text:summaryData)+[10,10]
+				Typetext Inavlidata
+				If Inavlidata is not restrictedData
+					LogSuccess "The Grid Summary Data is not editable"
+				else If Inavlidata equal restrictedData
+					LogError "User Can able to enter/Modify the Active grid"
+			End If
+			set the SearchRectangle to []
+			else if summaryData is "TD"
+			Put ImageRectangle(text:summaryData, waitFor:2) +[-10,-10,50,10]  into TD
+			set the SearchRectangle to TD
+			put ReadText(TD) into restrictedData
+			Log "Restricted TD Summary Count is: " & restrictedData
+			Put VarData into Inavlidata
+			click ImageLocation(text:summaryData)+[10,10]
+			Typetext Inavlidata
+			If Inavlidata is not restrictedData
+				LogSuccess "The Grid Summary Data is not editable"
+			else If Inavlidata equal restrictedData
+				LogError "User Can able to enter/Modify the Active grid"
+			End If
+			set the SearchRectangle to []
+		end if
+	end if 
+	Catch theException
+	LogError "Failed Screen " & theException
+	"Utility/UtilityScritps".SetCaptureScreenPath  "Summary Count UI Validation is failed", Global TestCaseName
+	throw theException — re-throw the exception (if desired)
+End try
+End SummaryCountVal
+
+(*CreatedBy: Rekha B     CreatedOn: 09-Sep-2026
+PeerReviewedBy:          PeerReviewedOn:
+Description: This handler helps to validate the Active mEssage Toggle button
+Pre-Conditions: 
+EditedBy:       EditedOn: 
+Usage: Run "BE_Admin/CrewDetails/CrewDetailsTab".ActiveMessageToggle *)
+
+"BE_Admin/CrewDetails/CrewDetailsTab".ActiveMessageToggle "Activate"
+
+To ActiveMessageToggle togglebtn
+	Try
+		Assert that ImageFound(text:"Activate Message",SearchRectangle:"Utility/UtilityScritps".ScreenPart("TopRightQuadrant")) 
+		"Utility/UtilityScritps".SetCaptureScreenPath "Activate Message Toggle is visible",Global TestCaseName
+		
+		Click ImageLocation(Text:"Activate Message")+[-90,0]
+		Assert that ImageFound(text:"onfirm message activation",SearchRectangle:"Utility/UtilityScritps".ScreenPart("Center")) 
+		"Utility/UtilityScritps".SetCaptureScreenPath "Activate Message Popup is opened",Global TestCaseName
+		Click Text:togglebtn
+	Catch theException
+		LogError "Failed Screen " & theException
+		"Utility/UtilityScritps".SetCaptureScreenPath  "Page Load is failed", Global TestCaseName
+		throw theException — re-throw the exception (if desired)
+	End try
+End ActiveMessageToggle

@@ -1,0 +1,172 @@
+﻿(*CreatedBy: Rekha B     CreatedOn: 18-Aug-2026
+PeerReviewedBy:          PeerReviewedOn:
+Description: This handler helps to login to the Admin BE with Microsoft
+Pre-Conditions: 
+EditedBy:       EditedOn: 
+Usage: Run "BE_Admin/ApplicationAccess/Login".AdminLogin "svc_perf_test01@traderjoesco.onmicrosoft.com","Performance@01","Configurations"*)
+"BE_Admin/ApplicationAccess/Login".AdminLogin "svc_perf_test01@traderjoesco.onmicrosoft.com","Performance@01","Configurations"
+To AdminLogin username,passwrd,module
+	Try
+		if ImageFound(Text:"CONTINUE TO SIGN IN")
+			click FoundImageLocation()
+			If ImageFound(text:"Welcome", waitFor:6)
+				WaitFor 9, Text:"Welcome"
+				LogSuccess "Benefit Estimator Application is launched"
+				"Utility/UtilityScritps".SetCaptureScreenPath "Clicked on the Continue to Sign in Button",Global TestCaseName
+			else If ImageFound(text:"Enter Password")
+				//Clear the Cache and refresh the page
+				"BE_Admin/ApplicationAccess/Login".ClearCache
+				Typetext windows, controlKey, shiftKey, r
+				if ImageFound(text:"Sign in", waitFor:18)
+					Click ImageLocation(ImageName:"AdminLogin/Text_Signin")+[0,40]
+					Typetext username
+					(*	if ImageFound(text:"Enter a valid email address, phone number, or Skype name.",SearchRectangle:"Utility/UtilityScritps".ScreenPart("Center")) or ImageFound(text:"We couldn't find an account with that username.", waitFor:2)
+					"Utility/UtilityScritps".SetCaptureScreenPath "Unregister UserName entered",Global TestCaseName
+					"BE_Admin/ApplicationAccess/BrowserAccess".RefreshBrowser "Sign in"
+					Exit handler
+				end if*)
+					"Utility/UtilityScritps".SetCaptureScreenPath "UserName entered",Global TestCaseName
+					Click Text:"Next"
+					WaitFor 6, Text:"Enter password"
+					Typetext passwrd
+					"Utility/UtilityScritps".SetCaptureScreenPath "Password entered",Global TestCaseName
+					Click ImageName:"AdminLogin/Img_signin"
+					Click Text:"CONTINUE TO SIGN IN"
+					WaitFor 1min,Text:"Welcome"
+				end if 
+			else if ImageFound(text:"Sign in", waitFor:18)
+				Click ImageLocation(ImageName:"AdminLogin/Text_Signin")+[0,40]
+				Typetext username
+				(*	if ImageFound(text:"Enter a valid email address, phone number, or Skype name.",SearchRectangle:"Utility/UtilityScritps".ScreenPart("Center")) or ImageFound(text:"We couldn't find an account with that username.", waitFor:2)
+					"Utility/UtilityScritps".SetCaptureScreenPath "Unregister UserName entered",Global TestCaseName
+					"BE_Admin/ApplicationAccess/BrowserAccess".RefreshBrowser "Sign in"
+					Exit handler
+				end if*)
+				"Utility/UtilityScritps".SetCaptureScreenPath "UserName entered",Global TestCaseName
+				Click Text:"Next"
+				WaitFor 6, Text:"Enter password"
+				Typetext passwrd
+				"Utility/UtilityScritps".SetCaptureScreenPath "Password entered",Global TestCaseName
+				Click ImageName:"AdminLogin/Img_signin"
+				WaitFor 1min,Text:"Welcome"
+			End If
+		end if
+		Catch theException
+		LogError "Microsoft Login Failed, user should enter the valid credentials"
+		"Utility/UtilityScritps".SetCaptureScreenPath "Error Screen",Global TestCaseName
+	End try
+	Click Text:module
+End AdminLogin
+
+
+(*CreatedBy: Rekha B     CreatedOn:04-Sep-2026
+PeerReviewedBy:          PeerReviewedOn:
+Description: This handler Login to the Benefits Estimator Experieance Application
+Pre-Conditions: 
+EditedBy:       EditedOn: 
+Usage:LoginBE_ExpApplication "123456","Test","1111","12/22/1992"*)
+"BE_Admin/ApplicationAccess/Login".LoginBE_ExpApplication "1099022","Guillaume","9043","12051988"
+
+--"1321533","Spindell","5853","01/01/1990"
+To LoginBE_ExpApplication CrewID,Last,Digits,DOB
+	Try
+		WaitFor 60, text:"Benefits Estimator"
+		if ImageFound(text:"Let's get Started", waitFor:60) 
+			LogSuccess "Login Page Loaded"
+		end if
+		Click ImageLocation(text:"Crew ID")+[20,30]
+		Typetext CrewID
+		"Utility/UtilityScritps".SetCaptureScreenPath "CrewID Entered",Global TestCaseName
+		Typetext TabKey
+		Typetext Last,TabKey
+		"Utility/UtilityScritps".SetCaptureScreenPath "Last Name Entered",Global TestCaseName
+		Typetext TabKey
+		Typetext Digits
+		"Utility/UtilityScritps".SetCaptureScreenPath "Last 4 digits of SS Entered",Global TestCaseName
+		Typetext TabKey
+		Typetext DOB
+		"Utility/UtilityScritps".SetCaptureScreenPath "Date of Birth Entered",Global TestCaseName
+		Assert that ImageFound(imageName:"AdminLogin/Login_CONTINUE", waitFor:5) 
+		Click Text:"Continue"
+	Catch theException
+		If ImageFound(text:"The information entered doesn't match our records. Please try again or contact Human Resources.", waitFor:2) 
+			"Launch Browser".CacheClear
+		End If
+		throw theException — re-throw the exception (if desired)
+	End try
+End LoginBE_ExpApplication
+
+(*CreatedBy: Rekha B     CreatedOn:07-Sep-2025
+PeerReviewedBy:          PeerReviewedOn:
+Description: This handler to validate the UI Fields in Login page
+Pre-Conditions: 
+EditedBy:       EditedOn: 
+Usage:UIValidations/LoginBEApplicationWithNegativeData*)
+ValidatetheLoginBEApplication "12333311","9999test","1211","1212199"
+
+To ValidatetheLoginBEApplication Crew,Last,Digits,DOB
+	Try
+		WaitFor 60, text:"Let's get started!"
+		Assert that ImageFound(imageName:"AdminLogin/Bttn_Dis_Continue", waitFor:2)
+		Click ImageLocation(text:"Crew ID")+[20,30]
+		Typetext Crew, TabKey
+		"Utility/UtilityScritps".SetCaptureScreenPath "CrewID Entered",Global TestCaseName
+		Assert that ImageFound(imageName:"AdminLogin/Bttn_Dis_Continue", waitFor:2)
+		
+		Typetext Last, TabKey
+		"Utility/UtilityScritps".SetCaptureScreenPath "Last Name Entered",Global TestCaseName
+		Assert that ImageFound(imageName:"AdminLogin/Bttn_Dis_Continue", waitFor:2)
+		Typetext TabKey
+		
+		Typetext Digits, TabKey
+		"Utility/UtilityScritps".SetCaptureScreenPath "Last 4 digits of SSN Entered",Global TestCaseName
+		Assert that ImageFound(imageName:"AdminLogin/Bttn_Dis_Continue", waitFor:2)
+		
+		Typetext DOB
+		"Utility/UtilityScritps".SetCaptureScreenPath "Date of Birth Entered",Global TestCaseName
+		
+		Assert that ImageFound(imageName:"AdminLogin/Bttn_Dis_Continue", waitFor:2)
+		
+		//Validating DOB field
+		If ImageFound(imageName:"AdminLogin/Bttn_Dis_Continue", waitFor:1)
+			"Utility/UtilityScritps".SetCaptureScreenPath "Entered All the Negative Data",Global TestCaseName
+			//To clear the DOB field
+			Typetext DOB
+			Typetext controlKey, "a"
+			typetext Backspace
+			Typetext "12/21/2000"
+			Assert that ImageFound(Text: "CONTINUE") with Exception "Continue Button is not enabled"
+			Click Text:"CONTINUE"
+		End If
+		if  ImageFound(Image:"AdminLogin/Img_Theinformationentereddoesntmat") 
+			LogWarning "Please Enter valid details"
+		end if
+	Catch theException
+		LogError "Failed Screen " & theException
+		"Utility/UtilityScritps".SetCaptureScreenPath  "Failed to Launch the Login screen", Global TestCaseName
+		throw theException — re-throw the exception (if desired)
+	End try
+End ValidatetheLoginBEApplication
+
+(*CreatedBy: Rekha     CreatedOn: 28-Apr-2026
+PeerReviewedBy:          PeerReviewedOn:
+Description: This handler close the browser
+Pre-Conditions: 
+EditedBy:       EditedOn: 
+Usage: Run Utility/CloseBrowser.ClearCache*)
+To ClearCache
+	typetext controlKey,shiftKey,deleteKey
+	if imagefound(text:"All time",waitfor:5)
+		click FoundImageLocation()
+		typetext downArrow,return
+		Click Text:"Clear now"
+		LogSuccess "Cache Cleared Successfully"
+		"Utility/UtilityScritps".SetCaptureScreenPath  "Cleared the cache", Global TestCaseName
+	end if
+	If ImageFound(text:"Settings", waitFor:5)
+		--Typetext controlKey,W
+		click ImageLocation(text:"Settings", waitFor:5) + [170,0]
+		LogSuccess "Close the Setting tab"
+	End If
+End ClearCache
+

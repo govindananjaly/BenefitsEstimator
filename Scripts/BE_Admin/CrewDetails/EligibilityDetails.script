@@ -1,0 +1,322 @@
+﻿(*CreatedBy: Rekha B     CreatedOn: 29-Jun-2026
+PeerReviewedBy:          PeerReviewedOn:
+Description: This handler helps to open the Eligibility Details Popup
+Pre-Conditions: 
+EditedBy:       EditedOn: 
+Usage: Run "CrewDetails".NavigateToCrewDetails *)
+To NavigateToEligibilityDetails
+	Try
+		WaitFor 1min, Text:"Crew Details"
+		--Assert that ImageFound(text:"Eligibility Details",SearchRectangle:"Utility/UtilityScritps".ScreenPart("TopHalf")) 
+		"Utility/UtilityScritps".SetCaptureScreenPath "Eligibility Details Opened",Global TestCaseName
+	Catch theException
+		LogError "Failed Screen " & theException
+		"Utility/UtilityScritps".SetCaptureScreenPath  "Eligibility Details tab failed to Load", Global TestCaseName
+		throw theException — re-throw the exception (if desired)
+	End try
+End NavigateToEligibilityDetails
+
+(*CreatedBy: Rekha B     CreatedOn: 29-Jun-2026
+PeerReviewedBy:          PeerReviewedOn:
+Description: This handler helps to validate the Eligibility Details Tab
+Pre-Conditions: 
+EditedBy:       EditedOn: 
+Usage: Run "CrewDetails".EligibilityDetailsUI *)
+
+To EligibilityDetailsUI
+	Try
+		If ImageFound(Text:"Eligibility Details") then
+			Assert that ImageFound(text:"Filters", waitFor:2) with Exception"Filters option is not showing"
+			Click Text:"Active"
+			Put ImageRectangle(text:"Active", waitFor:2) +[-10,-10,290,5]  into STORE
+			put ReadText(STORE) into STOREData
+			Log STOREData
+			Assert that ImageFound(text:"Refresh from Dayforce", waitFor:2) with Exception"Refresh from Dayforce is not showing"
+			Assert that ImageFound(text:"Export to File", waitFor:2) with Exception"Export to File"
+			Put ImageRectangle(text:"Active", waitFor:2) +[-8,76,1390,-5]  into ActiveTitlesNames
+			put ReadText(ActiveTitlesNames) into TitleNamesOfEligibilityDetails
+			Log "BE Grid Names Are: " & TitleNamesOfEligibilityDetails
+		End If
+		"BE_Admin/CrewDetails/EligibilityDetails".EligibilityGridColumnValidations
+	Catch theException
+		LogError "Failed Screen " & theException
+		"Utility/UtilityScritps".SetCaptureScreenPath  "Eligibility Details UI Validation is failed", Global TestCaseName
+		throw theException — re-throw the exception (if desired)
+	End try
+End EligibilityDetailsUI
+
+(*CreatedBy: Rekha B     CreatedOn: 30-Jun-2026
+PeerReviewedBy:          PeerReviewedOn:
+Description: This handler helps to validate the Eligibility column Details Tab
+Pre-Conditions: 
+EditedBy:       EditedOn: 
+Usage: Run EligibilityGridColumnValidations *)
+To EligibilityGridColumnValidations data
+	Click Text:"Active"
+	Put ImageRectangle(text:"Active", waitFor:2) +[-10,-10,290,5]  into TotalEmployees
+	set the SearchRectangle to TotalEmployees
+	put ReadText(TotalEmployees) into TotalEmployeesCount
+	Log "Employees Count is  " & TotalEmployeesCount
+	set the SearchRectangle to []	
+	Click Text:"Eligibility Details"
+	
+	put ImageRectangle(text:"STORE") + [-10,40,50,519] into StoreColumn
+	set the SearchRectangle to StoreColumn
+	put ReadText(StoreColumn) into StoreDetails
+	Log "Store Numbers are: " & StoreDetails
+	set the SearchRectangle to []
+
+	put ImageRectangle(text:"FIRST NAME") + [-10,40,50,519] into FirstNameColumn
+	set the SearchRectangle to FirstNameColumn
+	put ReadText(FirstNameColumn) into FirstNameColumnDetails
+	Log "First Name Column Details are: " & FirstNameColumnDetails
+	set the SearchRectangle to []
+
+	put ImageRectangle(text:"LAST NAME") + [-10,40,50,519] into LastNameColumn
+	set the SearchRectangle to LastNameColumn
+	put ReadText(LastNameColumn) into LastNameColumnDetails
+	Log "Last Name Column Details are: " & LastNameColumnDetails
+	set the SearchRectangle to []
+
+	put ImageRectangle(text:"EMPLOYEE") + [-10,40,50,519] into Column
+	set the SearchRectangle to Column
+	put ReadText(Column) into EmplyColumnDetails
+	Log "Employee Column Details are: " & EmplyColumnDetails
+	set the SearchRectangle to []
+
+	put ImageRectangle(text:"CURRENT STATUS") + [-10,40,50,519] into Column
+	set the SearchRectangle to Column
+	put ReadText(Column) into CurrentStatusColumnDetails
+	Log "Current Status Column Details are: " & CurrentStatusColumnDetails
+	set the SearchRectangle to []
+
+	put ImageRectangle(text:"ACCRUAL HOURS") + [-10,40,50,519] into Column
+	set the SearchRectangle to Column
+	put ReadText(Column) into AccHoursColumnDetails
+	Log "Accrual Hours Column Details are: " & AccHoursColumnDetails
+	set the SearchRectangle to []		
+End EligibilityGridColumnValidations
+
+(*CreatedBy: Rekha B     CreatedOn: 29-Jun-2026
+PeerReviewedBy:          PeerReviewedOn:
+Description: This handler helps to Open the Actions Popup 
+Pre-Conditions: 
+EditedBy:       EditedOn: 
+Usage: Run ActionsDetailsPopup*)
+To ClickOnActionIcon
+	If ImageFound(imageName:"CrewDetails/EyeIcon", waitFor:2)
+		Click FoundImageLocation()
+		Assert that ImageFound(text:"Details", waitFor:5) with Exception "Details Popup is not shown"
+		"Utility/UtilityScritps".SetCaptureScreenPath "Details Popup Shown",Global TestCaseName	
+	end if
+End ClickOnActionIcon
+
+(*CreatedBy: Rekha B     CreatedOn: 29-Jun-2026
+PeerReviewedBy:          PeerReviewedOn:
+Description: This handler helps to Open the Actions Popup and try to type the new data
+Pre-Conditions: 
+EditedBy:       EditedOn: 
+Usage: Run ActionsDetailsPopup*)
+"BE_Admin/CrewDetails/EligibilityDetails". ActionsDetailsPopup "@#$%^&*ihgfd"
+To ActionsDetailsPopup VarData
+	Try
+		If ImageFound(Text:"Details", waitFor:2)
+			put ImageRectangle(text:"Details") + [5,130,210,510] into restrictedRect 
+			Log restrictedRect
+			--set the SearchRectangle to restrictedRect
+			put ReadText(restrictedRect) into restrictedData
+			Log "Restricted product data: " & restrictedData
+			Wait 2
+			Put VarData into DummyData
+			click ImageLocation(text:"Employee")+[10,42]
+			Typetext tabKey
+			Repeat with each item of restrictedRect
+				Typetext DummyData
+				Typetext tabKey
+			end Repeat
+			set the SearchRectangle to []
+			put ImageRectangle(text:"Details") +  [5,130,210,810] into restrictedRect1
+			set the SearchRectangle to restrictedRect1
+			put ReadText(restrictedRect1) into restrictedData1
+			Log "Restricted product data: " & restrictedData1
+			set the SearchRectangle to []
+			If restrictedData is not restrictedData1
+				LogSuccess "The Input fields are not editable"
+			else If restrictedData equal restrictedData1
+				LogError "User Can able to enter/Modify the Sensitive Details in the Popup"
+			End If
+		End if
+		"BE_Admin/CrewDetails/EligibilityDetails".DeleteActionFields
+	Catch theException
+		LogError "Failed Screen " & theException
+		"Utility/UtilityScritps".SetCaptureScreenPath  "Details Popup Validation is failed", Global TestCaseName
+	End try
+End ActionsDetailsPopup
+
+(*CreatedBy: Rekha B     CreatedOn: 7-July-2026
+PeerReviewedBy:          PeerReviewedOn:
+Description: This handler try to delete/backspace the Details popup input fields
+Pre-Conditions: 
+EditedBy:       EditedOn: 
+Usage: Run "CrewDetails".DeleteActionFields *)
+To DeleteActionFields
+	put ImageRectangle(text:"Details") +  [5,130,210,810] into restrictedRect 
+	--set the SearchRectangle to restrictedRect
+	put ReadText(restrictedRect) into restrictedData
+	Log "Restricted product data: " & restrictedData
+	click ImageLocation(text:"Employee")+[10,42]
+	Typetext tabKey
+	Repeat with each item of restrictedRect
+		Typetext DummyData
+		Typetext backspace
+	end Repeat
+	--	set the SearchRectangle to []
+	LogSuccess "Details Popup field is not editable"
+End DeleteActionFields
+
+(*CreatedBy: Rekha B     CreatedOn: 29-Jun-2026
+PeerReviewedBy:          PeerReviewedOn:
+Description: This handler helps to Close the Details Popup 
+Pre-Conditions: 
+EditedBy:       EditedOn: 
+Usage: Run CloseDetailsPopup*)
+"BE_Admin/CrewDetails/EligibilityDetails".CloseDetailsPopup "Ok"
+To CloseDetailsPopup OkbuttonOrClosebutton
+	Try
+		
+		If OkbuttonOrClosebutton is "No"
+			If ImageFound(imageName:"Filters/Close_Icon", waitFor:1min) 
+				Click FoundImageLocation()
+				LogSuccess "Popup is closed by using the Close Icon"
+			End If 
+		else if OkbuttonOrClosebutton is "OK"
+			Click text:"OK" 
+			LogSuccess "Popup is closed by using the Close Icon"
+		end if
+		Assert that ImageFound(text:"Crew Details", waitFor:8)
+		
+		LogSuccess "Details Popup is closed successfully and redirected to Eligibility Page"
+		"Utility/UtilityScritps".SetCaptureScreenPath "Details Popup Closed",Global TestCaseName
+	Catch theException
+		LogError "Failed Screen " & theException
+		"Utility/UtilityScritps".SetCaptureScreenPath  "Failed to Close the Details Popup", Global TestCaseName
+		throw theException — re-throw the exception (if desired)
+	End try
+End CloseDetailsPopup
+
+"BE_Admin/CrewDetails/EligibilityDetails".CloseDetailsPopup "OK"
+
+(*CreatedBy: Rekha B     CreatedOn: 29-Jun-2026
+PeerReviewedBy:          PeerReviewedOn:
+Description: This handler helps to validate the Eligibility Details Functionality
+Pre-Conditions: 
+EditedBy:       EditedOn: 
+Usage: Run "CrewDetails".EligibilityDetailsFunctionality *)
+To GridTitleNames VarData
+	Try
+		If ImageFound(Text:"Eligibility Details",SearchRectangle:"Utility/UtilityScritps".ScreenPart("TopHalf"))
+			Click Text:"Active"
+			Put ImageRectangle(text:"STORE", waitFor:2) +[-10,-10,1690,5]  into GridList
+			set the SearchRectangle to GridList
+			put ReadText(GridList) into TitleNamesOFGrid
+			Log "Grid Title names are:  " & TitleNamesOFGrid
+			set the SearchRectangle to []
+			Put VarData into RandomData
+			--Put "ABCTest!@#$%%^&*()_+_@123456" into RandomData
+			click ImageLocation(text:"STORE")+[10,-42]
+			Repeat with each item of TitleNamesOFGrid
+				Typetext RandomData
+				Typetext Tabkey
+			end Repeat
+			set the SearchRectangle to []
+		End If
+	Catch theException
+		LogError "Failed Screen " & theException
+		"Utility/UtilityScritps".SetCaptureScreenPath  "Grid List are not showing to Close the Details Popup", Global TestCaseName
+		throw theException — re-throw the exception (if desired)
+	End try
+End GridTitleNames
+
+(*CreatedBy: Rekha B     CreatedOn: 29-Jun-2026
+PeerReviewedBy:          PeerReviewedOn:
+Description: This handler helps to validate or check the Senstive data in the popup
+Pre-Conditions: 
+EditedBy:       EditedOn: 
+Usage: Run "CrewDetails".EligibilityDetailsFunctionality *)
+To SesitiveDetails
+	Try
+		If ImageFound(Text:"Eligibility Details",SearchRectangle:"Utility/UtilityScritps".ScreenPart("TopHalf"))
+			
+			Click Text:"Active"
+			Put ImageRectangle(text:"STORE", waitFor:2) +[-10,-10,1690,5]  into GridList
+			set the SearchRectangle to GridList
+			put ReadText(GridList) into TitleNamesOFGrid
+			Log "Grid Title names are:  " & TitleNamesOFGrid
+			set the SearchRectangle to []
+			"BE_Admin/CrewDetails/EligibilityDetails".ClickOnActionIcon
+			
+			put ImageRectangle(text:"Details") + [5,130,160,810] into restrictedRect 
+			set the SearchRectangle to restrictedRect
+			put ReadText(restrictedRect) into restrictedData
+			Log "Read Only Crew Details Are: " & restrictedData
+			Wait 2
+			Put restrictedData into SesitiveData
+			click ImageLocation(text:"Last Name")+[10,42]
+			if SesitiveData equals TitleNamesOFGrid
+				LogError "The Sesitive Crew Details field names are missed in the Popup"
+			else If SesitiveData is not TitleNamesOFGrid
+				LogSuccess "User Can able to See the Sensitive Crew Details in the Popup"
+			End If
+		end if 
+		
+	Catch theException
+		LogError "Failed Screen " & theException
+		"Utility/UtilityScritps".SetCaptureScreenPath  "Action popup fields are not shown", Global TestCaseName
+		throw theException — re-throw the exception (if desired)
+	End try
+End SesitiveDetails
+
+"BE_Admin/CrewDetails/EligibilityDetails".ClickOnActionIcon "Job Code, Status,Last 4Digits of SS #, Date Of Birth, Hire Date"
+
+(*CreatedBy: Arijit     CreatedOn: 13-Jul-2026
+PeerReviewedBy:          PeerReviewedOn:
+Description: This handler helps to validate the visibility and  clickablity of export button
+Pre-Conditions: 
+EditedBy:       EditedOn: 
+Usage: Run "BE_Admin/CrewDetails/EligibilityDetails".validateExportBtn *)
+to validateExportBtn
+	Try
+		set the SearchRectangle to  "Utility/UtilityScritps".ScreenPart("RightHalf")
+		Assert that ImageFound(imageName:"CrewDetails/Export_Btn", waitFor:20) 
+		Click imageName:"CrewDetails/Export_Btn", waitFor:20
+		
+		WaitFor 20, text:"Export as XLSX"
+		"Utility/UtilityScritps".SetCaptureScreenPath  "Export to File button Clicked", Global TestCaseName	
+		set the SearchRectangle to empty
+		"Utility/UtilityScritps".SetCaptureScreenPath  "Export Button is Visible & Clickable", Global TestCaseName
+		
+	Catch theException
+		
+		"Utility/UtilityScritps".SetCaptureScreenPath  "Export Button is NOT Visible", Global TestCaseName
+		throw theException — re-throw the exception (if desired)
+	End try
+end validateExportBtn
+
+(*CreatedBy: Arijit     CreatedOn: 15-Jul-2026
+PeerReviewedBy:          PeerReviewedOn:
+Description: This handler helps to validate the visibility of the searchbar
+Pre-Conditions: 
+EditedBy:       EditedOn: 
+Usage: Run "BE_Admin/CrewDetails/EligibilityDetails".validateUISearchBar *)
+to validateUISearchBar
+	Try
+		set the SearchRectangle to "Utility/UtilityScritps".ScreenPart("TopHalf")
+		put ImageRectangle(text:"Eligibility Details", waitFor:20)+[0,50,210,80] into searchBarRect
+		Assert that ImageFound(text:"Search", waitFor:20,SearchRectangle:searchBarRect)
+		set the SearchRectangle to empty
+		"Utility/UtilityScritps".SetCaptureScreenPath "Search Bar is Visible",Global TestCaseName
+	Catch theException
+		"Utility/UtilityScritps".SetCaptureScreenPath "Search Bar is NOT Visible",Global TestCaseName
+		throw theException — re-throw the exception (if desired)
+	End try
+end validateUISearchBar

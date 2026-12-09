@@ -1,0 +1,45 @@
+{
+	"entries": [
+		{
+				"message": "Running BE_Admin/ApplicationAccess/Login.script",
+				"identifier": "START",
+				"timestamp": "2026-09-21 09:42:40.278 +0000"
+			},
+		{
+				"handlerName": "on_adminlogin",
+				"timestamp": "2026-09-21 09:42:41.107 +0000",
+				"scriptName": "BE_Admin/ApplicationAccess/Login.script",
+				"message": "found at (958, 531)",
+				"image": "(TEXT:\"CONTINUE TO SIGN IN\")",
+				"handlerLine": 3,
+				"identifier": "imagefound"
+			},
+		{
+				"handlerName": "on_adminlogin",
+				"timestamp": "2026-09-21 09:42:41.258 +0000",
+				"message": "at (958, 531)",
+				"scriptName": "BE_Admin/ApplicationAccess/Login.script",
+				"handlerLine": 4,
+				"identifier": "click"
+			},
+		{
+				"handlerName": "on_adminlogin",
+				"timestamp": "2026-09-21 09:42:42.387 +0000",
+				"message": "Searching For Image: OCR Error: Operation was aborted",
+				"scriptName": "BE_Admin/ApplicationAccess/Login.script",
+				"handlerLine": 5,
+				"identifier": "Exception"
+			},
+		{
+				"message": "(Duration:\"2.405\", Errors:\"1\", Exceptions:\"1\", StartTime:\"2026-09-21 09:42:40 +0000\", Successes:\"0\", TestCase:\"BE_Admin/ApplicationAccess/Login.script\", Warnings:\"0\")",
+				"identifier": "EndTestCase",
+				"timestamp": "2026-09-21 09:42:42.689 +0000"
+			},
+		{
+				"message": "Execution Time 0:00:02 BE_Admin/ApplicationAccess/Login.script",
+				"identifier": "ABORTED",
+				"timestamp": "2026-09-21 09:42:42.708 +0000"
+			}
+	],
+	"createdTimestamp": "2026-09-21 09:42:40.282 +0000"
+}

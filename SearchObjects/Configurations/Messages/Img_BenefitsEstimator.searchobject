@@ -1,0 +1,48 @@
+{
+	"originalcapturelocation": [
+		366,
+		354,
+		174,
+		25
+	],
+	"lastmodifieddate": 1784622990.543,
+	"createddate": 1784622990.543,
+	"name": "Configurations/Messages/Img_BenefitsEstimator",
+	"lastfounddate": 1784623246.9549999,
+	"ocrcapturestring": "Benefits Estimator ©",
+	"lastfoundlocation": [
+		366,
+		354,
+		174,
+		25
+	],
+	"testlocationdata": [
+		{
+				"connectionportnum": 3389,
+				"properties": {
+					"CropRectangle": "[0,0,0,0]",
+					"Rotate": 0,
+					"Scale": "    1",
+					"HotSpot": "[87,12]",
+					"Tolerance": "_63",
+					"Discrepancy": "_0",
+					"SearchType": "Smoothed for Text"
+				},
+				"sutinfo": {
+					"type": "Unknown RDP"
+				},
+				"name": "Configurations/Messages/Img_BenefitsEstimator.png",
+				"connectionname": "10.232.97.70",
+				"type": 1,
+				"connectionserverid": "10.232.97.70",
+				"capturerect": [
+					366,
+					354,
+					174,
+					25
+				],
+				"connectiontype": "RDP",
+				"capturedocrtext": "Benefits Estimator ©"
+			}
+	]
+}

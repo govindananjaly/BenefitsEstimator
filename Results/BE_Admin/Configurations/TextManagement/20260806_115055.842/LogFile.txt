@@ -1,0 +1,4 @@
+﻿2026-08-06 11:50:55.857 +0000	START		Running BE_Admin/Configurations/TextManagement.script
+2026-08-06 11:50:55.993 +0000	EndTestCase		(Duration:"0.132", Errors:"1", Exceptions:"0", StartTime:"2026-08-06 11:50:55 +0000", Successes:"0", TestCase:"BE_Admin/Configurations/TextManagement.script", Warnings:"0")
+2026-08-06 11:50:56.264 +0000	Error Screen	C:/Users/contract_brekha/Documents/GitHub/HR_BenefitEstimator/HR-BenefitEstimator.suite/Results/BE_Admin/Configurations/TextManagement/20260806_115055.842/Screen_Error.png	CapturedErrorScreenshot	1CDC2270-5CAC-B101-49B9-E5F4A9A00AF8
+2026-08-06 11:50:56.266 +0000	FAILURE	Screen_Error.png	STUnknownMessage: ERROR: No Such Command: 'https' -- Execution Time 0:00:00 BE_Admin/Configurations/TextManagement.script

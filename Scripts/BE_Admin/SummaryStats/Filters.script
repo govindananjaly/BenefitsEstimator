@@ -1,0 +1,143 @@
+﻿(*CreatedBy: Anjaly   CreatedOn: 13-Jul-2026
+PeerReviewedBy:          PeerReviewedOn:
+Description: This handler helps to open the Eligibility Details Popup
+Pre-Conditions: 
+EditedBy:       EditedOn: 
+Usage: Run "CrewDetails".NavigateToCrewDetails *)
+"BE_Admin/SummaryStats/Filters".NavigateToFilters
+To NavigateToFilters
+	Try
+		Click Text:"Filters",SearchRectangle:"Utility/UtilityScritps".ScreenPart("TopLeftQuadrant")
+		WaitFor 30, Text:"Filter List",SearchRectangle:"Utility/UtilityScritps".ScreenPart("RightHalf")
+		Assert that ImageFound(text:"Filter List",SearchRectangle:"Utility/UtilityScritps".ScreenPart("RightHalf")) 
+		"Utility/UtilityScritps".SetCaptureScreenPath "Filters Opened",Global TestCaseName
+	Catch theException
+		LogError "Failed Screen " & theException
+		"Utility/UtilityScritps".SetCaptureScreenPath  "Filters section failed to Load", Global TestCaseName
+		throw theException — re-throw the exception (if desired)
+	End try
+End NavigateToFilters
+(*CreatedBy: Anjaly G     CreatedOn: 16-Aug-2026 --- BE_265
+PeerReviewedBy:          PeerReviewedOn:
+Description: This handler helps Select store and verfy selected store displayed under search results
+Pre-Conditions: 
+EditedBy:       EditedOn: 
+Usage: Run "BE_Admin/SummaryStats/SummaryStatsTab".SelectStore "189" *)
+"BE_Admin/SummaryStats/Filters".SelectStore "3"
+
+To SelectStore inputvalu 
+	Try
+		"BE_Admin/CrewDetails/Filters".SelectStore inputvalu
+		set the SearchRectangle to "Utility/UtilityScritps".ScreenPart("BottomRightQuadrant")
+		Click text:"APPLY"
+		
+		"Utility/UtilityScritps".SetCaptureScreenPath "Entered value into the Store search bar",Global TestCaseName
+		
+		set the SearchRectangle to "Utility/UtilityScritps".ScreenPart("HorizontalMiddle")
+		put ImageRectangle(text:"STORE#", waitFor:20,ignoreSpaces:"yes")+[-10,-10,1200,60] into firstRow
+		log "First row"&& firstRow
+		put ImageRectangle(text:"STORE#", waitFor:20,SearchRectangle:firstRow)+[-10,15,55,55] into statusRect
+		put ReadText(statusRect) into statusText
+		log "statusText"&& statusText
+		if statusText is inputvalu then
+			LogSuccess input && "filter validation done succesfully"
+		end if
+		set the SearchRectangle to empty
+		"Utility/UtilityScritps".SetCaptureScreenPath "Filter is persisting on different pages",Global TestCaseName
+	Catch theException
+		"Utility/UtilityScritps".SetCaptureScreenPath "Not able to enter in the store search bar",Global TestCaseName
+		throw theException — re-throw the exception (if desired)
+	End try
+End SelectStore
+
+(*CreatedBy: Anjaly G     CreatedOn: 16-Aug-2026 --- BE_265
+PeerReviewedBy:          PeerReviewedOn:
+Description: This handler helps to verify Measurement period filter options
+Pre-Conditions: 
+EditedBy:       EditedOn: 
+Usage: Run "BE_Admin/SummaryStats/SummaryStatsTab".SelectStore "189" *)
+"BE_Admin/SummaryStats/Filters".SelectMeasurement "JUN 2025"
+
+To SelectMeasurement inputvalu 
+	Try
+		set the SearchRectangle to "Utility/UtilityScritps".ScreenPart("TopRightQuadrant")
+		Click ImageLocation(text:"Measurement Period")+[0,10]
+		Click ImageLocation(text:inputvalu)
+		
+		set the SearchRectangle to "Utility/UtilityScritps".ScreenPart("BottomRightQuadrant")
+		Click text:"APPLY"
+		
+		"Utility/UtilityScritps".SetCaptureScreenPath "Entered value into the Store search bar",Global TestCaseName
+		
+		set the SearchRectangle to "Utility/UtilityScritps".ScreenPart("TopRightQuadrant")
+		Assert that ImageFound(text:inputvalu, waitFor:30)
+		LogSuccess input && "filter validation done succesfully"
+		set the SearchRectangle to empty
+		"Utility/UtilityScritps".SetCaptureScreenPath "Filter is persisting on different pages",Global TestCaseName
+	Catch theException
+		"Utility/UtilityScritps".SetCaptureScreenPath "Not able to enter in the store search bar",Global TestCaseName
+		throw theException — re-throw the exception (if desired)
+	End try
+End SelectMeasurement
+
+(*CreatedBy: Anjaly G     CreatedOn: 16-Aug-2026 --- BE_265
+PeerReviewedBy:          PeerReviewedOn:
+Description: This handler Verify Filter options and its functionality
+Pre-Conditions: 
+EditedBy:       EditedOn: 
+Usage: Run "BE_Admin/SummaryStats/Filters".VerifyFilters "189" *)
+"BE_Admin/SummaryStats/Filters".VerifyFilters "Storesearch","3"
+To VerifyFilters typee,inputvalu
+	Try
+		if typee is "ValidateFilters" then
+			
+			"BE_Admin/SummaryStats/Filters".NavigateToFilters
+			"BE_Admin/SummaryStats/Filters".ValidateFiltersOptions
+			
+		Else if typee is  "Storesearch" then
+			
+			"BE_Admin/SummaryStats/Filters".NavigateToFilters
+			"BE_Admin/SummaryStats/Filters".SelectStore inputvalu
+			
+		Else if typee is  "MeasurementPeriod" then	
+			
+			"BE_Admin/SummaryStats/Filters".NavigateToFilters
+			"BE_Admin/SummaryStats/Filters".SelectMeasurement inputvalu
+			
+			
+		End If 
+		
+	Catch theException
+		
+		LogError "Failed Screen " & theException
+		"Utility/UtilityScritps".SetCaptureScreenPath  "Filter screen is failed Load", Global TestCaseName
+		
+		
+	End try
+	
+End VerifyFilters
+
+
+(*CreatedBy: Anjaly     CreatedOn: 29-Jun-2026
+PeerReviewedBy:          PeerReviewedOn:
+Description: This handler helps to Open the filters and validate Filter Options
+Pre-Conditions: 
+EditedBy:       EditedOn: 
+Usage: Run ValidateFiltersOptions*)
+"BE_Admin/SummaryStats/Filters".ValidateFiltersOptions
+To ValidateFiltersOptions
+	Try
+		Assert that ImageFound(text:"Store", waitFor:5, SearchRectangle:"Utility/UtilityScritps".ScreenPart("RightHalf"))
+		Assert that ImageFound(text:"Measurement", waitFor:5, SearchRectangle:"Utility/UtilityScritps".ScreenPart("RightHalf"))
+		"Utility/UtilityScritps".SetCaptureScreenPath "Filters Section is opened",Global TestCaseName
+		Assert that ImageFound(text:"APPLY", waitFor:5, SearchRectangle:"Utility/UtilityScritps".ScreenPart("BottomRightQuadrant"))
+		Assert that ImageFound(text:"CLEAR ALL", waitFor:5, SearchRectangle:"Utility/UtilityScritps".ScreenPart("BottomRightQuadrant"))
+		
+	Catch theException
+		LogError "Failed Screen " & theException
+		"Utility/UtilityScritps".SetCaptureScreenPath  "Filter screen is failed Load", Global TestCaseName
+	End try
+End ValidateFiltersOptions
+
+
+

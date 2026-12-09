@@ -1,0 +1,3 @@
+﻿2026-07-30 15:02:24.440 +0000	START		Running BE_Admin/Configurations/Messages.script
+2026-07-30 15:02:24.578 +0000	EndTestCase		(Duration:"0.133", Errors:"0", Exceptions:"0", StartTime:"2026-07-30 15:02:24 +0000", Successes:"1", TestCase:"BE_Admin/Configurations/Messages.script", Warnings:"0")
+2026-07-30 15:02:24.594 +0000	ABORTED		Execution Time 0:00:00 BE_Admin/Configurations/Messages.script

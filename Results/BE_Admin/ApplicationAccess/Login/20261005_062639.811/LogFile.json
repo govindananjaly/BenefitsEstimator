@@ -1,0 +1,60 @@
+{
+	"entries": [
+		{
+				"message": "Running BE_Admin/ApplicationAccess/Login.script",
+				"identifier": "START",
+				"timestamp": "2026-10-05 06:26:39.823 +0000"
+			},
+		{
+				"message": "(Duration:\"0.136\", Errors:\"0\", Exceptions:\"0\", StartTime:\"2026-10-05 06:26:39 +0000\", Successes:\"0\", TestCase:\"BE_Admin/ApplicationAccess/Login.script\", Warnings:\"0\")",
+				"identifier": "EndTestCase",
+				"timestamp": "2026-10-05 06:26:39.964 +0000"
+			},
+		{
+				"handlerName": "on_adminlogin",
+				"timestamp": "2026-10-05 06:26:40.111 +0000",
+				"message": "Remote Connection Unavailable",
+				"scriptName": "BE_Admin/ApplicationAccess/Login.script",
+				"handlerLine": 3,
+				"identifier": "Exception"
+			},
+		{
+				"handlerName": "on_adminlogin",
+				"timestamp": "2026-10-05 06:26:40.119 +0000",
+				"message": "Microsoft Login Failed, user should enter the valid credentials",
+				"scriptName": "BE_Admin/ApplicationAccess/Login.script",
+				"handlerLine": 48,
+				"identifier": "LogError"
+			},
+		{
+				"handlerName": "on_setcapturescreenpath",
+				"timestamp": "2026-10-05 06:26:40.241 +0000",
+				"message": "Screenshot folder cleared: folderPath",
+				"scriptName": "Utility/UtilityScritps.script",
+				"handlerLine": 27,
+				"identifier": "Log"
+			},
+		{
+				"handlerName": "on_setcapturescreenpath",
+				"timestamp": "2026-10-05 06:26:40.246 +0000",
+				"message": "Screenshot filename will be:",
+				"scriptName": "Utility/UtilityScritps.script",
+				"handlerLine": 32,
+				"identifier": "Log"
+			},
+		{
+				"handlerName": "on_setcapturescreenpath",
+				"timestamp": "2026-10-05 06:26:40.251 +0000",
+				"message": "Error Screen_06-26-40 AM.png",
+				"scriptName": "Utility/UtilityScritps.script",
+				"handlerLine": 32,
+				"identifier": "Log"
+			},
+		{
+				"message": "Execution Time 0:00:04 BE_Admin/ApplicationAccess/Login.script",
+				"identifier": "ABORTED",
+				"timestamp": "2026-10-05 06:26:44.146 +0000"
+			}
+	],
+	"createdTimestamp": "2026-10-05 06:26:39.825 +0000"
+}

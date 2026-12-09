@@ -1,0 +1,48 @@
+{
+	"originalcapturelocation": [
+		783,
+		433,
+		78,
+		28
+	],
+	"lastmodifieddate": 1787039160.904,
+	"createddate": 1787039160.904,
+	"name": "AdminLogin/Text_Signin",
+	"lastfounddate": 1791540632.448,
+	"ocrcapturestring": "Sig",
+	"lastfoundlocation": [
+		783,
+		433,
+		78,
+		28
+	],
+	"testlocationdata": [
+		{
+				"connectionportnum": 3389,
+				"properties": {
+					"CropRectangle": "[0,0,0,0]",
+					"Rotate": 0,
+					"Scale": "    1",
+					"HotSpot": "[39,14]",
+					"Tolerance": "_66",
+					"Discrepancy": "_0",
+					"SearchType": "Smoothed for Text"
+				},
+				"sutinfo": {
+					"type": "Unknown RDP"
+				},
+				"name": "AdminLogin/Text_Signin.png",
+				"connectionname": "10.232.97.70",
+				"type": 1,
+				"connectionserverid": "10.232.97.70",
+				"capturerect": [
+					783,
+					433,
+					78,
+					28
+				],
+				"connectiontype": "RDP",
+				"capturedocrtext": "Sig"
+			}
+	]
+}

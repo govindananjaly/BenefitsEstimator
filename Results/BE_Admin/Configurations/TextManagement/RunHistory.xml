@@ -1,0 +1,15 @@
+﻿<?xml version="1.0" encoding="UTF-8" ?>
+<runHistory script="BE_Admin/Configurations/TextManagement">
+ <run>
+  <RunDate>2026-08-06 11:50:55.842 +0000</RunDate>
+  <Status>Failure</Status>
+  <Duration>0.150000</Duration>
+  <Errors>1</Errors>
+  <Warnings>0</Warnings>
+  <Exceptions>0</Exceptions>
+  <Successes>0</Successes>
+  <LogFile>20260806_115055.842/LogFile.txt</LogFile>
+  <ReturnValue></ReturnValue>
+  <ErrorMessage>STUnknownMessage -- ERROR: No Such Command: &#x27;https&#x27;</ErrorMessage>
+ </run>
+</runHistory>

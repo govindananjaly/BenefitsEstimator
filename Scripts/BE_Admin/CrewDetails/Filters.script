@@ -1,0 +1,168 @@
+﻿(*CreatedBy: Rekha B     CreatedOn: 13-Jul-2026
+PeerReviewedBy:          PeerReviewedOn:
+Description: This handler helps to open the Eligibility Details Popup
+Pre-Conditions: 
+EditedBy:       EditedOn: 
+Usage: Run "CrewDetails".NavigateToCrewDetails *)
+To NavigateToFilters
+	Try
+		Click Text:"Filters",SearchRectangle:"Utility/UtilityScritps".ScreenPart("TopHalf")
+		WaitFor 5, Text:"Filter List",SearchRectangle:"Utility/UtilityScritps".ScreenPart("RightHalf")
+		Assert that ImageFound(text:"Filter List",SearchRectangle:"Utility/UtilityScritps".ScreenPart("RightHalf")) 
+		"Utility/UtilityScritps".SetCaptureScreenPath "Filters Opened",Global TestCaseName
+	Catch theException
+		LogError "Failed Screen " & theException
+		"Utility/UtilityScritps".SetCaptureScreenPath  "Filters section failed to Load", Global TestCaseName
+		throw theException — re-throw the exception (if desired)
+	End try
+End NavigateToFilters
+
+(*CreatedBy: Rekha B     CreatedOn: 29-Jun-2026
+PeerReviewedBy:          PeerReviewedOn:
+Description: This handler helps to Open the filters 
+Pre-Conditions: 
+EditedBy:       EditedOn: 
+Usage: Run ValidateFiltersOptions*)
+To ValidateFiltersOptions
+	Try
+		Assert that ImageFound(text:"Store", waitFor:5, SearchRectangle:"Utility/UtilityScritps".ScreenPart("RightHalf"))
+		Assert that ImageFound(text:"Current", waitFor:5, SearchRectangle:"Utility/UtilityScritps".ScreenPart("RightHalf"))
+		"Utility/UtilityScritps".SetCaptureScreenPath "Filters Section is opened",Global TestCaseName
+		Assert that ImageFound(text:"APPLY", waitFor:5, SearchRectangle:"Utility/UtilityScritps".ScreenPart("BottomRightQuadrant"))
+		Assert that ImageFound(text:"CLEAR ALL", waitFor:5, SearchRectangle:"Utility/UtilityScritps".ScreenPart("BottomRightQuadrant"))
+		Assert that ImageFound(Image:"Filters/Close_Icon", waitFor:5, SearchRectangle:"Utility/UtilityScritps".ScreenPart("TopRightQuadrant"))
+		Click text:"Store", waitFor:5, SearchRectangle:"Utility/UtilityScritps".ScreenPart("RightHalf")
+		Assert that ImageFound(text:"All Store", waitFor:5)
+		--Assert That ImageFound(imageName:"Filters/Search_Icon.png", waitFor:2)
+		Click text:"Current Employment Status", waitFor:5, SearchRectangle:"Utility/UtilityScritps".ScreenPart("RightHalf")
+		Assert that ImageFound(text:"All Status", waitFor:8)
+		"Utility/UtilityScritps".SetCaptureScreenPath "All Filter are Expanded",Global TestCaseName
+	Catch theException
+		LogError "Failed Screen " & theException
+		"Utility/UtilityScritps".SetCaptureScreenPath  "Filter screen is failed Load", Global TestCaseName
+End try
+End ValidateFiltersOptions
+
+(*CreatedBy: Rekha B     CreatedOn: 29-Jun-2026
+PeerReviewedBy:          PeerReviewedOn:
+Description: This handler helps to Click Apply/Close the buttons 
+Pre-Conditions: 
+EditedBy:       EditedOn: 
+Usage: Run FilterButtons "Apply"*)
+"BE_Admin/CrewDetails/Filters".FilterButtons "CLEAR ALL"
+To FilterButtons button
+	Try
+		Assert that ImageFound(Image:"Filters/Close_Icon", waitFor:15, SearchRectangle:"Utility/UtilityScritps".ScreenPart("TopRightQuadrant"))
+		Assert that ImageFound(text:"APPLY", waitFor:5, SearchRectangle:"Utility/UtilityScritps".ScreenPart("BottomRightQuadrant"))
+		Assert that ImageFound(text:"CLEAR ALL", waitFor:5, SearchRectangle:"Utility/UtilityScritps".ScreenPart("BottomRightQuadrant"))
+		If button is "APPLY"
+			Click text:"APPLY"
+			"Utility/UtilityScritps".SetCaptureScreenPath  "After Clicked on Apply Button", Global TestCaseName
+		else if button is "CLEAR ALL"
+			Click text:"CLEAR ALL"
+			Wait 2
+			Click Image:"Filters/Close_Icon"
+		End If
+	Catch theException
+		LogError "Failed Screen " & theException
+		"Utility/UtilityScritps".SetCaptureScreenPath  "Failed to close the Filter List", Global TestCaseName
+	End try
+End FilterButtons
+
+(*CreatedBy: Rekha     CreatedOn: 15-Jul-2026
+PeerReviewedBy:          PeerReviewedOn:
+Description: This handler helps to select the current status filter and apply it for both TD and ED
+Pre-Conditions: 
+EditedBy:       EditedOn: 
+Usage: Run  "BE_Admin/CrewDetails/Filters".selectCurrentStatusFilter "Active" *)
+to selectCurrentStatusFilter employestatus
+	set the SearchRectangle to "Utility/UtilityScritps".ScreenPart("RightHalf")
+	Click imagelocation(text:"Filter List")+[0,150]
+	Click text:employestatus, waitFor:20
+	"Utility/UtilityScritps".SetCaptureScreenPath  "Current Status Selected", Global TestCaseName
+	set the SearchRectangle to []
+end selectCurrentStatusFilter
+
+(*CreatedBy: Rekha     CreatedOn: 16-Jul-2026
+PeerReviewedBy:          PeerReviewedOn:
+Description: This handler helps to enter value into the store search bar
+Pre-Conditions: 
+EditedBy:       EditedOn: 
+Usage: Run "BE_Admin/CrewDetails/StoreSearch".inputToSearchBar "12" *)
+"BE_Admin/CrewDetails/Filters".StoreSearch "12"
+To SelectStore inputvalu
+	Try
+		set the SearchRectangle to "Utility/UtilityScritps".ScreenPart("TopRightQuadrant")
+		Click ImageLocation(text:"Store")+[0,10]
+		ScrollWheelDown 3	
+		Click ImageLocation(text:"All Store")+[0,120]
+		set the SearchRectangle to empty
+		"Utility/UtilityScritps".SetCaptureScreenPath "Entered value into the Store search bar",Global TestCaseName
+	Catch theException
+		"Utility/UtilityScritps".SetCaptureScreenPath "Not able to enter in the store search bar",Global TestCaseName
+		throw theException — re-throw the exception (if desired)
+	End try
+End SelectStore
+
+(*CreatedBy: Arijit     CreatedOn: 08-Jul-2026
+PeerReviewedBy:          PeerReviewedOn:
+Description: This handler helps to validate applied filter or search or both persisted during page navigation
+Pre-Conditions: 
+EditedBy:       EditedOn: 
+Usage: Run  "BE_Admin/CrewDetails/Pagination".validateTheAppliedFilterOrSearch "filter" *)
+
+"BE_Admin/CrewDetails/Filters".validateTheAppliedFilterOrSearch "filter","Leave of Absence"
+
+To validateTheAppliedFilterOrSearch typee,status
+	Try
+		if typee is "filter" then
+			set the SearchRectangle to "Utility/UtilityScritps".ScreenPart("HorizontalMiddle")
+			put ImageRectangle(text:"STORE#", waitFor:20,ignoreSpaces:"yes")+[-10,-10,1200,60] into firstRow
+			put ImageRectangle(text:status, waitFor:20,SearchRectangle:firstRow)+[-10,45,80,55] into statusRect
+			put ReadText(statusRect) into statusText
+			Assert that statusText=status 
+			set the SearchRectangle to empty
+			"Utility/UtilityScritps".SetCaptureScreenPath "Filter is persisting on different pages",Global TestCaseName
+			
+		else if typee is "search" then
+			
+			set the SearchRectangle to "Utility/UtilityScritps".ScreenPart("HorizontalMiddle")
+			put ImageRectangle(text:"STORE#", waitFor:20,ignoreSpaces:"yes")+[-10,-10,1200,60] into firstRow
+			
+			put ImageRectangle(text:"FIRST NAME", waitFor:20,SearchRectangle:firstRow)+[-10,45,40,55] into fNameRect
+			put ReadText(fNameRect) into fNameText
+			log fNameText
+			
+			put ImageRectangle(text:"LAST NAME", waitFor:20,SearchRectangle:firstRow)+[-10,45,40,55] into lNameRect
+			put ReadText(lNameRect) into lNameText
+			log lNameText
+			
+			Assert that (fNameText contains "ar" or lNameText contains "ar") 
+			set the SearchRectangle to empty
+			"Utility/UtilityScritps".SetCaptureScreenPath "Search Input Criteria is persisting on different pages",Global TestCaseName
+		else if typee is "both" then
+			
+			set the SearchRectangle to "Utility/UtilityScritps".ScreenPart("HorizontalMiddle")
+			put ImageRectangle(text:"STORE#", waitFor:20,ignoreSpaces:"yes")+[-10,-10,1200,60] into firstRow
+			put ImageRectangle(text:"CURRENT STATUS", waitFor:20,SearchRectangle:firstRow)+[-10,45,40,55] into statusRect
+			
+			put ReadText(statusRect) into statusText
+			Assert statusText=status
+			
+			put ImageRectangle(text:"FIRST NAME", waitFor:20,SearchRectangle:firstRow)+[-10,45,40,55] into fNameRect
+			put ReadText(fNameRect) into fNameText
+			log fNameText
+			
+			put ImageRectangle(text:"LAST NAME", waitFor:20,SearchRectangle:firstRow)+[-10,45,40,55] into lNameRect
+			put ReadText(lNameRect) into lNameText
+			log lNameText
+			
+			Assert that (fNameText contains "ar" or lNameText contains "ar")
+			set the SearchRectangle to empty
+			"Utility/UtilityScritps".SetCaptureScreenPath "Search+Filter Criteria is persisting on different pages",Global TestCaseName
+		end if
+	Catch theException
+		"Utility/UtilityScritps".SetCaptureScreenPath "Filter  or serach or both criteria is/are not persisting on different pages",Global TestCaseName
+		throw theException — re-throw the exception (if desired)
+	End try
+end validateTheAppliedFilterOrSearch

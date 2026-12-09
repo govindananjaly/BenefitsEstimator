@@ -1,0 +1,39 @@
+﻿(*CreatedBy: Anjaly G    CreatedOn: 18-Aug-2026
+PeerReviewedBy:          PeerReviewedOn:
+Description: This handler helps to open the Summary Stats
+Pre-Conditions: 
+EditedBy:       EditedOn: 
+Usage: Run "BE_Admin/SummaryStats/SummaryStatsTab".NavigateToSummaryStats *)
+"BE_Admin/SummaryStats/ImportDocs".ImportDocuments
+To ImportDocuments
+	Try
+		WaitFor 10, Text:"Summary Stats"
+		Assert that ImageFound(text:"Import Documents",SearchRectangle:"Utility/UtilityScritps".ScreenPart("TopHalf")) 
+		set the SearchRectangle to "Utility/UtilityScritps".ScreenPart("TopRightQuadrant")
+		Click Text:"Import Documents"
+		set the SearchRectangle to "Utility/UtilityScritps".ScreenPart("BottomHalf")
+		Click Text:"SELECT FILE"
+		(*set the SearchRectangle to "Utility/UtilityScritps".ScreenPart("TopHalf")
+		Typetext "Summary_Stats_Export_09_05_2026_06_14_AM"
+		set the SearchRectangle to "Utility/UtilityScritps".ScreenPart("HorizontalMiddle")
+		Click Text:"Open"
+		
+		set the SearchRectangle to "Utility/UtilityScritps".ScreenPart("BottomHalf")
+		Click Text:"UPLOAD"
+		set the SearchRectangle to "Utility/UtilityScritps".ScreenPart("BottomRightQuadrant")
+		Click "SummaryStats/Edit/Edit_icon"*)
+		
+		"Utility/UtilityScritps".SetCaptureScreenPath "Summary Stats tab  Clicked",Global TestCaseName
+	Catch theException
+		LogError "Failed Screen " & theException
+		"Utility/UtilityScritps".SetCaptureScreenPath  "Summary Stats tab failed to Load", Global TestCaseName
+		throw theException — re-throw the exception (if desired)
+	End try
+End ImportDocuments
+
+
+
+
+
+
+

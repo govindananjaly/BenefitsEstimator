@@ -1,0 +1,99 @@
+﻿(*CreatedBy: Rekha B     CreatedOn: 29-Jun-2026
+PeerReviewedBy:          PeerReviewedOn:
+Description: This handler helps to open the Transitional Duty section
+Pre-Conditions: 
+EditedBy:       EditedOn: 
+Usage: Run "CrewDetails".BE_TransitionalDuty *)
+To NavigateToTransitionalDuty
+	Try
+		Click Text:"Crew Details"
+		WaitFor 1min, Text:"Crew Details"
+		Assert that ImageFound(text:"Crew Details",SearchRectangle:"Utility/UtilityScritps".ScreenPart(TopHalf))
+		"Utility/UtilityScritps".SetCaptureScreenPath "Crew Details Opened",Global TestCaseName
+		Click Text:"Transitional Duty",WaitFor:2
+		"Utility/UtilityScritps".SetCaptureScreenPath "Transitional Duty Details Opened",Global TestCaseName
+	Catch theException
+		LogError "Failed Screen " & theException
+		"Utility/UtilityScritps".SetCaptureScreenPath  "Transitional Duty tab failed to Load", Global TestCaseName
+		throw theException — re-throw the exception (if desired)
+	End try
+End NavigateToTransitionalDuty
+
+
+(*CreatedBy: Rekha B     CreatedOn: 29-Jun-2026
+PeerReviewedBy:          PeerReviewedOn:
+Description: This handler helps to Validate the Transitional Duty section
+Pre-Conditions: 
+EditedBy:       EditedOn: 
+Usage: Run "CrewDetails".TransitionalDutyUI *)
+To TransitionalDutyUI
+	Try
+		Click Text:"Active"
+		If ImageFound(Text:"Transitional Duty") then
+			Assert that ImageFound(text:"Filters", waitFor:2,SearchRectangle:"Utility/UtilityScritps".ScreenPart(TopHalf))
+			Put ImageRectangle(text:"Active", waitFor:2) +[-10,-10,290,5]  into GridValue
+			put ReadText(GridValue) into GridColumn
+			Log GridColumn
+			Assert that ImageFound(text:"Refresh from Dayforce", waitFor:2) with Exception"Refresh from Dayforce is not showing"
+			Assert that ImageFound(text:"Export to File", waitFor:2) with Exception"Export to File"
+			Put ImageRectangle(text:"Active", waitFor:2) +[-8,76,1390,-5]  into GridTitlesNames
+			put ReadText(GridTitlesNames) into TitleNamesOfTransitionalDuty
+			Log TitleNamesOfTransitionalDuty
+		End If
+		ScrollWheelDown 6
+		Assert that ImageFound(Text:"Crew Member Benefits App Version 2.0.0",SearchRectangle:"Utility/UtilityScritps".ScreenPart("BottomRightQuadrant"))
+		ScrollWheelUp 6
+		Assert that ImageFound(Text:"Last refresh on",SearchRectangle:"Utility/UtilityScritps".ScreenPart("TopRightQuadrant"))
+		Assert that ImageFound(Text:"Activate Message",SearchRectangle:"Utility/UtilityScritps".ScreenPart("TopRightQuadrant"))
+		EligibilityGridColumnDetails
+	Catch theException
+		LogError "Failed Screen " & theException
+		"Utility/UtilityScritps".SetCaptureScreenPath  "Transitional Duty UI Validation is failed", Global TestCaseName
+		throw theException — re-throw the exception (if desired)
+	End try
+End TransitionalDutyUI
+
+(*CreatedBy: Rekha B     CreatedOn: 29-Jun-2026
+PeerReviewedBy:          PeerReviewedOn:
+Description: This handler helps to validate the Eligibility Details Functionality
+Pre-Conditions: 
+EditedBy:       EditedOn: 
+Usage: Run "CrewDetails".EligibilityDetailsFunctionality *)
+To EligibilityGridColumnDetails
+	Click Text :"Transitional Duty"	
+	put ImageRectangle(text:"STORE") + [-10,40,50,519] into StoreColumn
+	set the SearchRectangle to StoreColumn
+	put ReadText(StoreColumn) into StoreDetails
+	Log "Store Numbers are: " & StoreDetails
+	set the SearchRectangle to []
+	
+	put ImageRectangle(text:"EMPLOYEE NAME") + [-10,40,50,519] into EmployeeNameColumn
+	set the SearchRectangle to EmployeeNameColumn
+	put ReadText(EmployeeNameColumn) into EmployeeNameColumnDetails
+	Log "Employee Name Column Details are: " & EmployeeNameColumnDetails
+	set the SearchRectangle to []
+
+	put ImageRectangle(text:"JOB") + [-10,40,50,519] into JOBColumn
+	set the SearchRectangle to JOBColumn
+	put ReadText(JOBColumn) into JOBColumnDetails
+	Log "Last Name Column Details are: " & JOBColumnDetails
+	set the SearchRectangle to []
+	
+	put ImageRectangle(text:"TD START DATE") + [-10,40,50,519] into TDStartDateColumn
+	set the SearchRectangle to TDStartDateColumn
+	put ReadText(TDStartDateColumn) into TDStartDateColumnDetails
+	Log "Current Status Column Details are: " & TDStartDateColumnDetails
+	set the SearchRectangle to []
+
+	put ImageRectangle(text:"HOURS WORKED") + [-10,40,50,519] into hrsColumn
+	set the SearchRectangle to hrsColumn
+	put ReadText(hrsColumn) into hrsColumnDetails
+	Log "Accrual Hours Column Details are: " & hrsColumnDetails
+	set the SearchRectangle to []
+
+	put ImageRectangle(text:"CURRENT EMPLOYMENT STATUS") + [-10,40,50,519] into Currentstaus
+	set the SearchRectangle to Currentstaus
+	put ReadText(Currentstaus) into CurrentstausColumnDetails
+	Log "Accrual Hours Column Details are: " & CurrentstausColumnDetails
+	set the SearchRectangle to []
+End EligibilityGridColumnDetails

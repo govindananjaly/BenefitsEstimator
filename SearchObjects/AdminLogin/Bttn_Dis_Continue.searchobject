@@ -1,0 +1,48 @@
+{
+	"originalcapturelocation": [
+		913,
+		703,
+		96,
+		21
+	],
+	"lastmodifieddate": 1788775224.562,
+	"createddate": 1788775224.562,
+	"name": "AdminLogin/Bttn_Dis_Continue",
+	"lastfounddate": 1788777727.0929999,
+	"ocrcapturestring": "CONTINUE",
+	"lastfoundlocation": [
+		913,
+		703,
+		96,
+		21
+	],
+	"testlocationdata": [
+		{
+				"connectionportnum": 3389,
+				"properties": {
+					"CropRectangle": "[0,0,0,0]",
+					"Rotate": 0,
+					"Scale": "    1",
+					"HotSpot": "[48,10]",
+					"Tolerance": "_8",
+					"Discrepancy": "_0",
+					"SearchType": "Smoothed for Text"
+				},
+				"sutinfo": {
+					"type": "Unknown RDP"
+				},
+				"name": "AdminLogin/Bttn_Dis_Continue.png",
+				"connectionname": "10.232.97.70",
+				"type": 1,
+				"connectionserverid": "10.232.97.70",
+				"capturerect": [
+					913,
+					703,
+					96,
+					21
+				],
+				"connectiontype": "RDP",
+				"capturedocrtext": "CONTINUE"
+			}
+	]
+}

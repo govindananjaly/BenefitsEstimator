@@ -1,0 +1,396 @@
+﻿(*CreatedBy: Anjaly G    CreatedOn: 18-Aug-2026
+PeerReviewedBy:          PeerReviewedOn:
+Description: This handler helps to open the Summary Stats
+Pre-Conditions: 
+EditedBy:       EditedOn: 
+Usage: Run "BE_Admin/SummaryStats/SummaryStatsTab".NavigateToSummaryStats *)
+"BE_Admin/SummaryStats/SummaryStatsTab".NavigateToSummaryStats 
+To NavigateToSummaryStats
+	Try
+		set the SearchRectangle to "Utility/UtilityScritps".ScreenPart("LeftHalf")	
+		Click Text:"Summary Stats"
+		WaitFor 1min, Text:"Summary Stats"
+		Assert that ImageFound(text:"Summary Stats",SearchRectangle:"Utility/UtilityScritps".ScreenPart("TopHalf")) 
+		"Utility/UtilityScritps".SetCaptureScreenPath "Summary Stats tab  Clicked",Global TestCaseName
+	Catch theException
+		LogError "Failed Screen " & theException
+		"Utility/UtilityScritps".SetCaptureScreenPath  "Summary Stats tab failed to Load", Global TestCaseName
+		throw theException — re-throw the exception (if desired)
+	End try
+End NavigateToSummaryStats
+
+(*CreatedBy: Anjaly     CreatedOn: 19-Aug-2026
+PeerReviewedBy: Done         PeerReviewedOn: 
+Description: Verifies field name available under Summary Stats 
+Pre-Conditions:
+EditedBy:       EditedOn:
+Usage: "BE_Admin/SummaryStats/SummaryStatsTab".verifySummaryStatsCol "FIRST NAME" *)
+
+"BE_Admin/SummaryStats/SummaryStatsTab".verifySummaryStatsCol "FIRST NAME" 
+
+to verifySummaryStatsCol FieldName
+
+	Try
+		
+		set the SearchRectangle to "Utility/UtilityScritps".ScreenPart("TopHalf")		
+		Assert that ImageFound(text:fieldname)
+		"Utility/UtilityScritps".SetCaptureScreenPath "Field available",Global TestCaseName
+		LogSuccess FieldName && " Field displayed."
+		"Utility/UtilityScritps".SetCaptureScreenPath  "Field Name Available", Global TestCaseName
+		
+	Catch theException
+		LogError "Failed Screen " & theException
+		"Utility/UtilityScritps".SetCaptureScreenPath  "Validation missing", Global TestCaseName
+		throw theException — re-throw the exception (if desired)
+	End try
+	
+end verifySummaryStatsCol
+
+
+(*CreatedBy: Anjaly     CreatedOn: 19-Aug-2026
+PeerReviewedBy: Done         PeerReviewedOn: 
+Description: Verifies the measurement period record.
+Pre-Conditions:
+EditedBy:       EditedOn:
+Usage:  "BE_Admin/SummaryStats/SummaryStatsTab".verifySummaryStatsRecord "FIRST NAME","Daniel"
+       *)
+"BE_Admin/SummaryStats/SummaryStatsTab".verifySummaryStatsRecord "FIRST NAME","Patrick"
+
+to verifySummaryStatsRecord fieldname,fieldvalue
+
+	Try
+		set the SearchRectangle to "Utility/UtilityScritps".ScreenPart("TopHalf")
+		Assert that ImageFound(text:fieldname)
+		put ImageRectangle(text:fieldname, waitFor:2)+[0,30,40,70] into searchBarRect
+		put ReadText(searchBarRect) into actualValue
+		Log "Actual Value :" && actualValue
+		Log "Input Value :" && fieldvalue
+		If  fieldname is "STORE #" then
+			if  actualValue is equal to fieldvalue then
+				LogSuccess fieldvalue && " validation done for "&&fieldname
+				"Utility/UtilityScritps".SetCaptureScreenPath "STORE # Validation Passed",Global TestCaseName
+				LogSuccess "STORE # " && fieldvalue
+			Else
+				LogError "STORE # Validation Failed"
+				"Utility/UtilityScritps".SetCaptureScreenPath "STORE # Validation Failed", Global TestCaseName
+			End If
+			
+			exit handler
+			
+		End if 
+		
+		
+		if fieldname is "EMPLOYEE #" then
+			if  actualValue is equal to fieldvalue then
+				LogSuccess fieldvalue && " validation done for "&&fieldname
+				"Utility/UtilityScritps".SetCaptureScreenPath "EMPLOYEE # Validation Passed",Global TestCaseName
+			Else
+				LogError "EMPLOYEE # Validation Failed"
+				"Utility/UtilityScritps".SetCaptureScreenPath "EMPLOYEE # Validation Failed",Global TestCaseName
+				
+			End If
+			exit handler
+		End if
+		
+		if fieldname is "FIRST NAME" then
+			
+			if  actualValue is equal to fieldvalue then 
+				LogSuccess fieldvalue && " validation done for "&&fieldname
+				"Utility/UtilityScritps".SetCaptureScreenPath "FIRST NAME Validation Passed",Global TestCaseName
+			Else
+				LogError "FIRST NAME Validation Failed"
+				"Utility/UtilityScritps".SetCaptureScreenPath "FIRST NAME Validation Failed", Global TestCaseName
+				
+			End If
+			
+			exit handler
+		End If 
+		
+		if fieldname is "LAST NAME" then
+			
+			if  actualValue is equal to fieldvalue then
+				LogSuccess fieldvalue && " validation done for "&&fieldname
+				"Utility/UtilityScritps".SetCaptureScreenPath "LAST NAME Validation Passed",Global TestCaseName
+			Else
+				LogError "LAST NAME Validation Failed"
+				"Utility/UtilityScritps".SetCaptureScreenPath "LAST NAME Validation Failed", Global TestCaseName
+				
+			End If
+			
+			exit handler
+		End If 
+		if fieldname is "HRS WORKED" then
+			
+			if  actualValue is equal to fieldvalue
+				LogSuccess fieldvalue && " validation done for "&&fieldname
+				"Utility/UtilityScritps".SetCaptureScreenPath "HRS WORKED Validation Passed",Global TestCaseName
+			Else
+				LogError "HRS WORKED Validation Failed"
+				"Utility/UtilityScritps".SetCaptureScreenPath "HRS WORKED Validation Failed", Global TestCaseName
+				
+			End If
+			
+			exit handler
+		End If 
+		if fieldname is "TOA HRS" then
+			
+			if  actualValue is equal to fieldvalue
+				LogSuccess fieldvalue && " validation done for "&&fieldname
+				"Utility/UtilityScritps".SetCaptureScreenPath "TOA HRS Validation Passed",Global TestCaseName
+			Else
+				LogError "TOA HRS Validation Failed"
+				"Utility/UtilityScritps".SetCaptureScreenPath "TOA HRS Validation Failed", Global TestCaseName
+				
+			End If
+			
+			exit handler
+		End If 
+		
+		
+	Catch theException
+		LogError "Failed Screen " & theException
+		"Utility/UtilityScritps".SetCaptureScreenPath  "Validation missing", Global TestCaseName
+		throw theException — re-throw the exception (if desired)
+	End try
+	
+end verifySummaryStatsRecord
+
+(*CreatedBy: Anjaly     CreatedOn: 27-Aug-2026
+PeerReviewedBy: Done         PeerReviewedOn: 
+Description: Verifies the VerifyDisplaySummaryStatsGrid record.
+Pre-Conditions:
+EditedBy:       EditedOn:
+Usage:  "BE_Admin/SummaryStats/SummaryStatsTab".VerifyDisplaySummaryStatsGrid "gridcol","FIRST NAME","Patrick"
+       *)
+"BE_Admin/Configurations/MPTH".VerifyReadonlyEditablecolumn "FIRST NAME","Patrick"
+"BE_Admin/SummaryStats/SummaryStatsTab".VerifyDisplaySummaryStatsGrid "gridcol","FIRST NAME","Patrick"
+
+To VerifyDisplaySummaryStatsGrid typee,fieldname,fieldvalue,fieldvalue2
+
+	Try
+		if typee is  "gridcol" then	
+			
+			"BE_Admin/SummaryStats/SummaryStatsTab".verifySummaryStatsRecord fieldname,fieldvalue
+			"Utility/UtilityScritps".SetCaptureScreenPath "Summary Stats Validation Passed",Global TestCaseName
+			
+		Else if typee is  "pagination" then	
+			
+			"BE_Admin/SummaryStats/SummaryStatsTab".pageNavigation fieldvalue
+			"BE_Admin/SummaryStats/SummaryStatsTab".pageNavigation fieldvalue2
+			"Utility/UtilityScritps".SetCaptureScreenPath "Pagination Validation Passed",Global TestCaseName
+			
+		Else if typee is  "readonly" then	
+			
+			"BE_Admin/Configurations/MPTH".VerifyReadonlyEditablecolumn fieldname,fieldvalue
+			"Utility/UtilityScritps".SetCaptureScreenPath "readonly Validation Passed",Global TestCaseName			
+			
+		End if
+		
+	Catch theException
+		Logerror "UI Validation Failed"
+		"Utility/UtilityScritps".SetCaptureScreenPath " UI Validation Failed ", Global TestCaseName
+		throw theException
+	End try
+	
+End VerifyDisplaySummaryStatsGrid
+
+
+(*CreatedBy: Anjaly     CreatedOn: 13-Jul-2026
+PeerReviewedBy:          PeerReviewedOn:
+Description: This handler helps to navigate to next page previous page
+Pre-Conditions: 
+EditedBy:       EditedOn: 
+Usage: Run  "BE_Admin/SummaryStats/SummaryStatsTab".pageNavigation "next" *)
+"BE_Admin/SummaryStats/SummaryStatsTab".pageNavigation "next" 
+"BE_Admin/SummaryStats/SummaryStatsTab".pageNavigation "prev" 
+to pageNavigation typee
+	ScrollWheelDown 10
+	if typee is "next" then
+		set the SearchRectangle to "Utility/UtilityScritps".ScreenPart("VerticalMiddle")
+		if ImageFound("CrewDetails/nxtPage") then
+			Click imageName:"CrewDetails/nxtPage", waitFor:90
+		else if ImageFound("CrewDetails/nxtPageHover") then
+			Click imageName:"CrewDetails/nxtPageHover", waitFor:90	
+		end if
+		set the SearchRectangle to empty
+	else if typee is "prev" then
+		
+		set the SearchRectangle to "Utility/UtilityScritps".ScreenPart("VerticalMiddle")
+		if ImageFound("CrewDetails/prvPage") then
+			Click imageName:"CrewDetails/prvPage", waitFor:20
+		else if ImageFound("CrewDetails/prvPageHover") then
+			Click imageName:"CrewDetails/prvPageHover", waitFor:20	
+		end if
+		
+		set the SearchRectangle to empty
+		
+	end if
+end pageNavigation
+
+(*CreatedBy: Anjaly     CreatedOn: 13-Jul-2026
+PeerReviewedBy:          PeerReviewedOn:
+Description: This handler helps to enter into the search bar
+Pre-Conditions: 
+EditedBy:       EditedOn: 
+Usage: Run "BE_Admin/CrewDetails/Search".inputToSearchBar "Mark","FIRST NAME" *)
+
+"BE_Admin/SummaryStats/SummaryStatsTab".inputToSearchBar "Anjaly","FIRST NAME"
+
+"BE_Admin/SummaryStats/SummaryStatsTab".inputToSearchBar "1000047","EMPLOYEE #"
+to inputToSearchBar input,fieldname
+	Try
+		set the SearchRectangle to "Utility/UtilityScritps".ScreenPart("TopHalf")
+		Click ImageLocation(text:"Summary Stats Published")+[0,80]
+		typeText input
+		set the SearchRectangle to empty
+		"Utility/UtilityScritps".SetCaptureScreenPath "Entered value into the search bar",Global TestCaseName
+		put ImageRectangle(text:"STORE#", waitFor:60,ignoreSpaces:"yes")+[-10,-10,1200,60] into firstRow
+		put ImageRectangle(text:fieldname, waitFor:60,ignoreSpaces:"yes",SearchRectangle:firstRow)+[-10,45,40,55] into fNameRectFirst
+		put ReadText(fNameRectFirst) into fNameText
+		if fNameText is input then
+			LogSuccess input && " validation done for "&&fieldname
+		Else 
+			Assert that [ImageFound(text:"No records match your search", waitFor:60)]
+			LogSuccess "No records match your search validation done for "&&fieldname
+			set the SearchRectangle to "Utility/UtilityScritps".ScreenPart("TopHalf")
+			Click ImageLocation(text:"Summary Stats Published")+[0,80]
+			TypeText controlKey,a
+			typeText controlKey,backspace
+			Assert that ImageFound(text:"STORE#", waitFor:60)
+			LogSuccess input && " validation done for "&&fieldname
+			
+		end if
+		"Utility/UtilityScritps".SetCaptureScreenPath "Search Validation Passed",Global TestCaseName
+	Catch theException
+		"Utility/UtilityScritps".SetCaptureScreenPath "Not able to enter in the search bar",Global TestCaseName
+		throw theException — re-throw the exception (if desired)
+	End try
+end inputToSearchBar
+
+(*CreatedBy: Anjaly G     CreatedOn: 16-Aug-2026 --- BE_265
+PeerReviewedBy:          PeerReviewedOn:
+Description: This handler helps to enter value into the store search bar
+Pre-Conditions: 
+EditedBy:       EditedOn: 
+Usage: Run "BE_Admin/SummaryStats/SummaryStatsTab".SelectStore "189" *)
+"BE_Admin/SummaryStats/SummaryStatsTab".SelectStore "189"
+
+To SelectStore inputvalu 
+	Try
+		set the SearchRectangle to "Utility/UtilityScritps".ScreenPart("TopRightQuadrant")
+		Click ImageLocation(text:"Store")+[0,10]
+		Click ImageLocation(text:"All Store")+[0,50]
+		TypeText inputvalu
+		Click ImageFound(text:inputvalu, waitFor:20)+[0,50]
+		set the SearchRectangle to "Utility/UtilityScritps".ScreenPart("BottomRightQuadrant")
+		Click text:"APPLY"
+		
+		"Utility/UtilityScritps".SetCaptureScreenPath "Entered value into the Store search bar",Global TestCaseName
+		
+		set the SearchRectangle to "Utility/UtilityScritps".ScreenPart("HorizontalMiddle")
+		put ImageRectangle(text:"STORE#", waitFor:20,ignoreSpaces:"yes")+[-10,-10,1200,60] into firstRow
+		log "First row"&& firstRow
+		put ImageRectangle(text:"STORE#", waitFor:20,SearchRectangle:firstRow)+[-10,15,55,55] into statusRect
+		put ReadText(statusRect) into statusText
+		log "statusText"&& statusText
+		if statusText is inputvalu then
+			LogSuccess input && "filter validation done succesfully"
+		end if
+		set the SearchRectangle to empty
+		"Utility/UtilityScritps".SetCaptureScreenPath "Filter is persisting on different pages",Global TestCaseName
+	Catch theException
+		"Utility/UtilityScritps".SetCaptureScreenPath "Not able to enter in the store search bar",Global TestCaseName
+		throw theException — re-throw the exception (if desired)
+	End try
+End SelectStore
+
+(*CreatedBy: Anjaly G     CreatedOn: 16-Aug-2026 --- BE_265
+PeerReviewedBy:          PeerReviewedOn:
+Description: This handler helps to verify Measurement period filter options
+Pre-Conditions: 
+EditedBy:       EditedOn: 
+Usage: Run "BE_Admin/SummaryStats/SummaryStatsTab".SelectStore "189" *)
+"BE_Admin/SummaryStats/SummaryStatsTab".SelectMeasurement "JUN 2025"
+
+To SelectMeasurement inputvalu 
+	Try
+		set the SearchRectangle to "Utility/UtilityScritps".ScreenPart("TopRightQuadrant")
+		Click ImageLocation(text:"Measurement Period")+[0,10]
+		Click ImageLocation(text:inputvalu)
+		
+		set the SearchRectangle to "Utility/UtilityScritps".ScreenPart("BottomRightQuadrant")
+		Click text:"APPLY"
+		
+		"Utility/UtilityScritps".SetCaptureScreenPath "Entered value into the Store search bar",Global TestCaseName
+		
+		set the SearchRectangle to "Utility/UtilityScritps".ScreenPart("TopRightQuadrant")
+		Assert that ImageFound(text:inputvalu, waitFor:30)
+		LogSuccess input && "filter validation done succesfully"
+		set the SearchRectangle to empty
+		"Utility/UtilityScritps".SetCaptureScreenPath "Filter is persisting on different pages",Global TestCaseName
+	Catch theException
+		"Utility/UtilityScritps".SetCaptureScreenPath "Not able to enter in the store search bar",Global TestCaseName
+		throw theException — re-throw the exception (if desired)
+	End try
+End SelectMeasurement
+
+(*CreatedBy: Anjaly G     CreatedOn: 16-Aug-2026 --- BE_265
+PeerReviewedBy:          PeerReviewedOn:
+Description: This handler Verify Filter options and its functionality
+Pre-Conditions: 
+EditedBy:       EditedOn: 
+Usage: Run "BE_Admin/SummaryStats/SummaryStatsTab".SelectStore "189" *)
+
+To VerifyFilters typee,inputvalu
+	Try
+		if typee is "ValidateFilters" then
+			
+			"BE_Admin/CrewDetails/Filters".NavigateToFilters
+			"BE_Admin/SummaryStats/SummaryStatsTab".ValidateFiltersOptions
+			
+		Else if typee is  "Storesearch" then	
+			"BE_Admin/CrewDetails/Filters".NavigateToFilters
+			"BE_Admin/SummaryStats/SummaryStatsTab".SelectStore inputvalu
+			Exit handler
+		Else if typee is  "MeasurementPeriod" then	
+			
+			"BE_Admin/CrewDetails/Filters".NavigateToFilters
+			"BE_Admin/SummaryStats/SummaryStatsTab".SelectMeasurement inputvalu
+			Exit handler
+			
+		End If 
+		
+	Catch theException
+		
+		LogError "Failed Screen " & theException
+		"Utility/UtilityScritps".SetCaptureScreenPath  "Filter screen is failed Load", Global TestCaseName
+		
+		
+	End try
+	
+End VerifyFilters
+
+
+(*CreatedBy: Anjaly     CreatedOn: 29-Jun-2026
+PeerReviewedBy:          PeerReviewedOn:
+Description: This handler helps to Open the filters 
+Pre-Conditions: 
+EditedBy:       EditedOn: 
+Usage: Run ValidateFiltersOptions*)
+"BE_Admin/SummaryStats/SummaryStatsTab".ValidateFiltersOptions
+To ValidateFiltersOptions
+	Try
+		Assert that ImageFound(text:"Store", waitFor:5, SearchRectangle:"Utility/UtilityScritps".ScreenPart("RightHalf"))
+		Assert that ImageFound(text:"Measurement", waitFor:5, SearchRectangle:"Utility/UtilityScritps".ScreenPart("RightHalf"))
+		"Utility/UtilityScritps".SetCaptureScreenPath "Filters Section is opened",Global TestCaseName
+		Assert that ImageFound(text:"APPLY", waitFor:5, SearchRectangle:"Utility/UtilityScritps".ScreenPart("BottomRightQuadrant"))
+		Assert that ImageFound(text:"CLEAR ALL", waitFor:5, SearchRectangle:"Utility/UtilityScritps".ScreenPart("BottomRightQuadrant"))
+		
+	Catch theException
+		LogError "Failed Screen " & theException
+		"Utility/UtilityScritps".SetCaptureScreenPath  "Filter screen is failed Load", Global TestCaseName
+	End try
+End ValidateFiltersOptions
+
+
+

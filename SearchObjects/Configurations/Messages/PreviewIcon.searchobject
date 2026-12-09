@@ -1,0 +1,46 @@
+{
+	"lastmodifieddate": 1785832352.8329999,
+	"lastfoundlocation": [
+		915,
+		313,
+		78,
+		81
+	],
+	"originalcapturelocation": [
+		915,
+		313,
+		78,
+		81
+	],
+	"createddate": 1785832352.8329999,
+	"lastfounddate": 1791538385.8070002,
+	"testlocationdata": [
+		{
+				"connectionportnum": 3389,
+				"properties": {
+					"CropRectangle": "[0,0,0,0]",
+					"Rotate": 0,
+					"Scale": "    1",
+					"HotSpot": "[39,40]",
+					"Tolerance": "_45",
+					"Discrepancy": "_0",
+					"SearchType": "Tolerant of Background"
+				},
+				"sutinfo": {
+					"type": "Unknown RDP"
+				},
+				"name": "Configurations/Messages/PreviewIcon.png",
+				"connectionname": "10.232.97.70",
+				"type": 1,
+				"capturerect": [
+					915,
+					313,
+					78,
+					81
+				],
+				"connectiontype": "RDP",
+				"connectionserverid": "10.232.97.70"
+			}
+	],
+	"name": "Configurations/Messages/PreviewIcon"
+}

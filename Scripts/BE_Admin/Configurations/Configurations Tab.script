@@ -1,0 +1,48 @@
+﻿(*CreatedBy: Rekha B     CreatedOn: 20-Jul-2026
+PeerReviewedBy:          PeerReviewedOn:
+Description: This handler helps to open the Configurations Tab
+Pre-Conditions: 
+EditedBy:       EditedOn: 
+Usage: Run "Configurations".NavigateToCrewDetails *)
+To NavigateToConfiguratoins config
+	Try
+		Click Text: config
+		WaitFor 1min, Text:config
+		Assert that ImageFound(text:config,SearchRectangle:"Utility/UtilityScritps".ScreenPart("TopHalf")) 
+		"Utility/UtilityScritps".SetCaptureScreenPath "Configurations Clicked",Global TestCaseName
+	Catch theException
+		LogError "Failed Screen " & theException
+		"Utility/UtilityScritps".SetCaptureScreenPath  "Configurations tab failed to Load", Global TestCaseName
+		throw theException — re-throw the exception (if desired)
+	End try
+End NavigateToConfiguratoins
+
+"BE_Admin/Configurations/Configurations Tab".NavigateToConfiguratoins "Configurations"
+(*CreatedBy: Rekha B     CreatedOn: 20-Jul-2026
+PeerReviewedBy:          PeerReviewedOn:
+Description: This handler helps to validate the Configurations UI
+Pre-Conditions: 
+EditedBy:       EditedOn: 
+Usage: Run ConfigurationsValidations *)
+To ConfigurationsValidations
+	Try
+		Assert that ImageFound(text:"Benefits Estimator",SearchRectangle:"Utility/UtilityScritps".ScreenPart("TopLeftQuadrant"))
+		//Validate the LeftSide Panel 
+		Assert that ImageFound(text:"Text Management", IgnoreUnderscores:"Yes", caseSensitive:"Yes", IgnoreSpaces:"Yes", WaitFor:8)
+		Assert that ImageFound(Text:"Measurement Period", IgnoreUnderscores:"Yes", caseSensitive:"Yes", IgnoreSpaces:"Yes", contrastColor:"AutoDetect", contrast:"On", IgnoreNewlines:"Yes", WaitFor:8, contrastTolerance:"45")
+		Assert that ImageFound(text:"Resources", IgnoreUnderscores:"Yes", caseSensitive:"Yes", IgnoreSpaces:"Yes", WaitFor:8)
+		Assert that ImageFound(text:"Messages", IgnoreUnderscores:"Yes", caseSensitive:"Yes", IgnoreSpaces:"Yes", WaitFor:8)
+		Assert that ImageFound(text:"Useful Information", IgnoreUnderscores:"Yes", caseSensitive:"Yes", IgnoreSpaces:"Yes", WaitFor:8)
+		Assert that ImageFound(text:"CURRENT FORM", waitFor:2,SearchRectangle:"Utility/UtilityScritps".ScreenPart("TopHalf"))
+		Assert that ImageFound(text:"Form Type", waitFor:2,SearchRectangle:"Utility/UtilityScritps".ScreenPart("TopHalf"))
+		Assert that ImageFound(text:"Sections", waitFor:2,SearchRectangle:"Utility/UtilityScritps".ScreenPart("TopHalf"))
+		Assert that ImageFound(text:"Logout", waitFor:2,SearchRectangle:"Utility/UtilityScritps".ScreenPart("ToprightQuadrant"))
+		ScrollWheelDown 6
+		WaitFor 5, Text:"Crew Member Benefits App Version"
+		Assert that ImageFound(Text:"Crew Member Benefits App Version 2.0.0",SearchRectangle:"Utility/UtilityScritps".ScreenPart("BottomRightQuadrant"))
+		ScrollWheelUP 6
+	Catch theException
+		LogError "Failed Screen " & theException
+		"Utility/UtilityScritps".SetCaptureScreenPath "Page loading is failed", Global TestCaseName
+	End try
+End ConfigurationsValidations

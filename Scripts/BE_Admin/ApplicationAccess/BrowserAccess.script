@@ -1,0 +1,68 @@
+﻿(*CreatedBy: Rekha B     CreatedOn: 29-Jun-2026
+PeerReviewedBy:          PeerReviewedOn:
+Description: This handler helps to Open the window 
+Pre-Conditions: 
+EditedBy:       EditedOn: 
+Usage: Run ConnectionWarning*)
+To ConnectionWarning
+	Try
+		if ImageFound(Text:"Security Warning",waitFor:20,SearchRectangle:"Utility/UtilityScritps".ScreenPart("Center"))
+			typetext returnKey
+			set the SearchRectangle to []		
+		end if
+		Assert that ImageFound(imageName:"Browser_Img/Img_WindowsHome", waitFor:"60") with exception "Unable to Unlock remote machine"
+	Catch theException
+		LogError "Failed Screen " & theException
+		"Utility/UtilityScritps".SetCaptureScreenPath  "Failed to Open the SUT", Global TestCaseName
+		throw theException — re-throw the exception (if desired)
+	End try
+End ConnectionWarning
+
+(*CreatedBy: Rekha B     CreatedOn: 29-Jun-2026
+PeerReviewedBy:          PeerReviewedOn:
+Description: This handler helps to Launch the BE ApplicationURL
+Pre-Conditions: 
+EditedBy:       EditedOn: 
+Usage: Run LaunchURL "chrome","www.google.com" *)
+To LaunchURL browser,url
+	Try
+		typetext windowskey,r
+		waitfor 10, text:"Type the name of a program",SearchRectangle:"Utility/UtilityScritps".ScreenPart("BottomleftQuadrant")
+		set nextKeyDelay to 0.1
+		set the KeyDownDelay to .1 
+		wait 1
+		--typetext "msedge&" "&https://benefits-estimator.westus3.qa.traderjoes.cloud/admin",returnKey
+		typetext browser&" "&url,returnkey
+		typetext windowskey,upArrow
+		wait 2	
+		set the SearchRectangle to []	
+		"Utility/UtilityScritps".SetCaptureScreenPath "Application launched",Global TestCaseName
+	Catch theException
+		LogError "Failed Screen " & theException
+		"Utility/UtilityScritps".SetCaptureScreenPath  "Failed to Launch the Application", Global TestCaseName
+		throw theException — re-throw the exception (if desired)
+	End try
+End LaunchURL
+
+LaunchURL "msedge","https://benefits-estimator.westus3.qa.traderjoes.cloud/admin"
+LaunchURL "msedge","https://benefits-estimator.westus3.qa.traderjoes.cloud/"
+
+(*CreatedBy: Rekha B     CreatedOn: 29-Jun-2026
+PeerReviewedBy:          PeerReviewedOn:
+Description: This handler helps to refresh the BE Application
+Pre-Conditions: 
+EditedBy:       EditedOn: 
+Usage: Run RefreshScreen *)
+"BE_Admin/ApplicationAccess/BrowserAccess".RefreshBrowser "Personal Summary"
+To RefreshBrowser Section_name
+	Try
+		Typetext windows, controlKey, shiftKey, r
+		"Utility/UtilityScritps".SetCaptureScreenPath "Browser Refreshed",Global TestCaseName
+		WaitFor 1min, Text:"Configurations"
+		--Assert that ImageFound(text:Section_name)
+	Catch theException
+		LogError "Failed Screen " & theException
+		"Utility/UtilityScritps".SetCaptureScreenPath  "Failed to Refresh the Screen", Global TestCaseName
+		throw theException — re-throw the exception (if desired)
+	End try
+End RefreshBrowser

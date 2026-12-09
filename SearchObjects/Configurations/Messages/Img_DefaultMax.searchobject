@@ -1,0 +1,48 @@
+{
+	"originalcapturelocation": [
+		1776,
+		632,
+		69,
+		19
+	],
+	"lastmodifieddate": 1784905134.1859999,
+	"createddate": 1784905134.1859999,
+	"name": "Configurations/Messages/Img_DefaultMax",
+	"lastfounddate": 1785832377.993,
+	"ocrcapturestring": "500 / 500",
+	"lastfoundlocation": [
+		913,
+		332,
+		69,
+		19
+	],
+	"testlocationdata": [
+		{
+				"connectionportnum": 3389,
+				"properties": {
+					"CropRectangle": "[0,0,0,0]",
+					"Rotate": 0,
+					"Scale": "    1",
+					"HotSpot": "[34,9]",
+					"Tolerance": "_52",
+					"Discrepancy": "_0",
+					"SearchType": "Smoothed for Text"
+				},
+				"sutinfo": {
+					"type": "Unknown RDP"
+				},
+				"name": "Configurations/Messages/Img_DefaultMax.png",
+				"connectionname": "10.232.97.70",
+				"type": 1,
+				"connectionserverid": "10.232.97.70",
+				"capturerect": [
+					1776,
+					632,
+					69,
+					19
+				],
+				"connectiontype": "RDP",
+				"capturedocrtext": "500 / 500"
+			}
+	]
+}

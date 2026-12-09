@@ -1,0 +1,48 @@
+{
+	"originalcapturelocation": [
+		510,
+		255,
+		31,
+		23
+	],
+	"lastmodifieddate": 1784618534.6389999,
+	"createddate": 1784618534.6389999,
+	"name": "Configurations/Messages/Img_BE_TitleTooltip",
+	"lastfounddate": 1785145016.9780002,
+	"ocrcapturestring": "©",
+	"lastfoundlocation": [
+		513,
+		629,
+		31,
+		23
+	],
+	"testlocationdata": [
+		{
+				"connectionportnum": 3389,
+				"properties": {
+					"CropRectangle": "[0,0,0,0]",
+					"Rotate": 0,
+					"Scale": "    1",
+					"HotSpot": "[15,11]",
+					"Tolerance": "_45",
+					"Discrepancy": "_0",
+					"SearchType": "Tolerant of Background"
+				},
+				"sutinfo": {
+					"type": "Unknown RDP"
+				},
+				"name": "Configurations/Messages/Img_BE_TitleTooltip.png",
+				"connectionname": "10.232.97.70",
+				"type": 1,
+				"connectionserverid": "10.232.97.70",
+				"capturerect": [
+					510,
+					255,
+					31,
+					23
+				],
+				"connectiontype": "RDP",
+				"capturedocrtext": "©"
+			}
+	]
+}

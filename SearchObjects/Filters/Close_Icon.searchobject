@@ -1,0 +1,48 @@
+{
+	"originalcapturelocation": [
+		1863,
+		108,
+		22,
+		22
+	],
+	"lastmodifieddate": 1782731265.743,
+	"createddate": 1782731265.743,
+	"name": "Filters/Close_Icon",
+	"lastfounddate": 1785251703.1900001,
+	"ocrcapturestring": "X",
+	"lastfoundlocation": [
+		1874,
+		101,
+		22,
+		22
+	],
+	"testlocationdata": [
+		{
+				"connectionportnum": 3389,
+				"properties": {
+					"CropRectangle": "[0,0,0,0]",
+					"Rotate": 0,
+					"Scale": "    1",
+					"HotSpot": "[11,5]",
+					"Tolerance": "_45",
+					"Discrepancy": "_0",
+					"SearchType": "Tolerant of Background"
+				},
+				"sutinfo": {
+					"type": "Unknown RDP"
+				},
+				"name": "Filters/Close_Icon.png",
+				"connectionname": "10.232.97.70",
+				"type": 1,
+				"connectionserverid": "10.232.97.70",
+				"capturerect": [
+					1863,
+					108,
+					22,
+					22
+				],
+				"connectiontype": "RDP",
+				"capturedocrtext": "X"
+			}
+	]
+}

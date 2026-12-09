@@ -1,0 +1,70 @@
+﻿(*CreatedBy: Arijit     CreatedOn: 13-Jul-2026
+PeerReviewedBy:          PeerReviewedOn:
+Description: This handler helps to click on Export to file & Export as XLSX/CSV
+Pre-Conditions: 
+EditedBy:       EditedOn: 
+Usage: Run "BE_Admin/CrewDetails/ExportFunctionality".validateExportBtn *)
+to clickExportToFileXlCSV typee
+	set the SearchRectangle to "Utility/UtilityScritps".ScreenPart("RightHalf")
+	Assert that ImageFound(text:"Export to File", waitFor:8,SearchRectangle: "Utility/UtilityScritps".ScreenPart("RightHalf"))
+	if typee is "xlsx" then
+		Click text:"Export as XLSX", waitFor:20
+	else if typee is "csv" then
+		Click text:"Export as CSV", waitFor:20
+	end if
+	"Utility/UtilityScritps".SetCaptureScreenPath  "Exported the file", Global TestCaseName	
+	set the SearchRectangle to empty
+end clickExportToFileXlCSV
+
+(*CreatedBy: Arijit     CreatedOn: 13-Jul-2026
+PeerReviewedBy:          PeerReviewedOn:
+Description: This handler helps to validate the exported file format (.xlsx/.csv)
+Pre-Conditions: 
+EditedBy:       EditedOn: 
+Usage: Run "BE_Admin/CrewDetails/ExportFunctionality".validateExportBtn *)
+"BE_Admin/CrewDetails/ExportFunctionality".validateExportIsXlCSV ".xlsx"
+
+to validateExportIsXlCSV typee
+	Try
+		set the SearchRectangle to "Utility/UtilityScritps".ScreenPart("TopHalf")
+		WaitFor 20,imageName:"CrewDetails/CrewDetails_Title"
+		TypeText controlKey,"j"
+		
+		if ImageFound(text:"Downloads",caseSensitive:"yes") then
+			put ImageRectangle(text:"Downloads", waitFor:30)+[23,48,200,80] into fileName
+			Log fileName
+			"Utility/UtilityScritps".SetCaptureScreenPath  "Downloads List Opened", Global TestCaseName
+			put ReadText(fileName) into actualFileName
+			set the SearchRectangle to empty
+			
+			if typee is "xlsx" then
+				Assert that actualFileName ends with ".xlsx"
+			else if typee is "csv" then
+				Assert that actualFileName ends with ".csv"
+			end if
+			
+			"Utility/UtilityScritps".SetCaptureScreenPath "Downloaded the File", Global TestCaseName	
+			
+		else if ImageFound(text:"Download history",caseSensitive:"yes") then
+			
+			"Utility/UtilityScritps".SetCaptureScreenPath  "Downloads List Opened", Global TestCaseName
+			log "browser is chrome"
+			put ImageRectangle(text:"Download history", waitFor:20,caseSensitive:"yes")+[400,200,750,222] into fileName
+			set the SearchRectangle to fileName
+			put ReadText(fileName) into actualFileName
+			set the SearchRectangle to empty
+			
+			if typee is "xlsx" then
+				Assert that actualFileName ends with ".xlsx"
+			else if typee is "csv" then
+				Assert that actualFileName ends with ".csv"
+			end if
+			
+			"Utility/UtilityScritps".SetCaptureScreenPath  "Downloaded the File", Global TestCaseName	
+		end if
+	Catch theException
+		"Utility/UtilityScritps".SetCaptureScreenPath  "Exporting the file failed !", Global TestCaseName	
+		throw theException — re-throw the exception (if desired)
+	End try
+	
+end validateExportIsXlCSV

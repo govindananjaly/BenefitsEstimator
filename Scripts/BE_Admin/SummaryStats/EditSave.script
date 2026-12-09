@@ -1,0 +1,169 @@
+﻿(*CreatedBy: Anjaly G   CreatedOn: 26-Aug-2026
+PeerReviewedBy:          PeerReviewedOn:
+Description: This handler helps to Navigate ACTIONS , click on Edit and validate Edit functionality 
+EditedBy:       EditedOn: 
+Usage:"BE_Admin/SummaryStats/EditSave".ActionsVal "ACTIONS"*)
+"BE_Admin/SummaryStats/EditSave".ActionsVal "ACTIONS"
+To ActionsVal actions
+	Try
+		
+		set the SearchRectangle to "Utility/UtilityScritps".ScreenPart("TopHalf")
+		Click text:"TOTAL HOURS"
+		TypeText rightArrow
+		TypeText rightArrow
+		click ImageLocation(text:actions)+[-20,60]
+		"Utility/UtilityScritps".SetCaptureScreenPath "Actions",Global TestCaseName
+		LogSuccess "Actions Edit Opened succesfully"
+		"Utility/UtilityScritps".SetCaptureScreenPath "Clicked on ACTIONS and EDIT icon",Global TestCaseName
+	Catch theException
+		LogError "Failed Screen " & theException
+		"Utility/UtilityScritps".SetCaptureScreenPath  "Failed to click on Edit icon", Global TestCaseName
+	End try
+End ActionsVal
+
+(*CreatedBy: Anjaly G   CreatedOn: 26-Aug-2026
+PeerReviewedBy:          PeerReviewedOn:
+Description: This handler helps to Navigate ACTIONS , click on Audit history and validate  functionality 
+EditedBy:       EditedOn: 
+Usage:"BE_Admin/SummaryStats/EditSave".Audithistory "ACTIONS"*)
+"BE_Admin/SummaryStats/EditSave".Audithistory "ACTIONS"
+To Audithistory actions
+	Try
+		
+		set the SearchRectangle to "Utility/UtilityScritps".ScreenPart("TopHalf")
+		Click text:"TOTAL HOURS"
+		TypeText rightArrow
+		TypeText rightArrow
+		click ImageLocation(text:actions)+[10,60]
+		set the SearchRectangle to "Utility/UtilityScritps".ScreenPart("TopHalf")
+		Assert that ImageFound(text:"Audit Log", waitFor:10)
+		LogSuccess "Audit Log Opened succesfully"
+		"Utility/UtilityScritps".SetCaptureScreenPath "Clicked on ACTIONS and Audit Log icon",Global TestCaseName
+		Assert that ImageFound(text:"Field Name", waitFor:10)
+		LogSuccess "Field Name available under Audit Log"
+		Assert that ImageFound(text:"Updated By", waitFor:10)
+		LogSuccess "Updated By available under Audit Log"
+		
+	Catch theException
+		LogError "Failed Screen " & theException
+		"Utility/UtilityScritps".SetCaptureScreenPath  "Failed to click on Audit icon", Global TestCaseName
+	End try
+End Audithistory
+
+(*CreatedBy: Anjaly G   CreatedOn: 30-Aug-2026
+PeerReviewedBy:          PeerReviewedOn:
+Description: This handler helps to enter values under Edited Summary Stats Record 
+Pre-Conditions: 
+EditedBy:       EditedOn: 
+Usage:"BE_Admin/SummaryStats/EditSave".VerifyEditfield "Hours Worked","12"
+*)
+
+"BE_Admin/SummaryStats/EditSave".VerifyEditfield "Hours Worked","12"
+"BE_Admin/SummaryStats/EditSave".VerifyEditfield "TOA Hours","12"
+To VerifyEditfield fieldname,input
+	Try 
+		set the SearchRectangle to "Utility/UtilityScritps".ScreenPart("VerticalMiddle")
+		click ImageLocation(text:fieldname)+[10,30]
+		TypeText controlKey,a
+		TypeText input
+		"Utility/UtilityScritps".SetCaptureScreenPath  "Field value entered successfully", Global TestCaseName	
+	Catch theException
+		LogError "Failed Screen " & theException
+		"Utility/UtilityScritps".SetCaptureScreenPath  "Failed to enter field value", Global TestCaseName	
+	End try
+End VerifyEditfield
+
+(*CreatedBy: Anjaly     CreatedOn: 30-Aug-2026
+PeerReviewedBy:          PeerReviewedOn:
+Description: This handler helps to validate the edit icon is visibility in all the rows of the grid(Summary Stats)
+Pre-Conditions: 
+EditedBy:       EditedOn: 
+Usage: Run "BE_Admin/SummaryStats/Edit".checkEditIconVisibility *)
+"BE_Admin/SummaryStats/EditSave".checkEditIconVisibility
+to checkEditIconVisibility
+	Try 
+		set the SearchRectangle to "Utility/UtilityScritps".ScreenPart("TopHalf")
+		Click text:"TOTAL HOURS"
+		put ImageRectangle(text:"TOTAL HOURS", waitFor:20,caseSensitive:"yes",SearchRectangle:"Utility/UtilityScritps".ScreenPart("TopHalf"))+[-20,20,0,350] into srNoRect
+		put ImageRectangle(text:"ACTIONS", waitFor:20,caseSensitive:"yes",SearchRectangle:"Utility/UtilityScritps".ScreenPart("TopRightQuadrant")) into actionRect
+		put ImageRectangle(text:"ACTIONS", waitFor:20,SearchRectangle:srNoRect) into srRect
+		put [left of actionRect,top of srRect,right of actionRect,bottom of srRect]+[-30,-10,100,105] into actionIconRect
+		Assert that ImageFound(imageName:"SummaryStats/Edit/Edit_icon", waitFor:30,SearchRectangle:actionIconRect)
+		"Utility/UtilityScritps".SetCaptureScreenPath  "Edit Icon available", Global TestCaseName
+	Catch theException
+		LogError "Failed Screen " & theException
+		"Utility/UtilityScritps".SetCaptureScreenPath  "Edit Icon not available", Global TestCaseName	
+	End try
+end checkEditIconVisibility
+
+
+(*CreatedBy: Anjaly     CreatedOn:30-Aug-2026
+PeerReviewedBy:          PeerReviewedOn:
+Description: This handler to save the Summary Stats Edit form
+Pre-Conditions: 
+EditedBy:       EditedOn: 
+Usage:"BE_Admin/SummaryStats/EditSave".Save "SAVE"
+*)
+
+"BE_Admin/SummaryStats/EditSave".Save "SAVE"
+To Save input
+	Try
+		if input is "SAVE" then 
+			Assert that ImageFound(text:"SAVE", waitFor:2)
+			Click text:input
+			set the SearchRectangle to "Utility/UtilityScritps".ScreenPart("TopRightQuadrant")
+			Assert that ImageFound(Text:"Summary Stats record updated successfully")
+			LogSuccess "Summary Stats record updated successfully."
+			
+			"Utility/UtilityScritps".SetCaptureScreenPath  "Saved Successfully", Global TestCaseName 
+		Else if input is "CANCEL" 
+			put ImageRectangle(text:"TOTAL HOURS", waitFor:20,caseSensitive:"yes",SearchRectangle:"Utility/UtilityScritps".ScreenPart("TopHalf"))+[-20,20,0,350] into srNoRect
+			
+			Click text:"TOTAL HOURS"
+		End if 
+	Catch theException
+		LogError "Failed Screen " & theException
+		"Utility/UtilityScritps".SetCaptureScreenPath  "Not Saved", Global TestCaseName
+	End Try
+End Save
+
+
+(*CreatedBy: Anjaly G   CreatedOn: 30-Aug-2026
+PeerReviewedBy:          PeerReviewedOn:
+Description: This handler helps to verify Edit functionality
+Pre-Conditions: 
+EditedBy:       EditedOn: 
+Usage:"BE_Admin/SummaryStats/EditSave".VerifyEditfield "Hours Worked","12"
+*)
+"BE_Admin/SummaryStats/EditSave".ActionsVal "ACTIONS"
+"BE_Admin/SummaryStats/EditSave".Editvalidation "Audit","ACTIONS","Hours Worked","66","SAVE"
+To Editvalidation typee,actions,fieldname,input,input1
+	Try 
+		if typee is "AvailableEdit" then
+			"BE_Admin/SummaryStats/EditSave".ActionsVal actions
+			
+		Else if typee is "Edit" then
+			"BE_Admin/SummaryStats/EditSave".ActionsVal actions
+			"BE_Admin/SummaryStats/EditSave".VerifyEditfield fieldname,input
+		Else if typee is "Save" then	
+			"BE_Admin/SummaryStats/EditSave".ActionsVal actions
+			"BE_Admin/SummaryStats/EditSave".VerifyEditfield fieldname,input
+			"BE_Admin/SummaryStats/EditSave".Save input1
+		Else if typee is "Lastupdated" then
+			ScrollWheelDown 6
+			Assert that ImageFound(Text:"Last Imported by",SearchRectangle:"Utility/UtilityScritps".ScreenPart("BottomRightQuadrant"))
+		Else if typee is "Audit" then
+			"BE_Admin/SummaryStats/EditSave".ActionsVal actions
+			"BE_Admin/SummaryStats/EditSave".VerifyEditfield fieldname,input
+			"BE_Admin/SummaryStats/EditSave".Save input1
+			Typetext controlKey, F5
+			"BE_Admin/SummaryStats/EditSave".Audithistory actions
+		end if
+		
+	Catch theException
+		LogError "Failed Screen " & theException
+		"Utility/UtilityScritps".SetCaptureScreenPath  "Failed to enter field value", Global TestCaseName	
+	End try
+End Editvalidation
+
+

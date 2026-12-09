@@ -1,0 +1,102 @@
+﻿(*CreatedBy: Rekha B     CreatedOn: 29-Jun-2026
+PeerReviewedBy:          PeerReviewedOn:
+Description: This handler helps in indentifying text by dividing screen to different portions
+Pre-Conditions: 
+EditedBy:       EditedOn: 
+Usage: Run "Utility/UtilityScritps".ScreenPart("BottomleftQuadrant") *)
+
+Function ScreenPart Portion
+	// Set up an easy-to-maintain property list that stores the necessary multipliers for the specified screen portion parameter value 	
+	set screenPortions to {
+		
+		TopHalf: [[0,0],[1,.5]],
+		
+		BottomHalf: [[0,.5],[1,1]],
+		
+		LeftHalf: [[0,0],[.5,1]],
+		
+		RightHalf: [[.5,0],[1,1]],
+		
+		HorizontalMiddle: [[0,.25],[1,.75]],
+		
+		VerticalMiddle:[[.25,0],[.75,1]],
+		
+		TopLeftQuadrant:[[0,0],[.5,.5]],
+		
+		TopRightQuadrant:[[.5,0],[1,.5]],
+		
+		BottomLeftQuadrant:[[0,.5],[.5,1]],
+		
+		BottomRightQuadrant:[[.5,.5],[1,1]],
+		
+		Center:[[.25,.25],[.75,.75]],
+	}
+	set multiplier to screenPortions.(Portion) // Retrieves the value for the key in the property list. The name of the key is passed as a parameter into the function.	
+	// Error handling is needed in the event that an unrecognized parameter is passed to the function 	
+	if multiplier is empty then		
+		throw "Parameter error", Portion && "is not a recognized screen portion."		
+	end if 	
+	return [the remoteScreenSize,the remotescreenSize] * multiplier
+	
+End ScreenPart 
+
+(*CreatedBy: Rekha B     CreatedOn: 29-Jun-2026
+PeerReviewedBy:          PeerReviewedOn:
+Description: This handler creates folder for test case and saves all screenshots in that folder
+Pre-Conditions: 
+EditedBy:       EditedOn: 
+Usage: Run "Utility/UtilityScritps".SetCaptureScreenPath "Browser launched",Global TestCaseName *)
+
+To SetCaptureScreenPath	Screenshot,TestCaseName
+	// Generate a unique part for the filename (optional but recommended)
+	put the long time into timeStamp
+	replace "_" with "-" in timeStamp // Make timestamp filename-friendly
+	replace ":" with "-" in timeStamp
+	(*put "C:\Users\"&Global ScreenshotName&"\Documents\BenefitsEstimator\Results\Screenshots\" into customerFolder
+	put "C:\Users\"&Global ScreenshotName&"\Documents\BenefitsEstimator\Results\Screenshots\"&TestCaseName into SSFolder*)
+	
+	put "C:\Users\contract_brekha\Documents\BenefitsEstimator\Results\Screenshots\" into customerFolder
+	put "C:\Users\contract_brekha\Documents\BenefitsEstimator.suite\Results\Screenshots\"&TestCaseName into SSFolder
+	
+	// Check if the folder exists, if not, create it
+	if not there is a folder(customerFolder) then
+		createFolder customerFolder
+	end if
+	-- Clear folder only once per test run
+	if not the value of global FolderCleared then
+		if not there is a folder(SSFolder) then
+			createFolder SSFolder
+		else
+			-- Clear all files in the folder
+			put the files of SSFolder into fileList
+			repeat with each item filePath in fileList
+				delete file (SSFolder & "/" & filePath)
+			end repeat
+			set global FolderCleared to true
+			log "Screenshot folder cleared: " & folderPath
+		end if
+	end if
+	// Construct the filename
+	put Screenshot & "_" & timeStamp & ".png" into screenshotFileName
+	Log "Screenshot filename will be:", screenshotFileName	
+	// Define the full path for the screenshot
+	put SSFolder & "/" & screenshotFileName & ".png" into screenshotPath
+	// Capture the screenshot and save it to the defined folder
+	captureScreen screenshotPath
+	// Output message indicating success
+	log "Screenshot saved to: " & screenshotPath
+End SetCaptureScreenPath
+
+
+//Usage : UtilityScritps.DoubleclickTextAndTypeWithCoordinate "user","30","40","rekha"
+To clickTextAndTypeWithCoordinate text,x,y,value
+	try
+		click ImageLocation(waitfor:3,text:text)+[x,y]
+		Typetext controlkey,a
+		typetext value
+	catch exception
+		LogError "Failed Reason - "& theException — re-throw the exception (if desired)
+		
+	end try	
+End clickTextAndTypeWithCoordinate
+

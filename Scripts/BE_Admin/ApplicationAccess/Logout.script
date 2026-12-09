@@ -1,0 +1,40 @@
+﻿
+(*CreatedBy: Rekha B     CreatedOn: 29-Jun-2026
+PeerReviewedBy:          PeerReviewedOn:
+Description: This handler helps to Logout to the Application
+Pre-Conditions: 
+EditedBy:       EditedOn: 
+Usage: Run LogOutBenefitsEstimator *)
+To LogOutBenefitsEstimator
+	Try
+		if ImageFound(waitfor:2,Text:"Logout")
+			put ImageRectangle(Text:"Logout",SearchRectangle:"Utility/UtilityScritps".Screenpart("TopRightQuadrant"))+[-200,-5,50,250] into rect
+			set the SearchRectangle to rect
+			click {waitfor:7,text:"Log out",textDifference:2}
+			set the SearchRectangle to []
+			//cOMMENTING aSSERTION UNTIL THEY sIGN IS DEVELOPED
+			--Assert that ImageFound(text:"Login") with exception "Log out failed"
+			"Utility/UtilityScritps".SetCaptureScreenPath "Logged Out",Global TestCaseName		
+		end if
+		set the SearchRectangle to []
+	Catch theException
+		LogError "Failed Screen " & theException
+		"Utility/UtilityScritps".SetCaptureScreenPath "Logged Out Failed",Global TestCaseName	
+	End try
+End LogOutBenefitsEstimator
+
+(*CreatedBy: Rekha B     CreatedOn: 29-Jun-2026
+PeerReviewedBy:          PeerReviewedOn:
+Description: This handler helps to Close the Application
+Pre-Conditions: 
+EditedBy:       EditedOn: 
+Usage: Run CloseBrowser *)
+To CloseBrowser
+	Try
+		Typetext altKey,f4
+		set the searchrectangle to []
+	Catch theException
+		LogError "Failed Screen " & theException
+		"Utility/UtilityScritps".SetCaptureScreenPath "Close browser Failed",Global TestCaseName	
+	End try
+End CloseBrowser

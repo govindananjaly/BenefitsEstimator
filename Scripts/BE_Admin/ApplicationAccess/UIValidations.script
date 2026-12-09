@@ -1,0 +1,29 @@
+﻿(*CreatedBy: Rekha B     CreatedOn: 29-Jun-2026
+PeerReviewedBy:          PeerReviewedOn:
+Description: This handler helps to validate the UI
+Pre-Conditions: 
+EditedBy:       EditedOn: 
+Usage: Run LogOutBenefitsEstimator *)
+To HomePageValidations
+	Try
+		LogSuccess "Application Opened Successfully"
+		"Utility/UtilityScritps".SetCaptureScreenPath "Landed the Benefits Estimator Application",Global TestCaseName
+		Assert that ImageFound(text:"Benefits Estimator", waitFor:10) with exception "Benefits Estimator Application is not loaded"
+		//Validate the LeftSide Panel 
+		Assert that ImageFound(text:"Crew Details",WaitFor:2,SearchRectangle:"Utility/UtilityScritps".ScreenPart("TopLeftQuadrant"))
+		Assert that ImageFound(Text:"Configurations", WaitFor:2,SearchRectangle:"Utility/UtilityScritps".ScreenPart("TopLeftQuadrant"))
+		Assert that ImageFound(text:"Summary Stats", waitFor:2,SearchRectangle:"Utility/UtilityScritps".ScreenPart("TopLeftQuadrant"))
+		Assert that ImageFound(text:"User Maintenance", waitFor:2,SearchRectangle:"Utility/UtilityScritps".ScreenPart("TopLeftQuadrant"))
+		Assert that ImageFound(text:"Activate Message", waitFor:2,SearchRectangle:"Utility/UtilityScritps".ScreenPart("ToprightQuadrant"))
+		Assert that ImageFound(text:"Export to File", waitFor:2,SearchRectangle:"Utility/UtilityScritps".ScreenPart("ToprightQuadrant"))
+		Assert that ImageFound(text:"Logout", waitFor:2,SearchRectangle:"Utility/UtilityScritps".ScreenPart("ToprightQuadrant"))
+		Click Text:"Active"
+		ScrollWheelDown 6
+		WaitFor 5, Text:"Crew Member Benefits"
+		Assert that ImageFound(Text:"Crew Member Benefits App Version 2.0.0",SearchRectangle:"Utility/UtilityScritps".ScreenPart("BottomRightQuadrant"))
+		ScrollWheelUP 6
+	Catch theException
+		LogError "Failed Screen " & theException
+		"Utility/UtilityScritps".SetCaptureScreenPath "Page loading is failed", Global TestCaseName
+	End try
+End HomePageValidations

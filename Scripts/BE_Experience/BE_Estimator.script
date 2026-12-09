@@ -1,0 +1,353 @@
+﻿(*CreatedBy: Rekha B    CreatedOn: 10-Sept-2026
+PeerReviewedBy:          PeerReviewedOn:
+Description: This handler helps to Validate the Estimator Page
+Pre-Conditions: 
+EditedBy:       EditedOn: 
+Usage: Run "BE_Admin/BE_Experience/BE_Estimator".ValidateEstimatorPage *)
+"BE_Experience/BE_Estimator".ValidateEstimatorPage "Leave Details"
+To ValidateEstimatorPage beestimator
+	Try
+		if beestimator is "Hi"
+			set the SearchRectangle to "Utility/UtilityScritps".ScreenPart("TopHalf")
+			WaitFor 20, Text:"Benefits Estimator"
+			Assert that ImageFound(text:"Hi",SearchRectangle:"Utility/UtilityScritps".ScreenPart("TopHalf")) 
+			set the SearchRectangle to "Utility/UtilityScritps".ScreenPart("HorizontalMiddle")
+			Assert that ImageFound(text:"Benefits Eligibility Estimator is a tool that provides the status of your hours in the current measurement period for health insurance",SearchRectangle:"Utility/UtilityScritps".ScreenPart("TopHalf")) 
+			"Utility/UtilityScritps".SetCaptureScreenPath "Summary Stats tab  Clicked",Global TestCaseName
+		else if beestimator is "Measurement Period"
+			Assert that ImageFound(WaitFor: 5,text:"Measurement Period")
+			Put ImageRectangle(text:"Measurement Period", SearchRectangle:"Utility/UtilityScritps".ScreenPart("BottomHalf")) +[0,0,590,5]  into MeasurePeriod
+			log MeasurePeriod
+			set the SearchRectangle to MeasurePeriod
+			put ReadText(MeasurePeriod) into EstimatorPeriod
+			Log "Current Estimator is : " & EstimatorPeriod
+		else if beestimator is "Leave Details"
+			ScrollWheelDown 6
+			Assert that ImageFound(Text:"Have you been on leave during the current measurement period?")
+			
+		else if beestimator is "Exit"
+			ScrollWheelDown 5
+			Click Text:"EXIT"
+			Assert that ImageFound(WaitFor: 5,text:"Benefits Estimator",SearchRectangle:"Utility/UtilityScritps".ScreenPart("TopHalf"))
+			"Utility/UtilityScritps".SetCaptureScreenPath "Clicked On Exit Button",Global TestCaseName
+		end if
+	Catch theException
+		LogError "Failed Screen " & theException
+		"Utility/UtilityScritps".SetCaptureScreenPath  "Estimator Page is failed to Load", Global TestCaseName
+		throw theException — re-throw the exception (if desired)
+	End try
+End ValidateEstimatorPage
+
+(*CreatedBy: Rekha B    CreatedOn: 23-Sept-2026
+PeerReviewedBy:          PeerReviewedOn:
+Description: This handler Vlidate the UI Options in Estimator Page
+Pre-Conditions: 
+EditedBy:       EditedOn: 
+Usage: Run "BE_Admin/BE_Experience/BE_Estimator".ValidateEstimatorPage *)
+
+To LeaveDetails_UIValid selection,yes_selction
+	Try
+		ScrollWheelDown 3
+		If selection is "No"
+			Assert that ImageFound(WaitFor: 5,text:"Leave Details",SearchRectangle:"Utility/UtilityScritps".ScreenPart("BottomHalf"))
+			"Utility/UtilityScritps".SetCaptureScreenPath "Leave Details is Visible",Global TestCaseName
+			Put ImageRectangle(text:"Have you been on leave during the current measurement period?", waitFor:2) +[-10,-10,590,5]  into Defaultselection
+			put ReadText(Defaultselection) into leaveDetailsSelection
+			Log "Leave Current Measurement Period  Default selection is: " &leaveDetailsSelection
+		else If selection is "Yes"
+			Click ImageLocation(text:"Have you been on leave during the current measurement period?")+[560,0]
+			if yes_selction is "How many leave periods?"
+				ScrollWheelDown 3
+				Put ImageRectangle(text:"How many leave periods?", waitFor:2) +[-10,-10,890,5]  into Defaultselection
+				put ReadText(Defaultselection) into leaveDetailsSelection
+				Log "Total Leave Periods are: " &leaveDetailsSelection
+			Else if yes_selction is "Have you been on intermittent FMLA during the current measurement period?"
+				ScrollWheelDown 3
+				"Utility/UtilityScritps".SetCaptureScreenPath "Leave Details is Visible",Global TestCaseName
+				Put ImageRectangle(text:"Have you been on intermittent FMLA during the current measurement period?", waitFor:2) +[-10,-10,590,5]  into Defaultselection
+				put ReadText(Defaultselection) into leaveDetailsSelection
+				Log "FMLA Measurement Period Default selection is: " &leaveDetailsSelection
+			end if 
+		End if
+	Catch theException
+		LogError "Failed Screen " & theException
+		"Utility/UtilityScritps".SetCaptureScreenPath  "Estimator Page failed to Load", Global TestCaseName
+		throw theException — re-throw the exception (if desired)
+	End try
+End LeaveDetails_UIValid
+
+
+(*CreatedBy: Rekha B    CreatedOn: 23-Sept-2026
+PeerReviewedBy:          PeerReviewedOn:
+Description: This handler Validate the Intermittent FMLA functionality in Estimator Page
+Pre-Conditions: 
+EditedBy:       EditedOn: 
+Usage: Run "BE_Admin/BE_Experience/BE_Estimator".IntermittentFMLA *)
+
+To IntermittentFMLA intermittent
+	Try
+		If intermittent is "Yes"
+			Click ImageLocation(text:"Have you been on intermittent FMLA during the current measurement period?")+[520,0]
+			Assert that ImageFound(Text:"You may be entitled to additional credit.", IgnoreUnderscores:"Yes", caseSensitive:"Yes")
+			"Utility/UtilityScritps".SetCaptureScreenPath  "Intermittent Yes Selection", Global TestCaseName
+		else if intermittent is "No"
+			LogSuccess "No Intermittent Message is displayed"
+			"Utility/UtilityScritps".SetCaptureScreenPath  "Intermittent No Selection", Global TestCaseName
+		End If
+	Catch theException
+		LogError "Failed Screen " & theException
+		"Utility/UtilityScritps".SetCaptureScreenPath  "Estimator Page failed to Load", Global TestCaseName
+		throw theException — re-throw the exception (if desired)
+	End try
+End IntermittentFMLA
+
+
+(*CreatedBy: Rekha B    CreatedOn: 24-Sept-2026
+PeerReviewedBy:          PeerReviewedOn:
+Description: This handler Validate the Leave Grid in Estimator Page
+Pre-Conditions: 
+EditedBy:       EditedOn: 
+Usage: Run "BE_Admin/BE_Experience/BE_Estimator".IntermittentFMLA *)
+
+"BE_Experience/BE_Estimator".LeaveGridVal "3"
+To LeaveGridVal Selection
+	Try
+		ScrollWheelDown 3
+		Click ImageLocation(text:"Have you been on leave during the current measurement period?")+[560,0]
+		If Selection is "1"
+			Click ImageLocation(text:"How many leave periods?")+[670,0]
+			Assert that ImageFound(Text:"Type of Leave", IgnoreUnderscores:"Yes", caseSensitive:"Yes")
+			Assert that ImageFound(Text:"Leave Start Date", IgnoreUnderscores:"Yes", caseSensitive:"Yes")
+			Assert that ImageFound(Text:"Leave End Date", IgnoreUnderscores:"Yes", caseSensitive:"Yes")
+			LogSuccess "All Leave Type Grid details are showing fine"
+			"BE_Experience/BE_Estimator".LeaveType "FMLA"
+		else if  Selection is "2"
+			Click ImageLocation(text:"How many leave periods?")+[710,0]
+			Assert that ImageFound(ImageName:"ExperienceScreens/LeaveselectType", IgnoreUnderscores:"Yes", caseSensitive:"Yes")
+			Put ImageRectangle(text:"Type of Leave", waitFor:2) +[0,-80,850,0]  into Configuremsg
+			put ReadText(Configuremsg) into leaveConfiguremsg
+			Log "Leave Period selection 2 Configured Message is: " &leaveConfiguremsg
+			"BE_Experience/BE_Estimator".LeaveType "NOT FMLA"
+		else if  Selection is "3"
+			Click ImageLocation(text:"How many leave periods?")+[780,0]
+			ScrollWheelDown 2
+			Assert that ImageFound(ImageName:"ExperienceScreens/LeaveType3", IgnoreUnderscores:"Yes", caseSensitive:"Yes")
+			Put ImageRectangle(text:"Type of Leave", waitFor:2) +[0,-80,850,0]  into Configuremsg
+			put ReadText(Configuremsg) into leaveConfiguremsg
+			Log "Leave Period selection 3 Configured Message is: " &leaveConfiguremsg
+			"BE_Experience/BE_Estimator".LeaveType "NOT FMLA"
+		End If
+	Catch theException
+		LogError "Failed Screen " & theException
+		"Utility/UtilityScritps".SetCaptureScreenPath  "Estimator Page failed to Load", Global TestCaseName
+		throw theException — re-throw the exception (if desired)
+	End try
+End LeaveGridVal
+
+(*CreatedBy: Rekha B    CreatedOn: 24-Sept-2026
+PeerReviewedBy:          PeerReviewedOn:
+Description: This handler Validate the Leave Type Dropdown in Estimator Page
+Pre-Conditions: 
+EditedBy:       EditedOn: 
+Usage: Run "BE_Experience/BE_Estimator".LeaveType *)
+To LeaveType family
+	Try
+		If family is "FMLA"
+			ScrollWheelDown 2
+			Click ImageLocation(text:"Type of Leave")+[0,40]
+			Assert that ImageFound(Text:"Family (FMLA)", IgnoreUnderscores:"Yes", caseSensitive:"Yes")
+			LogSuccess "Selected Leave Period as 1 the Family (FMLA)"
+		else If family is "NOT FMLA"
+			ScrollWheelDown 2
+			Click ImageLocation(text:"Type of Leave")+[0,40]
+			Assert that ImageFound(Text:"Military", IgnoreUnderscores:"Yes", caseSensitive:"Yes")
+			Assert that ImageFound(Text:"Medical", IgnoreUnderscores:"Yes", caseSensitive:"Yes")
+			Assert that ImageFound(Text:"Worker's Compensation", IgnoreUnderscores:"Yes", caseSensitive:"Yes")
+			Assert that ImageFound(Text:"Medical ADA", IgnoreUnderscores:"Yes", caseSensitive:"Yes")
+			LogSuccess "Selected Leave Period as 2 then the Family (FMLA) option is not display"
+		else If family is "NOT FMLA"
+			ScrollWheelDown 2
+			Click ImageLocation(text:"Type of Leave")+[0,40]
+			Assert that ImageFound(Text:"Military", IgnoreUnderscores:"Yes", caseSensitive:"Yes")
+			Assert that ImageFound(Text:"Medical", IgnoreUnderscores:"Yes", caseSensitive:"Yes")
+			Assert that ImageFound(Text:"Worker's Compensation", IgnoreUnderscores:"Yes", caseSensitive:"Yes")
+			Assert that ImageFound(Text:"Medical ADA", IgnoreUnderscores:"Yes", caseSensitive:"Yes")
+			LogSuccess "Selected Leave Period as 3 then the Family (FMLA) option is not display"
+		End If
+	Catch theException
+		LogError "Failed Screen " & theException
+		"Utility/UtilityScritps".SetCaptureScreenPath  "Estimator Page failed to Load", Global TestCaseName
+		throw theException — re-throw the exception (if desired)
+	End try
+End LeaveType
+
+(*CreatedBy: Rekha B    CreatedOn: 24-Sept-2026
+PeerReviewedBy:          PeerReviewedOn:
+Description: This handler Click the Leave Type Dropdown in Estimator Page
+Pre-Conditions: 
+EditedBy:       EditedOn: 
+Usage: Run "BE_Experience/BE_Estimator".LeaveType *)
+To SelectDropdownOption 
+	Try
+		ScrollWheelDown 3
+		Click ImageLocation(text:"Have you been on leave during the current measurement period?")+[560,0]
+		Click ImageLocation(text:"How many leave periods?")+[670,0]
+		ScrollWheelDown 3
+		Click ImageLocation(text:"Type of Leave")+[0,40]
+		Assert that ImageFound(Text:"Family (FMLA)", IgnoreUnderscores:"Yes", caseSensitive:"Yes")
+		LogSuccess "Selected Leave Period as 1 the Family (FMLA)"
+		ScrollWheelDown 3
+		Click Text:"Military"
+		"Utility/UtilityScritps".SetCaptureScreenPath  "After Select Milatary Option", Global TestCaseName
+		Click ImageLocation(text:"Leave Start Date")+[0,40]
+		WaitFor 5, Text:"Mo"
+		Click ImageLocation(text:"Leave Start Date")+[0,180]
+		"Utility/UtilityScritps".SetCaptureScreenPath  "After Select Start Date", Global TestCaseName
+		Click ImageLocation(text:"Leave End Date")+[0,40]
+		WaitFor 5, Text:"Mo"
+		Click ImageLocation(text:"Leave End Date")+[110,190]
+		"Utility/UtilityScritps".SetCaptureScreenPath  "After Select End Date", Global TestCaseName
+		Click Text:"SUBMIT"
+		ScrollWheelDown 9
+		"Utility/UtilityScritps".SetCaptureScreenPath  "After Clicked on Submit", Global TestCaseName
+		Catch theException
+		LogError "Failed Screen " & theException
+		"Utility/UtilityScritps".SetCaptureScreenPath  "Estimator Page failed to Load", Global TestCaseName
+		throw theException — re-throw the exception (if desired)
+	End try
+End SelectDropdownOption
+
+//===================Anjaly Code======
+
+
+(*CreatedBy: Anjaly  CreatedOn: 21-Sept-2026
+PeerReviewedBy:          PeerReviewedOn:
+Description: This handler helps to Validate the Estimator Page
+Pre-Conditions: 
+EditedBy:       EditedOn: 
+Usage: Run "BE_Experience/BE_Estimator".Validateresultgrid *)
+
+"BE_Experience/BE_Estimator".Validateresultgrid
+
+To Validateresultgrid
+	Try
+		Click text:"Hi", waitFor:10
+		ScrollWheelDown 10		
+		set the SearchRectangle to "Utility/UtilityScritps".ScreenPart("TopHalf")
+		Assert that ImageFound(text:"Medical, dental and vision coverage",SearchRectangle:"Utility/UtilityScritps".ScreenPart("BottomHalf")) 
+		Assert that ImageFound(text:"Dental and vision only",SearchRectangle:"Utility/UtilityScritps".ScreenPart("BottomHalf")) 
+		Assert that ImageFound(text:"Total hours required to qualify",SearchRectangle:"Utility/UtilityScritps".ScreenPart("BottomHalf")) 
+		Assert that ImageFound(text:"Hours in current measurement period",SearchRectangle:"Utility/UtilityScritps".ScreenPart("BottomHalf")) 
+		Assert that ImageFound(text:"Hours of credit for leave(s)",SearchRectangle:"Utility/UtilityScritps".ScreenPart("BottomHalf")) 
+		ScrollWheelDown 2
+		Assert that ImageFound(text:"Hours of credit for Transitional Duty",SearchRectangle:"Utility/UtilityScritps".ScreenPart("BottomHalf")) 
+		Assert that ImageFound(text:"Estimated total hours needed for the remainder of the measurement",SearchRectangle:"Utility/UtilityScritps".ScreenPart("BottomHalf")) 
+		"Utility/UtilityScritps".SetCaptureScreenPath "Clicked On Exit Button",Global TestCaseName
+	Catch theException
+		LogError "Failed Screen " & theException
+		"Utility/UtilityScritps".SetCaptureScreenPath  "Summary Stats tab failed to Load", Global TestCaseName
+		throw theException — re-throw the exception (if desired)
+	End try
+End Validateresultgrid
+
+(*CreatedBy: Anjaly  CreatedOn: 21-Sept-2026
+PeerReviewedBy:          PeerReviewedOn:
+Description: This handler helps to Validate Display Transitional Duty Details
+Pre-Conditions: 
+EditedBy:       EditedOn: 
+Usage: Run "BE_Experience/BE_Estimator".Validateresultgrid *)
+
+"BE_Experience/BE_Estimator".DisplayTransitionalDuty
+
+To DisplayTransitionalDuty
+	Try
+		set the SearchRectangle to "Utility/UtilityScritps".ScreenPart("TopHalf")
+		Click text:"Hi", waitFor:10
+		ScrollWheelDown 8		
+		Assert that ImageFound(text:"Our records indicate that you were on transitional duty during the current measurement period",SearchRectangle:"Utility/UtilityScritps".TopHalfScreenPart("BottomHalf")) 
+		Assert that ImageFound(text:"Transitional duty start date",SearchRectangle:"Utility/UtilityScritps".ScreenPart("BottomHalf")) 
+		Assert that ImageFound(text:"Transitional duty end date",SearchRectangle:"Utility/UtilityScritps".ScreenPart("BottomHalf")) 
+		Assert that ImageFound(text:"Days on transitional duty",SearchRectangle:"Utility/UtilityScritps".ScreenPart("BottomHalf")) 
+		Assert that ImageFound(text:"Hours worked while on transitional duty",SearchRectangle:"Utility/UtilityScritps".ScreenPart("BottomHalf")) 
+		Assert that ImageFound(text:"Transitional duty credit",SearchRectangle:"Utility/UtilityScritps".ScreenPart("BottomHalf")) 
+		"Utility/UtilityScritps".SetCaptureScreenPath "Transitional Duty labels verified",Global TestCaseName
+	Catch theException
+		LogError "Failed Screen " & theException
+		"Utility/UtilityScritps".SetCaptureScreenPath  "Transitional Duty labels verification failed", Global TestCaseName
+		throw theException — re-throw the exception (if desired)
+	End try
+End DisplayTransitionalDuty
+
+
+(*CreatedBy: Anjaly     CreatedOn: 27-Jul-2026
+PeerReviewedBy: Done         PeerReviewedOn: 
+Description: This handler verify Readonly, Editable functionality under Personal Summary> Results Page
+Pre-Conditions:
+EditedBy:       EditedOn:
+Usage: Run"BE_Experience/BE_Estimator".VerifyReadonlyEditablecolumn "Hours in current measurement period",123 *)
+
+"BE_Experience/BE_Estimator".VerifyReadonlyEditablecolumn "Hours in current measurement period",123
+to VerifyReadonlyEditablecolumn fieldname,input
+
+	Try 
+		Click text:"Hi", waitFor:10
+		ScrollWheelDown 12
+		set the SearchRectangle to "Utility/UtilityScritps".ScreenPart("HorizontalMiddle")
+		"Utility/UtilityScritps".SetCaptureScreenPath "Display Benefit Result available",Global TestCaseName
+		put ImageRectangle(text:fieldname, waitFor:2)+[0,30,150,70] into searchBarRect
+		click center of searchBarRect
+		TypeText controlKey,a
+		TypeText backspace
+		typeText inputvalue
+		typetext tabKey
+		
+		put ReadText(searchBarRect) into actualValue
+		Log actualValue
+		If typee is "readonly" then
+			Assert that input is not equal to actualValue
+			LogSuccess "Read Only Column Validation is successful"
+			"Utility/UtilityScritps".SetCaptureScreenPath "Read Only Column Validation is successful", Global TestCaseName
+		End if
+		
+		"Utility/UtilityScritps".SetCaptureScreenPath "Attachment available",Global TestCaseName
+	Catch theException
+		LogError "Failed Screen " & theException
+		"Utility/UtilityScritps".SetCaptureScreenPath  "Personal page failed to Load", Global TestCaseName
+		throw theException — re-throw the exception (if desired)
+	End try
+End VerifyReadonlyEditablecolumn
+
+
+
+(*CreatedBy: Anjaly     CreatedOn: 27-Jul-2026
+PeerReviewedBy: Done         PeerReviewedOn: 
+Description: This handler verify DisplayMainResultsGrid BE_27
+EditedBy:       EditedOn:
+Usage: Run "BE_Experience/PersonalSummary/PersonalSummaryValidate".VerifyReadonlyEditablecolumn "Total hours","ABC" *)
+
+"BE_Experience/BE_Estimator".VerifyDisplayMainResultsGrid "DisplayTransitionalDuty","Hours in current measurement period",123
+
+to VerifyDisplayMainResultsGrid typee,fieldname,input
+
+	Try 
+		
+		if typee is "Validateresultgrid" then
+			
+			"BE_Experience/BE_Estimator".Validateresultgrid
+			
+		Else if typee is "readonly" then
+			
+			"BE_Experience/BE_Estimator".VerifyReadonlyEditablecolumn fieldname,input
+			
+		Else if typee is "DisplayTransitionalDuty" then
+			
+			"BE_Experience/BE_Estimator".DisplayTransitionalDuty
+			
+		End if
+	Catch theException
+		LogError "Failed Screen " & theException
+		"Utility/UtilityScritps".SetCaptureScreenPath  "Display Main Results Grid Labels failed to load", Global TestCaseName
+		throw theException — re-throw the exception (if desired)
+	End try
+End VerifyDisplayMainResultsGrid
+

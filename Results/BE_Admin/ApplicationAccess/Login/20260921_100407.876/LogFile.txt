@@ -1,0 +1,14 @@
+﻿2026-09-21 10:04:07.888 +0000	START		Running BE_Admin/ApplicationAccess/Login.script
+2026-09-21 10:04:08.945 +0000	imagefound	(TEXT:"CONTINUE TO SIGN IN")	found at (958, 531)	3	on_adminlogin	BE_Admin/ApplicationAccess/Login.script
+2026-09-21 10:04:09.032 +0000	click		at (958, 531)	4	on_adminlogin	BE_Admin/ApplicationAccess/Login.script
+2026-09-21 10:04:11.332 +0000	imagefound	(TEXT:"Welcome")	found at (91, 200)	5	on_adminlogin	BE_Admin/ApplicationAccess/Login.script
+2026-09-21 10:04:11.972 +0000	waitfor	(TEXT:"Welcome")	found at (91, 200)	6	on_adminlogin	BE_Admin/ApplicationAccess/Login.script
+2026-09-21 10:04:11.977 +0000	LogSuccess		Benefit Estimator Application is launched	7	on_adminlogin	BE_Admin/ApplicationAccess/Login.script
+2026-09-21 10:04:12.181 +0000	Log		Screenshot folder cleared: folderPath	27	on_setcapturescreenpath	Utility/UtilityScritps.script
+2026-09-21 10:04:12.200 +0000	Log		Screenshot filename will be:	32	on_setcapturescreenpath	Utility/UtilityScritps.script
+2026-09-21 10:04:12.202 +0000	Log		Clicked on the Continue to Sign in Button_10-04-12 AM.png	32	on_setcapturescreenpath	Utility/UtilityScritps.script
+2026-09-21 10:04:12.357 +0000	capturescreen	C:/Users/contract_brekha/Documents/BenefitsEstimator.suite/Results/Screenshots/Clicked on the Continue to Sign in Button_10-04-12 AM.png.png	UserCapturedScreenshot	FED1F970-690B-A909-5E1B-39EBCB2F21E7	36	on_setcapturescreenpath	Utility/UtilityScritps.script
+2026-09-21 10:04:12.365 +0000	Log		Screenshot saved to: C:\Users\contract_brekha\Documents\BenefitsEstimator.suite\Results\Screenshots\/Clicked on the Continue to Sign in Button_10-04-12 AM.png.png	38	on_setcapturescreenpath	Utility/UtilityScritps.script
+2026-09-21 10:04:14.894 +0000	click	(TEXT:"Configurations")	at (1067, 297)	50	on_adminlogin	BE_Admin/ApplicationAccess/Login.script
+2026-09-21 10:04:14.948 +0000	EndTestCase		(Duration:"7.057", Errors:"0", Exceptions:"0", StartTime:"2026-09-21 10:04:07 +0000", Successes:"1", TestCase:"BE_Admin/ApplicationAccess/Login.script", Warnings:"0")
+2026-09-21 10:04:15.113 +0000	SUCCESS		Execution Time 0:00:07 BE_Admin/ApplicationAccess/Login.script

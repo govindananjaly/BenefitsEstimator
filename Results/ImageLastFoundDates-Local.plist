@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>AdminLogin/Bttn_Dis_Continue.png</key>
+    <string>2026-09-07 10:42 +0000</string>
+    <key>AdminLogin/Img_Theinformationentereddoesntmat.png</key>
+    <string>2026-09-07 10:42 +0000</string>
+    <key>AdminLogin/Img_signin.png</key>
+    <string>2026-10-09 10:10 +0000</string>
+    <key>AdminLogin/Login_CONTINUE.png</key>
+    <string>2026-09-29 06:31 +0000</string>
+    <key>AdminLogin/Text_Signin.png</key>
+    <string>2026-10-09 10:10 +0000</string>
+    <key>Browser_Img/Img_WindowsHome.png</key>
+    <string>2026-10-09 10:07 +0000</string>
+    <key>Configurations/Messages/Img_BEIcon.png</key>
+    <string>2026-10-09 06:58 +0000</string>
+    <key>Configurations/Messages/Img_BE_TitleTooltip.png</key>
+    <string>2026-07-27 09:36 +0000</string>
+    <key>Configurations/Messages/Img_BenefitsEstimator.png</key>
+    <string>2026-07-27 10:12 +0000</string>
+    <key>Configurations/Messages/Img_DefaultMax.png</key>
+    <string>2026-08-04 08:32 +0000</string>
+    <key>Configurations/Messages/Img_TitleMax.png</key>
+    <string>2026-07-24 15:13 +0000</string>
+    <key>Configurations/Messages/PreviewIcon.png</key>
+    <string>2026-10-09 09:33 +0000</string>
+    <key>Configurations/TextManagement/Img_CloseIcon.png</key>
+    <string>2026-08-07 07:34 +0000</string>
+    <key>Configurations/TextManagement/Img_Italian.png</key>
+    <string>2026-08-18 07:24 +0000</string>
+    <key>Configurations/TextManagement/edit_icon.png</key>
+    <string>2026-08-14 15:55 +0000</string>
+    <key>CrewDetails/APPLY_btn.png</key>
+    <string>2026-07-16 06:34 +0000</string>
+    <key>CrewDetails/CrewDetails_Title.png</key>
+    <string>2026-10-05 09:18 +0000</string>
+    <key>CrewDetails/Details.png</key>
+    <string>2026-06-29 13:12 +0000</string>
+    <key>CrewDetails/Export_Btn.png</key>
+    <string>2026-10-05 08:12 +0000</string>
+    <key>CrewDetails/EyeIcon.png</key>
+    <string>2026-09-22 08:49 +0000</string>
+    <key>CrewDetails/nxtPage.png</key>
+    <string>2026-07-17 09:57 +0000</string>
+    <key>ExperienceScreens/LeaveType3.png</key>
+    <string>2026-09-24 09:24 +0000</string>
+    <key>ExperienceScreens/LeaveselectType.png</key>
+    <string>2026-09-24 09:32 +0000</string>
+    <key>Filters/Bttn_CurrentStatus.png</key>
+    <string>2026-07-15 08:44 +0000</string>
+    <key>Filters/Bttn_unselected.png</key>
+    <string>2026-07-15 08:44 +0000</string>
+    <key>Filters/Close_Icon.png</key>
+    <string>2026-10-05 08:12 +0000</string>
+    <key>Filters/Img_Filters.png</key>
+    <string>2026-07-16 14:52 +0000</string>
+    <key>Filters/Search_Icon.png</key>
+    <string>2026-07-28 06:26 +0000</string>
+</dict>
+</plist>

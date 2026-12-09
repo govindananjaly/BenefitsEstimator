@@ -1,0 +1,48 @@
+{
+	"originalcapturelocation": [
+		464,
+		324,
+		24,
+		27
+	],
+	"lastmodifieddate": 1785315035.552,
+	"createddate": 1785315035.552,
+	"name": "Configurations/Messages/Img_BEIcon",
+	"lastfounddate": 1791529127.743,
+	"ocrcapturestring": "©",
+	"lastfoundlocation": [
+		464,
+		324,
+		24,
+		27
+	],
+	"testlocationdata": [
+		{
+				"connectionportnum": 3389,
+				"properties": {
+					"CropRectangle": "[0,0,0,0]",
+					"Rotate": 0,
+					"Scale": "    1",
+					"HotSpot": "[12,13]",
+					"Tolerance": "_45",
+					"Discrepancy": "_0",
+					"SearchType": "Tolerant of Background"
+				},
+				"sutinfo": {
+					"type": "Unknown RDP"
+				},
+				"name": "Configurations/Messages/Img_BEIcon.png",
+				"connectionname": "10.232.97.70",
+				"type": 1,
+				"connectionserverid": "10.232.97.70",
+				"capturerect": [
+					464,
+					324,
+					24,
+					27
+				],
+				"connectiontype": "RDP",
+				"capturedocrtext": "©"
+			}
+	]
+}

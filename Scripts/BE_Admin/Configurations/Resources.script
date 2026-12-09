@@ -1,0 +1,576 @@
+﻿put " " into global fileName
+put " " into global initialVal
+put " " into global document
+(*CreatedBy: Arijit     CreatedOn: 21-Jul-2026
+PeerReviewedBy:          PeerReviewedOn:
+Description: This handler helps to select Resources Tab
+Pre-Conditions: 
+EditedBy:       EditedOn: 
+Usage: Run "BE_Admin/Configurations/Resources".navigateToResources *)
+to navigateToResources
+	Try
+		set the SearchRectangle to "Utility/UtilityScritps".ScreenPart("HorizontalMiddle")
+		Click ImageLocation(text:"Resources")
+		set the SearchRectangle to empty
+		"Utility/UtilityScritps".SetCaptureScreenPath "Resources Tab is selected",Global TestCaseName
+	Catch theException
+		
+		"Utility/UtilityScritps".SetCaptureScreenPath "Not able to select Resources Tab",Global TestCaseName
+		throw theException — re-throw the exception (if desired)
+	End try
+end navigateToResources
+
+(*CreatedBy: Arijit     CreatedOn: 21-Jul-2026
+PeerReviewedBy:          PeerReviewedOn:
+Description: This handler helps to get the first file name from the imported files list
+Pre-Conditions: 
+EditedBy:       EditedOn: 
+Usage: Run "BE_Admin/Configurations/Resources".getFileName *)
+to getFileName
+	Try
+		set the SearchRectangle to "Utility/UtilityScritps".ScreenPart("HorizontalMiddle")
+		put ImageRectangle(text:"FILE NAME", waitFor:20)+[-10,40,200,70] into fileNameRect
+		put ReadText(fileNameRect) into fileNameText
+		put fileNameText split by "." into parts
+		put item 1 of parts into baseName
+		put trim(baseName) into baseName
+		log baseName
+		set the SearchRectangle to empty
+		return baseName&".pdf"
+		"Utility/UtilityScritps".SetCaptureScreenPath "File Name Read",Global TestCaseName
+	Catch theException
+		
+		"Utility/UtilityScritps".SetCaptureScreenPath "Not Able read file name",Global TestCaseName
+		throw theException — re-throw the exception (if desired)
+	End try
+end getFileName
+
+(*CreatedBy: Arijit     CreatedOn: 30-Jul-2026
+PeerReviewedBy:          PeerReviewedOn:
+Description: This handler helps to download the Resource File
+Pre-Conditions: 
+EditedBy:       EditedOn: 
+Usage: Run "BE_Admin/Configurations/Resources".downlodFun *)
+to downlodFun
+	Try
+		put "BE_Admin/Configurations/Resources".getFileName into global fileName
+		put "BE_Admin/Configurations/Resources".getUploadedOn into global initialVal
+		set the SearchRectangle to "Utility/UtilityScritps".ScreenPart("HorizontalMiddle")
+		click ImageLocation(text:"ACTIONS")+[-15,55]
+		set the SearchRectangle to empty
+		"Utility/UtilityScritps".SetCaptureScreenPath "Download Button Clicked",Global TestCaseName
+		"BE_Admin/Configurations/Resources".navigateToResources
+		set the SearchRectangle to "Utility/UtilityScritps".ScreenPart("TopRightQuadrant")
+		Assert that ImageFound(text:"Your file has been downloaded", waitFor:20)
+		set the SearchRectangle to empty
+		"Utility/UtilityScritps".SetCaptureScreenPath "Download Action Working successfully",Global TestCaseName
+		
+	Catch theException
+		"Utility/UtilityScritps".SetCaptureScreenPath "Not Able to click download button",Global TestCaseName
+		throw theException — re-throw the exception (if desired)
+	End try
+end downlodFun
+
+(*CreatedBy: Arijit     CreatedOn: 30-Jul-2026
+PeerReviewedBy:          PeerReviewedOn:
+Description: This handler helps to click on Import Document button and open the Document Import Wizard
+Pre-Conditions: 
+EditedBy:       EditedOn: 
+Usage: Run "BE_Admin/Configurations/Resources".clickImportDoc *)
+to clickImportDoc
+	Try
+		set the SearchRectangle to "Utility/UtilityScritps".ScreenPart("HorizontalMiddle")
+		click ImageLocation(text:"Import documents")
+		"Utility/UtilityScritps".SetCaptureScreenPath "Import Document Buttion Clicked",Global TestCaseName
+		set the SearchRectangle to "Utility/UtilityScritps".ScreenPart("Center")
+		Assert that ImageFound(text:"Document Import Wizard")
+		"Utility/UtilityScritps".SetCaptureScreenPath "Wizard Opened",Global TestCaseName
+		set the SearchRectangle to empty
+	Catch theException
+		"Utility/UtilityScritps".SetCaptureScreenPath "Unable to open Wizard",Global TestCaseName
+		throw theException — re-throw the exception (if desired)
+	End try
+end clickImportDoc
+
+(*CreatedBy: Arijit     CreatedOn: 21-Jul-2026
+PeerReviewedBy:          PeerReviewedOn:
+Description: This handler helps to choose the file from the file system and upload it
+Pre-Conditions: 
+EditedBy:       EditedOn: 
+Usage: Run "BE_Admin/Configurations/Resources".uploadFile *)
+to uploadFile testFile
+	Try
+		set the SearchRectangle to "Utility/UtilityScritps".ScreenPart("Center")
+		click ImageLocation(text:"Select file to import")+[600,55]
+		set the SearchRectangle to empty
+		put ImageRectangle(text:"Open", waitFor:30)+[-20,0,75,500] into fileSystemListRect
+		click ImageLocation(text:"Downloads",caseSensitive:"yes",SearchRectangle:fileSystemListRect)
+		"Utility/UtilityScritps".SetCaptureScreenPath "Dowload folder opened",Global TestCaseName
+		click ImageLocation(text:"File name:",caseSensitive:"yes")+[60,5]
+		TypeText controlKey,a
+		if testFile is "default" then
+			TypeText global fileName
+		else
+			TypeText testFile
+		end if
+		typeText return
+		"Utility/UtilityScritps".SetCaptureScreenPath "Selecting the file with file name",Global TestCaseName
+		
+	Catch theException
+		"Utility/UtilityScritps".SetCaptureScreenPath "Not able to Select & Upload file from file system",Global TestCaseName
+		throw theException — re-throw the exception (if desired)
+	End try
+end uploadFile
+
+
+(*CreatedBy: Arijit     CreatedOn: 21-Jul-2026
+PeerReviewedBy:          PeerReviewedOn:
+Description: This handler helps to selct Document type from document import wizard & validate the selction of a specified option
+Pre-Conditions: 
+EditedBy:       EditedOn: 
+Usage: Run "BE_Admin/Configurations/Resources".selectDocumentTypeDropdown "New Hire Information"*)
+to selectDocumentTypeDropdown option
+	Try
+		set the SearchRectangle to "Utility/UtilityScritps".ScreenPart("Center")
+		click (ImageLocation(text:"Document Type"))+[670,32]
+		"Utility/UtilityScritps".SetCaptureScreenPath "Document Type Dropdown Opened",Global TestCaseName
+		WaitFor 20, text:"New Hire Information"
+		click ImageLocation(text:option)
+		WaitFor 60, text:"Select file to import"
+		"Utility/UtilityScritps".SetCaptureScreenPath "Option for Document Type is selected",Global TestCaseName
+		put ImageRectangle(text:"Document Type")+[0,30,500,50] into docTypeRect
+		put ReadText(docTypeRect) into docTypeText
+		Assert that docTypeText is option
+		
+		"Utility/UtilityScritps".SetCaptureScreenPath "Selected document type is visible",Global TestCaseName
+		set the SearchRectangle to empty
+		
+	Catch theException
+		
+		"Utility/UtilityScritps".SetCaptureScreenPath "Option for Document Type Can not be selected",Global TestCaseName
+		throw theException — re-throw the exception (if desired)
+	End try
+end selectDocumentTypeDropdown
+
+(*CreatedBy: Arijit     CreatedOn: 21-Jul-2026
+PeerReviewedBy:          PeerReviewedOn:
+Description: This handler helps to get the uploaded on timestamp from the list of imported files
+Pre-Conditions: 
+EditedBy:       EditedOn: 
+Usage: Run "BE_Admin/Configurations/Resources".getUploadedOn" *)
+to getUploadedOn
+	Try
+		set the SearchRectangle to "Utility/UtilityScritps".ScreenPart("HorizontalMiddle")
+		put ImageRectangle(text:"UPLOADED ON", waitFor:20)+[-10,50,70,60] into uploadedOnRect
+		set the SearchRectangle to uploadedOnRect
+		put ReadText(uploadedOnRect) into uploadedOnVal
+		"Utility/UtilityScritps".SetCaptureScreenPath "Uploaded on timestamp extracted",Global TestCaseName
+		set the SearchRectangle to empty
+		Return uploadedOnVal
+		
+	Catch theException
+		
+		"Utility/UtilityScritps".SetCaptureScreenPath "Not able to extract uploaded on timestamp",Global TestCaseName
+		throw theException — re-throw the exception (if desired)
+	End try
+end getUploadedOn
+
+(*CreatedBy: Arijit     CreatedOn: 30-Jul-2026
+PeerReviewedBy:          PeerReviewedOn:
+Description: This handler helps to click on upload button in Document Import Wizard
+Pre-Conditions: 
+EditedBy:       EditedOn: 
+Usage: Run "BE_Admin/Configurations/Resources".clickUploadBtn "i" *)
+to clickUploadBtn typee
+	Try
+		if typee is "upload_enbl" then
+			set the SearchRectangle to "Utility/UtilityScritps".ScreenPart("Center")
+			
+			Assert that ImageFound(imageName:"Configurations/Resources/upload_btn_enbl", waitFor:40)
+			"Utility/UtilityScritps".SetCaptureScreenPath "Upload Button Enabled After Mandatory Field",Global TestCaseName
+			click ImageLocation("Configurations/upload_btn_enbl")
+			"Utility/UtilityScritps".SetCaptureScreenPath "upload button Clicked",Global TestCaseName
+			set the SearchRectangle to empty
+		else if typee is "upload_dsbl" then
+			set the SearchRectangle to "Utility/UtilityScritps".ScreenPart("Center")
+			Assert that ImageFound(imageName:"Configurations/Resources/upload_btn_dsbl", waitFor:20)
+			set the SearchRectangle to empty
+			"Utility/UtilityScritps".SetCaptureScreenPath "Upload Button is disabled",Global TestCaseName
+		end if
+	Catch theException
+		"Utility/UtilityScritps".SetCaptureScreenPath "Unable to click upload button",Global TestCaseName
+		throw theException — re-throw the exception (if desired)
+	End try
+end clickUploadBtn
+
+(*CreatedBy: Arijit     CreatedOn: 30-Jul-2026
+PeerReviewedBy:          PeerReviewedOn:
+Description: This handler helps to click on warning popup's button (Cancel,Proceed)
+Pre-Conditions: 
+EditedBy:       EditedOn: 
+Usage: Run "BE_Admin/Configurations/Resources".clickWarningBtn "proceed" *)
+to clickWarningBtn typee
+	Try
+		set the SearchRectangle to "Utility/UtilityScritps".ScreenPart("Center")
+		
+		Assert that ImageFound(text:"CANCEL", waitFor:20,caseSensitive:"yes")
+		Assert that ImageFound(imageName:"Configurations/Resources/proceed_btn", waitFor:20)
+		set the SearchRectangle to empty
+		"Utility/UtilityScritps".SetCaptureScreenPath "Both Button are available in the warning popup",Global TestCaseName
+		if typee is "proceed" then
+			set the SearchRectangle to "Utility/UtilityScritps".ScreenPart("Center")
+			click ImageLocation(imageName:"Configurations/Resources/proceed_btn", waitFor:20)
+			set the SearchRectangle to "Utility/UtilityScritps".ScreenPart("TopRightQuadrant")
+			WaitFor 60, text:"Document Imported successfully"
+			set the SearchRectangle to "Utility/UtilityScritps".ScreenPart("HorizontalMiddle")
+			put "BE_Admin/Configurations/Resources".getUploadedOn into currentVal
+			Assert that global initialVal <> currentVal
+			set the SearchRectangle to empty
+			"Utility/UtilityScritps".SetCaptureScreenPath "proceed button successfully uploaded the file",Global TestCaseName
+		else if typee is "cancel" then
+			set the SearchRectangle to "Utility/UtilityScritps".ScreenPart("Center")
+			click ImageLocation(text:"CANCEL", waitFor:20,caseSensitive:"yes")
+			set the SearchRectangle to "Utility/UtilityScritps".ScreenPart("HorizontalMiddle")
+			put "BE_Admin/Configurations/Resources".getUploadedOn into currentVal
+			Assert that global initialVal is currentVal
+			set the SearchRectangle to empty
+			"Utility/UtilityScritps".SetCaptureScreenPath "cancel button successfuly discarded the upload document process",Global TestCaseName
+		end if
+	Catch theException
+		"Utility/UtilityScritps".SetCaptureScreenPath "unable to click warning button",Global TestCaseName
+		throw theException — re-throw the exception (if desired)
+	End try
+	
+end clickWarningBtn
+
+
+(*CreatedBy: Arijit     CreatedOn: 02-Aug-2026
+PeerReviewedBy:          PeerReviewedOn:
+Description: This handler helps to validate the error message when unsupported file or oversized file is uploaded
+Pre-Conditions: 
+EditedBy:       EditedOn: 
+Usage: Run "BE_Admin/Configurations/Resources".errorMsgValidation "format" *)
+to errorMsgValidation typee
+	Try
+		put ImageRectangle(text:"Document Import Wizard", waitFor:20,SearchRectangle:"Utility/UtilityScritps".ScreenPart("Center"))+[0,310,500,320] into valMsgRect
+		put ReadText(valMsgRect) into valMsgText
+		log valMsgText
+		if typee is "format" then
+			Assert that valMsgText is "File could not be uploaded. Only files with the following extensions are allowed: PDF"
+		else if typee is "size" then
+			Assert that valMsgText is "File could not be uploaded, file size exceeds 5 MB"
+		end if
+		
+		"Utility/UtilityScritps".SetCaptureScreenPath "Validation message is displayed for unsupported file format or size",Global TestCaseName
+		set the SearchRectangle to empty
+	Catch theException
+		"Utility/UtilityScritps".SetCaptureScreenPath "Failed to validate error message for invalid file format or size",Global TestCaseName
+		throw theException — re-throw the exception (if desired)
+	End try
+	
+end errorMsgValidation
+
+(*CreatedBy: Arijit     CreatedOn: 21-Jul-2026
+PeerReviewedBy:          PeerReviewedOn:
+Description: This handler helps to validate the UI of the Import documents button,import documents wizard and its related buttons and warning popups
+Pre-Conditions: 
+EditedBy:       EditedOn: 
+Usage: Run "BE_Admin/Configurations/Resources".validateUI "btn_import" *)
+validateUI "import_instruction"
+to validateUI part
+	Try
+		if part is "import" then
+			set the SearchRectangle to "Utility/UtilityScritps".ScreenPart("HorizontalMiddle")
+			Assert that ImageFound(text:"Import documents")
+			"Utility/UtilityScritps".SetCaptureScreenPath "Import Document Buttion is available",Global TestCaseName
+			set the SearchRectangle to empty
+			
+		else if part is "import_instruction" then
+			
+			set the SearchRectangle to "Utility/UtilityScritps".ScreenPart("BottomHalf")
+			Assert that ImageFound(text:"Import Instructions:")
+			"Utility/UtilityScritps".SetCaptureScreenPath "Import Instructions are visible",Global TestCaseName
+			Assert that ImageFound(text:"File size should be 5 MB or less.")
+			Assert that ImageFound(text:"File type should be PDF.")
+			"Utility/UtilityScritps".SetCaptureScreenPath "Both the size & file format instruction is visible",Global TestCaseName
+			set the SearchRectangle to empty
+		else if part is "format_val" then
+			"BE_Admin/Configurations/Resources".errorMsgValidation "format"
+		else if part is "size_val" then
+			"BE_Admin/Configurations/Resources".errorMsgValidation "size"
+			
+		else if part is "warn_msg" then
+			put ImageRectangle(text:"CANCEL", waitFor:30)+[-150,-130,310,-100] into warningMsgRect
+			put ImageRectangle(text:"CANCEL", waitFor:30)+[-100,-75,260,-50] into warningSubMsgRect
+			put ReadText(warningMsgRect) into warningMsgText
+			put ReadText(warningSubMsgRect) into warningSubMsgText
+			
+			Assert that warningMsgText is "Are you sure you want to continue replacing the file?"
+			Assert that warningSubMsgText is "Changes will replace the existing file."
+			set the SearchRectangle to empty
+			"Utility/UtilityScritps".SetCaptureScreenPath "Warning Message displayed for replacing the existing document",Global TestCaseName
+			
+		else if part is "toast_msg" then
+			
+			set the SearchRectangle to "Utility/UtilityScritps".ScreenPart("TopRightQuadrant")
+			Assert that ImageFound(text:"Document Imported successfully", waitFor:60)
+			set the SearchRectangle to empty
+			"Utility/UtilityScritps".SetCaptureScreenPath "New document uploaded successfully",Global TestCaseName
+			
+		end if		
+	Catch theException
+		"Utility/UtilityScritps".SetCaptureScreenPath "Import Doucuments related UI validation failed !",Global TestCaseName
+		throw theException — re-throw the exception (if desired)
+	End try
+end validateUI
+
+----------------------------------------//---BE_183----------//------------------------------
+
+(*CreatedBy: Arijit     CreatedOn: 01-Aug-2026
+PeerReviewedBy:          PeerReviewedOn:
+Description: This handler helps torefresh the page
+Pre-Conditions: 
+EditedBy:       EditedOn: 
+Usage: Run "BE_Admin/Configurations/Resources".doRefresh *)
+to doRefresh
+	Try
+		typeText controlKey,r
+		set the SearchRectangle to "Utility/UtilityScritps".ScreenPart("HorizontalMiddle")
+		wait 3
+		WaitFor 20, text:".pdf"
+		set the SearchRectangle to empty
+		"Utility/UtilityScritps".SetCaptureScreenPath "Page refreshed successfully",Global TestCaseName
+	Catch theException
+		"Utility/UtilityScritps".SetCaptureScreenPath "Not able to refresh the page",Global TestCaseName
+		throw theException — re-throw the exception (if desired)
+	End try
+	
+end doRefresh
+
+(*CreatedBy: Arijit     CreatedOn: 25-Jul-2026
+PeerReviewedBy:          PeerReviewedOn:
+Description: This handler helps to validate details of the recently imported documents 
+Pre-Conditions: 
+EditedBy:       EditedOn: 
+Usage: Run "BE_Admin/Configurations/Resources".verifyMetaData fileName,"Benefits",systemFormattedTime,"Admin" *)
+to verifyMetaData fName,docType,uOn,uBy,listt
+	Try
+		set the SearchRectangle to "Utility/UtilityScritps".ScreenPart("HorizontalMiddle")
+		put ImageRectangle(text:"Imported Files", waitFor:20)+[-15,55,1400,150] into headerRect
+		Repeat with each item val of listt
+			put ImageRectangle(text:val, waitFor:10,SearchRectangle:headerRect)+[-10,40,150,80] into cellRect
+			set the SearchRectangle to cellRect
+			put readText(cellRect) into cellVal
+			if val is "FILE NAME" then
+				put cellVal split by "." into parts
+				put item 1 of parts into baseName
+				put trim(baseName) into baseName
+				put baseName&".pdf" into fileName
+				Assert that global fileName is fName
+				
+			else if val is "DOCUMENT TYPE" then
+				
+				Assert that cellVal is docType
+			else if val is "UPLOADED ON" then
+				replace every occurrence of " " in cellVal with ""
+				replace every occurrence of " " in uOn with ""
+				Assert that cellVal is uOn
+			else if val is "UPLOADED BY" then
+				Assert that cellVal is uBy
+			end if
+			
+		End repeat
+		set the SearchRectangle to empty
+		"Utility/UtilityScritps".SetCaptureScreenPath "Uploaded File's Meta Data validated successfully",Global TestCaseName
+	Catch theException
+		"Utility/UtilityScritps".SetCaptureScreenPath "Validation of Meta Data of Uploaded File Failed !",Global TestCaseName
+		throw theException — re-throw the exception (if desired)
+	End try
+end verifyMetaData
+
+(*CreatedBy: Arijit     CreatedOn: 01-Aug-2026
+PeerReviewedBy:          PeerReviewedOn:
+Description: This handler helps to validate imported files grid is read-only by attempting to edit the grid 
+Pre-Conditions: 
+EditedBy:       EditedOn: 
+Usage: Run "BE_Admin/Configurations/Resources".attemptEditGrid *)
+to attemptEditGrid testData
+	Try
+		set the SearchRectangle to "Utility/UtilityScritps".ScreenPart("HorizontalMiddle")
+		put ImageRectangle(text:"Imported Files", waitFor:20)+[-15,55,1400,150] into headerRect
+		put ["FILE NAME","DOCUMENT TYPE","UPLOADED ON","UPLOADED BY"] into colVal
+		Repeat with each item val of colVal
+			put ImageRectangle(text:val, waitFor:10,SearchRectangle:headerRect)+[-10,40,150,60] into cellRect
+			put readText(cellRect) into cellVal
+			DoubleClick (leftCenter of cellRect +[3,3])
+			TypeText testData
+			Click [1044,354]
+			put readText(cellRect) into newCellVal
+			Assert that cellVal is newCellVal
+		End repeat
+		"Utility/UtilityScritps".SetCaptureScreenPath "grid is read-only",Global TestCaseName
+		set the SearchRectangle to empty
+	Catch theException
+		"Utility/UtilityScritps".SetCaptureScreenPath "Exception Occured while validating read-only grid",Global TestCaseName
+		throw theException — re-throw the exception (if desired)
+	End try
+	
+end attemptEditGrid
+
+(*CreatedBy: Arijit     CreatedOn: 01-Aug-2026
+PeerReviewedBy:          PeerReviewedOn:
+Description: This handler helps to validate the grid and its values of Imported Files 
+Pre-Conditions: 
+EditedBy:       EditedOn: 
+Usage: Run "BE_Admin/Configurations/Resources".validateGrid "col_val" *)
+to validateGrid typee
+	Try
+		if typee is "col_val" then
+			set the SearchRectangle to "Utility/UtilityScritps".ScreenPart("HorizontalMiddle")
+			put ImageRectangle(text:"Imported Files", waitFor:20)+[-15,55,1400,75] into headerRect
+			put ["FILE NAME","DOCUMENT TYPE","UPLOADED ON","UPLOADED BY","ACTIONS"] into colVal
+			Repeat with each item val of colVal
+				Assert that ImageFound(text:val, waitFor:10,SearchRectangle:headerRect)
+			End repeat
+			"Utility/UtilityScritps".SetCaptureScreenPath "All columns are present",Global TestCaseName
+			set the SearchRectangle to empty
+			
+		else if typee is "doc_sep_row" then
+			set the SearchRectangle to "Utility/UtilityScritps".ScreenPart("HorizontalMiddle")
+			put ImageRectangle(text:"ACTIONS") into actionColRect
+			repeat with i=1 to 2
+				put ImageRectangle(text:"FILE NAME")+[-10,50*i,1200,60*i] into rowRect
+				put ImageRectangle(text:".pdf",SearchRectangle:rowRect) into fExtRect
+				put [left of actionColRect,top of fExtRect,right of actionColRect,bottom of fExtRect] into actionRect
+				put actionRect+[-20,-20,30,20] into actionRect
+				Assert that ImageFound(imageName:"Configurations/Resources/download_action", waitFor:20,SearchRectangle:actionRect)
+				Assert that ImageFound(imageName:"Configurations/Resources/copy_action", waitFor:20,SearchRectangle:actionRect)
+			end repeat
+			set the SearchRectangle to empty
+			"Utility/UtilityScritps".SetCaptureScreenPath "each .pdf file is having different row with download & copy actions",Global TestCaseName
+			
+		else if typee is "read_only" then
+			"BE_Admin/Configurations/Resources".attemptEditGrid "xyz"
+			
+		else if typee is "verify_upload_metadata" then
+			put the long time  into currentTime
+			put formattedTime("MM/dd/yyyy hh:mm a",currentTime) into systemFormattedTime
+			//need to change the uploaded by name according to system admin who imports the file 
+			"BE_Admin/Configurations/Resources".verifyMetaData global fileName,"Benefits",systemFormattedTime,"Admin",["FILE NAME","DOCUMENT TYPE","UPLOADED ON","UPLOADED BY"]
+			"Utility/UtilityScritps".SetCaptureScreenPath "Imported Documents all details are correct",Global TestCaseName
+			
+		else if typee is "doc_type_sort" then
+			set the SearchRectangle to "Utility/UtilityScritps".ScreenPart("HorizontalMiddle")
+			put ImageRectangle(text:"DOCUMENT TYPE") into docTypeColRect
+			repeat with i=1 to 2
+				put ImageRectangle(text:"FILE NAME")+[-10,50*i,1200,60*i] into rowRect
+				put ImageRectangle(text:".pdf",SearchRectangle:rowRect) into fExtRect
+				put [left of docTypeColRect,top of fExtRect,right of docTypeColRect,bottom of fExtRect] into typeRect
+				put readText(typeRect) into typeTextt
+				log typeTextt
+				Assert that (typeTextt is "Benefits" or typeTextt is "New Hire")
+			end repeat
+			set the SearchRectangle to empty
+			"Utility/UtilityScritps".SetCaptureScreenPath "each file is sorted by document type",Global TestCaseName
+			
+		end if
+	Catch theException
+		"Utility/UtilityScritps".SetCaptureScreenPath "Imported Document Grid Validation Failed",Global TestCaseName
+		throw theException — re-throw the exception (if desired)
+	End try
+end validateGrid
+
+----------------------------------------//---BE_184----------//------------------------------
+(*CreatedBy: Arijit     CreatedOn: 29-Jul-2026
+PeerReviewedBy:          PeerReviewedOn:
+Description: This handler helps to click on the copy action for the specified document type
+Pre-Conditions: 
+EditedBy:       EditedOn: 
+Usage: Run "BE_Admin/Configurations/Resources".copyFunction "New Hire" *)
+to copyFunction docType
+	Try
+		set global document to docType
+		put ImageRectangle(text:"DOCUMENT TYPE", waitFor:20,SearchRectangle:"Utility/UtilityScritps".ScreenPart("HorizontalMiddle"))+[0,0,0,150] into docTypeColRect
+		set the SearchRectangle to docTypeColRect
+		click ImageLocation(text:docType, waitFor:20,SearchRectangle:docTypeColRect)+[940,0] 
+		"Utility/UtilityScritps".SetCaptureScreenPath "Copy Action clicked for document type "&docType,Global TestCaseName
+		set the SearchRectangle to "Utility/UtilityScritps".ScreenPart("TopRightQuadrant")
+		Assert that ImageFound(text:"File link copied.", waitFor:20)
+		set the SearchRectangle to empty
+		"Utility/UtilityScritps".SetCaptureScreenPath "Copy action is working successfully",Global TestCaseName
+	Catch theException
+		"Utility/UtilityScritps".SetCaptureScreenPath "Not able to click on copy action for the document type "&docType,Global TestCaseName
+		throw theException — re-throw the exception (if desired)
+	End try
+	
+end copyFunction
+
+(*CreatedBy: Arijit     CreatedOn: 29-Jul-2026
+PeerReviewedBy:          PeerReviewedOn:
+Description: This handler helps to get the downloaded file name 
+Pre-Conditions: 
+EditedBy:       EditedOn: 
+Usage: Run "BE_Admin/Configurations/Resources".getDownloadedFileName *)
+to getDownloadedFileName
+	Try
+		TypeText controlKey,"j"
+		
+		if ImageFound(text:"Downloads",caseSensitive:"yes") then
+			put ImageRectangle(text:"Downloads", waitFor:30)+[23,48,200,55] into fileName
+			"Utility/UtilityScritps".SetCaptureScreenPath  "Downloads List Opened", Global TestCaseName
+			put ReadText(fileName) into actualFileName
+			set the SearchRectangle to empty
+			
+		else if ImageFound(text:"Download history",caseSensitive:"yes") then
+			
+			"Utility/UtilityScritps".SetCaptureScreenPath  "Downloads List Opened", Global TestCaseName
+			log "browser is chrome"
+			put ImageRectangle(text:"Download history", waitFor:20,caseSensitive:"yes")+[400,200,750,222] into fileName
+			set the SearchRectangle to fileName
+			put ReadText(fileName) into actualFileName
+			set the SearchRectangle to empty
+			
+		end if
+		put actualFileName split by "." into parts
+		put item 1 of parts into baseName
+		put trim(baseName) into baseName
+		return baseName
+		"Utility/UtilityScritps".SetCaptureScreenPath  "Downloaded the File", Global TestCaseName
+	Catch theException
+		"Utility/UtilityScritps".SetCaptureScreenPath  "Failed to get the downloaded file name", Global TestCaseName
+		throw theException — re-throw the exception (if desired)
+	End try
+end getDownloadedFileName 
+
+
+(*CreatedBy: Arijit     CreatedOn: 01-Aug-2026
+PeerReviewedBy:          PeerReviewedOn:
+Description: This handler helps to validate the copy & download actions for the Imported Files Grid 
+Pre-Conditions: 
+EditedBy:       EditedOn: 
+Usage: Run "BE_Admin/Configurations/Resources".validateRowActions "download" *)
+to validateRowActions typee
+	Try
+		if typee is "download_fName_val" then
+			put global fileName into tempFileName
+			replace ".pdf" with "" in tempFileName
+			put "BE_Admin/Configurations/Resources".getDownloadedFileName into downloadedFileName
+			Assert that downloadedFileName begins with tempFileName
+			"Utility/UtilityScritps".SetCaptureScreenPath "Downloaded file name is having the original file name",Global TestCaseName
+			
+		else if typee is "download_effect" then
+			//need to change the uploaded by name according to system admin who imports the file 
+			"BE_Admin/Configurations/Resources".verifyMetaData global fileName,"Benefits",global initialVal,"Admin",["FILE NAME","DOCUMENT TYPE","UPLOADED ON","UPLOADED BY"]
+			"Utility/UtilityScritps".SetCaptureScreenPath "Download action does not affect the existing file",Global TestCaseName
+		else if typee is "copy_doc_val" then
+			put RemoteClipboard() into copiedLink
+			replace every occurrence of "_" in copiedLink with " "
+			Assert that copiedLink is global document
+			"Utility/UtilityScritps".SetCaptureScreenPath "Copy action working properly for each of the docuemnt type ",Global TestCaseName
+		end if
+	Catch theException
+		"Utility/UtilityScritps".SetCaptureScreenPath "Failed to perform Imported Files grid action",Global TestCaseName
+		throw theException — re-throw the exception (if desired)
+	End try
+end validateRowActions
+

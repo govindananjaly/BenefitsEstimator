@@ -1,0 +1,12 @@
+﻿<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites>
+ <testsuite name="BE_Admin/ApplicationAccess/Login_script" package="HR-BenefitEstimator.suite" timestamp="2026-09-21 10:04:07.876 +0000"
+ tests="1"  failures="0" errors="0" time="7.070000">
+  <properties>
+   <property name="RunDate" value="2026-09-21 10:04:07.876 +0000"/>
+   <property name="Status" value="Success"/>
+  </properties>
+  <testcase name="BE_Admin/ApplicationAccess/Login.script" assertions="1" status="success"  time="7.057">
+  </testcase>
+ </testsuite>
+</testsuites>

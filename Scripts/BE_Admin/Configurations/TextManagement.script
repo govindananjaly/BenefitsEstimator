@@ -1,0 +1,1609 @@
+﻿https://prontotj.atlassian.net/browse/BE-442
+
+(*CreatedBy: Rekha B     CreatedOn: 04-Aug-2026
+PeerReviewedBy:          PeerReviewedOn:
+Description: This handler helps to open the Text Management Tab
+Pre-Conditions: 
+EditedBy:       EditedOn: 
+Usage:"BE_Admin/Configurations/TextManagement/BenefitsEstimator".NavigateToTextManagement "Text Management" *)
+
+"BE_Admin/Configurations/TextManagement/BenefitsEstimator".NavigateToTextManagement "Text Management"
+
+To NavigateToTextManagement textmanagement
+	Try
+		Click Text: textmanagement
+		WaitFor 1min, Text:textmanagement
+		Assert that ImageFound(text:textmanagement,SearchRectangle:"Utility/UtilityScritps".ScreenPart("TopHalf")) 
+		"Utility/UtilityScritps".SetCaptureScreenPath "Text Management Tab Clicked",Global TestCaseName
+	Catch theException
+		LogError "Failed Screen " & theException
+		"Utility/UtilityScritps".SetCaptureScreenPath  "Configurations >Text Management tab failed to Load", Global TestCaseName
+		throw theException — re-throw the exception (if desired)
+	End try
+End NavigateToTextManagement
+
+(*CreatedBy: Rekha B     CreatedOn: 04-Aug-2026
+PeerReviewedBy:          PeerReviewedOn:
+Description: This handler helps to open the Text Management Tab
+Pre-Conditions: 
+EditedBy:       EditedOn: 
+Usage:"BE_Admin/Configurations/TextManagement/BenefitsEstimator".NavigateToTextManagement "Text Management" *)
+
+"BE_Admin/Configurations/TextManagement/BenefitsEstimator".NavigateToTextManagement "Text Management"
+To TextManagementUI 
+	Try
+		Assert that ImageFound(text:"Form Type",SearchRectangle:"Utility/UtilityScritps".ScreenPart("TopHalf")) 
+		LogSuccess "Form Type Text is visible"
+		Assert that ImageFound(text:"CURRENT FORM") 
+		LogSuccess "Current Form Text is visible"
+		Assert that ImageFound(text:"Section")
+		LogSuccess "Section is visible"
+		Assert that ImageFound(text:"Pending Changes") 
+		LogSuccess "Section is visible"
+		Assert that ImageFound(text:"Logout", waitFor:2,SearchRectangle:"Utility/UtilityScritps".ScreenPart("ToprightQuadrant"))
+		ScrollWheelDown 6
+		WaitFor 5, Text:"Crew Member Benefits App Version"
+		Assert that ImageFound(Text:"Crew Member Benefits App Version 2.0.0",SearchRectangle:"Utility/UtilityScritps".ScreenPart("BottomRightQuadrant"))
+		ScrollWheelUP 6
+		"Utility/UtilityScritps".SetCaptureScreenPath "Text Management Tab Clicked",Global TestCaseName
+	Catch theException
+		LogError "Failed Screen " & theException
+		"Utility/UtilityScritps".SetCaptureScreenPath  "Configurations >Text Management tab failed to Load", Global TestCaseName
+		throw theException — re-throw the exception (if desired)
+	End try
+End TextManagementUI
+
+(*CreatedBy: Rekha B     CreatedOn: 04-Aug-2026
+PeerReviewedBy:          PeerReviewedOn:
+Description: This handler helps to open the Form Type Dropddown in Management Tab
+Pre-Conditions: 
+EditedBy:       EditedOn: 
+Usage:"BE_Admin/Configurations/TextManagement/BenefitsEstimator".NavigateToTextManagement "Text Management" *)
+"BE_Admin/Configurations/TextManagement".FormType "Form Type"
+To FormType Formdropdown
+	Try
+		Assert that ImageFound(text:Formdropdown,SearchRectangle:"Utility/UtilityScritps".ScreenPart("TopHalf")) 
+		"Utility/UtilityScritps".SetCaptureScreenPath "Text Management Tab Clicked",Global TestCaseName
+		Click ImageLocation(text:Formdropdown)+[80,0]
+		"Utility/UtilityScritps".SetCaptureScreenPath "Both Benefits Eligibility Estimator and Personal Summary Options are visible",Global TestCaseName
+		Assert that ImageFound(Text:"Benefits Estimator")
+		Assert that ImageFound(Text:"Personal Summary")
+		LogSuccess "Form Type Dropdown Opened succesfully"
+	Catch theException
+		LogError "Failed Screen " & theException
+		"Utility/UtilityScritps".SetCaptureScreenPath  "Configurations >Text Management tab failed to Load the Form Type", Global TestCaseName
+		throw theException — re-throw the exception (if desired)
+	End try
+End FormType
+
+(*CreatedBy: Rekha B     CreatedOn: 06-Aug-2026
+PeerReviewedBy:          PeerReviewedOn:
+Description: This handler helps to click the the Form Type from the Dropddown list
+Pre-Conditions: 
+EditedBy:       EditedOn: 
+Usage:"BE_Admin/Configurations/TextManagement/FormsAndSections".SelectFormType "Form Type","Benefits Estimator" *)
+"BE_Admin/Configurations/TextManagement".SelectFormType "Personal Summary"
+To SelectFormType formtype
+	Try
+		If formtype is "Benefits Eligibility Estimator"
+			Click ImageLocation(text:formtype)+[0,40]
+			"Utility/UtilityScritps".SetCaptureScreenPath "Benefits Eligibility Estimator option is clicked",Global TestCaseName
+			
+		else If formtype is "Personal Summary"
+			Click ImageLocation(text:formtype)+[0,-15]
+			"Utility/UtilityScritps".SetCaptureScreenPath "Personal Summary option is clicked",Global TestCaseName
+		End If
+	Catch theException
+		LogError "Failed Screen " & theException
+		"Utility/UtilityScritps".SetCaptureScreenPath  "Configurations >Text Management tab failed to Load the Form Type dropdown list", Global TestCaseName
+		throw theException — re-throw the exception (if desired)
+	End try
+End SelectFormType
+
+(*CreatedBy: Rekha B     CreatedOn: 04-Aug-2026
+PeerReviewedBy:          PeerReviewedOn:
+Description: This handler helps to open the Form Type Dropddown in Management Tab
+Pre-Conditions: 
+EditedBy:       EditedOn: 
+Usage:"BE_Admin/Configurations/TextManagement/BenefitsEstimator".NavigateToTextManagement "Text Management" *)
+"BE_Admin/Configurations/TextManagement".ClickSectionsdropdown "Sections"
+To ClickSectionsdropdown opensectiondrpdwn
+	Try
+		Assert that ImageFound(text:opensectiondrpdwn,SearchRectangle:"Utility/UtilityScritps".ScreenPart("TopHalf")) 
+		"Utility/UtilityScritps".SetCaptureScreenPath "Text Management Tab Clicked",Global TestCaseName
+		Click ImageLocation(text:opensectiondrpdwn)+[80,0]
+		"Utility/UtilityScritps".SetCaptureScreenPath "Sections Dropdown Options are visible",Global TestCaseName
+		LogSuccess "Sections Dropdown Opened succesfully"
+	Catch theException
+		LogError "Failed Screen " & theException
+		"Utility/UtilityScritps".SetCaptureScreenPath  "Configurations >Text Management tab failed to Load the Form Type", Global TestCaseName
+		throw theException — re-throw the exception (if desired)
+	End try
+End ClickSectionsdropdown
+
+(*CreatedBy: Rekha B     CreatedOn: 06-Aug-2026
+PeerReviewedBy:          PeerReviewedOn:
+Description: This handler helps to click the Sections Dropddown list with Benefits Estimator Selection and check the options
+Pre-Conditions: 
+EditedBy:       EditedOn: 
+Usage:"BE_Admin/Configurations/TextManagement/FormsAndSections".BEWithSectionsDropdown "Form Type","Benefits Estimator" *)
+"BE_Admin/Configurations/TextManagement".BEWithSectionsDropdown "Conditional: FMLA Credit Message"
+To BEWithSectionsDropdown sectiontype
+	Try
+		If sectiontype is "Introduction"
+			Click text:"Introduction"
+			"Utility/UtilityScritps".SetCaptureScreenPath "Both Benefits Eligibility Estimator and Personal Summary Options are visible",Global TestCaseName
+			"BE_Admin/Configurations/TextManagement".UIValidation
+		else If sectiontype is "Conditional: FMLA Credit Message"
+			Click text:"Conditional: FMLA Credit Message"
+			"Utility/UtilityScritps".SetCaptureScreenPath "Both Benefits Eligibility Estimator and Personal Summary Options are visible",Global TestCaseName
+			"BE_Admin/Configurations/TextManagement".UIValidation
+		else If sectiontype is "Conditional: Leave Instructions"
+			Click text:"Conditional: Leave Instructions"
+			"Utility/UtilityScritps".SetCaptureScreenPath "Both Benefits Eligibility Estimator and Personal Summary Options are visible",Global TestCaseName
+			"BE_Admin/Configurations/TextManagement".UIValidation
+		else If sectiontype is "Conditional: FMLA Instructions"
+			Click text:"Conditional: FMLA Instructions"
+			"Utility/UtilityScritps".SetCaptureScreenPath "Both Benefits Eligibility Estimator and Personal Summary Options are visible",Global TestCaseName
+			"BE_Admin/Configurations/TextManagement".UIValidation
+		End If
+	Catch theException
+		LogError "Failed Screen " & theException
+		"Utility/UtilityScritps".SetCaptureScreenPath  "Configurations >Text Management tab failed to Load the Form Type dropdown list", Global TestCaseName
+		throw theException — re-throw the exception (if desired)
+	End try
+End BEWithSectionsDropdown
+
+To UIValidation
+	Try
+		
+		repeat 10 times
+			if ImageFound(Text:"RESET") 
+				exit repeat
+			end if
+			ScrollWheelDown 30
+		end repeat
+		
+		(*ScrollWheelDown 9
+		WaitFor 8, Text:"New Value"*)
+		Assert that ImageFound(text:"New Value", waitFor:2)
+		LogSuccess "New Value section is visible"
+		Assert that ImageFound(text:"Last Published by", waitFor:2)
+		LogSuccess "Last Published by"
+		Assert that ImageFound(text:"PREVIEW",waitFor:2)
+		LogSuccess "Preview Button shown"
+		Assert that ImageFound(text:"RESET",waitFor:2)
+		LogSuccess "RESET Button shown"
+		Assert that ImageFound(text:"BACK", waitFor:2)
+		LogSuccess "BACK Button shown"
+		Assert that ImageFound(text:"ACTIONS", waitFor:2)
+		LogSuccess "ACTIONS Button shown"
+		(*ScrollWheelUP 10
+		WaitFor 10,Text:"Sections"*)
+		
+		repeat 10 times
+			if ImageFound(Text:"Sections") 
+				exit repeat
+			end if
+			ScrollWheelUp 30
+		end repeat
+		
+	Catch theException
+		LogError "Failed Screen " & theException
+		"Utility/UtilityScritps".SetCaptureScreenPath  "Text Management tab failed to Load after the Form Type and sections selection", Global TestCaseName
+	End try
+End UIValidation
+
+(*CreatedBy: Rekha B     CreatedOn: 06-Aug-2026
+PeerReviewedBy:          PeerReviewedOn:
+Description: This handler helps to click the the Sections from the Dropddown list
+Pre-Conditions: 
+EditedBy:       EditedOn: 
+Usage:"BE_Admin/Configurations/TextManagement/FormsAndSections".PSWithSectionsDropdown "Form Type","Benefits Estimator" *)
+"BE_Admin/Configurations/TextManagement".PSWithSectionsDropdown "Introduction"
+To PSWithSectionsDropdown ps_sectiontype
+	Try
+		If ps_sectiontype is "Introduction"
+			Click text:"Introduction"
+			"Utility/UtilityScritps".SetCaptureScreenPath "Clicked on Introduction",Global TestCaseName
+			"BE_Admin/Configurations/TextManagement".UIValidation
+		else If ps_sectiontype is "Personal Summary Instructions"
+			Click text:"Personal Summary Instructions"
+			"Utility/UtilityScritps".SetCaptureScreenPath "Clicked on Personal Summary Instructions",Global TestCaseName
+			"BE_Admin/Configurations/TextManagement".UIValidation
+		else If ps_sectiontype is "Additional Information"
+			Click text:"Additional Information"
+			"Utility/UtilityScritps".SetCaptureScreenPath "Clicked on Additional Information",Global TestCaseName
+			"BE_Admin/Configurations/TextManagement".UIValidation
+		End If
+	Catch theException
+		LogError "Failed Screen " & theException
+		"Utility/UtilityScritps".SetCaptureScreenPath  "Configurations >Text Management tab failed to Load the Form Type dropdown list", Global TestCaseName
+		throw theException — re-throw the exception (if desired)
+	End try
+End PSWithSectionsDropdown
+
+(*CreatedBy: Rekha B     CreatedOn: 06-Aug-2026
+PeerReviewedBy:          PeerReviewedOn:
+Description: This handler helps to Enter the Data in the New Value Input box Pre-Conditions: 
+EditedBy:       EditedOn: 
+Usage:"BE_Admin/Configurations/TextManagement".EditNewValue "New Value"*)
+"BE_Admin/Configurations/TextManagement".EditNewValue "New Value"
+To EditNewValue newvalue
+	Try
+		ScrollWheelDown 10
+		MoveTo {Text:newvalue, IgnoreUnderscores:"Yes", caseSensitive:"Yes", IgnoreSpaces:"Yes", IgnoreNewlines:"Yes", WaitFor:8, contrastTolerance:"45"}
+		"Utility/UtilityScritps".SetCaptureScreenPath "New Form",Global TestCaseName
+		Click ImageLocation(Text:newvalue)+[0,120]
+		Typetext "Automation Testing Purpose Creating@1234!@#$--=="
+		Typetext controlKey, "a"
+		Click ImageLocation(imageName:"Configurations/TextManagement/Img_Italian", waitFor:2)
+		Click Text: newvalue
+	Catch theException
+		LogError "Failed Screen " & theException
+		"Utility/UtilityScritps".SetCaptureScreenPath  "Text Management tab failed to Load", Global TestCaseName
+	End try
+End EditNewValue
+
+(*CreatedBy: Rekha B     CreatedOn: 06-Aug-2026
+PeerReviewedBy:          PeerReviewedOn:
+Description: This handler helps to Open the Actions Dropdown list to check the list Pre-Conditions: 
+EditedBy:       EditedOn: 
+Usage:"BE_Admin/Configurations/TextManagement".ActionsVal "Actions"*)
+"BE_Admin/Configurations/TextManagement".ActionsVal "Actions"
+To ActionsVal actions
+	Try
+		ScrollWheelDown 10
+		"Utility/UtilityScritps".SetCaptureScreenPath "Actions",Global TestCaseName
+		Click {Text: "Actions",SearchRectangle:"Utility/UtilityScritps".ScreenPart("BottomRightQuadrant")}
+
+		LogSuccess "Actions Dropdown Opened succesfully"
+		"Utility/UtilityScritps".SetCaptureScreenPath "Clicked on Actions Dropdown",Global TestCaseName
+	Catch theException
+		LogError "Failed Screen " & theException
+		"Utility/UtilityScritps".SetCaptureScreenPath  "Text Management tab failed to Load", Global TestCaseName
+	End try
+End ActionsVal
+
+(*CreatedBy: Rekha B     CreatedOn: 06-Aug-2026
+PeerReviewedBy:          PeerReviewedOn:
+Description: This handler helps to Click on the Actions Type from the Dropdown list Pre-Conditions: 
+EditedBy:       EditedOn: 
+Usage:"BE_Admin/Configurations/TextManagement".ClickOnActionsTypes "Save as Draft","CANCEL"*)
+
+"BE_Admin/Configurations/TextManagement".ClickOnActionsTypes "Publish for the Next Period","PROCEED"
+
+To ClickOnActionsTypes actionslist,selection
+	Try
+		if actionslist is "Save as Draft"
+			Click ImageLocation(text:actionslist)+[0,10]
+			"Utility/UtilityScritps".SetCaptureScreenPath "Clicked on Save as Drafts",Global TestCaseName
+			Assert that ImageFound(WaitFor:9,text:"Confirm Overwrite")
+			"Utility/UtilityScritps".SetCaptureScreenPath "Confirm Overwritte popup display", Global TestCaseName
+			
+		else if actionslist is "Publish Now"
+			Click ImageLocation(text:actionslist)+[0,16]
+			"Utility/UtilityScritps".SetCaptureScreenPath "Clicked on Publish Now",Global TestCaseName
+			Assert that ImageFound(WaitFor:9,text:"Confirm Publish Now")
+			"Utility/UtilityScritps".SetCaptureScreenPath "Confirm Publish Now shown", Global TestCaseName
+		else if  actionslist is "Publish for the Next Period"
+			Click ImageLocation(text:actionslist)+[0,15]
+			"Utility/UtilityScritps".SetCaptureScreenPath "Clicked on Publish for the Next Period",Global TestCaseName
+			Assert that ImageFound(WaitFor:9,text:"Confirm Publish to the Next Measurement Period")
+			"Utility/UtilityScritps".SetCaptureScreenPath "Confirm Publish Now shown", Global TestCaseName
+			
+		end if
+		set the SearchRectangle to "Utility/UtilityScritps".ScreenPart("HorizontalMiddle")
+		if selection is "PROCEED"  
+			Click ImageLocation(text:"Proceed")+[0,98]
+			"Utility/UtilityScritps".SetCaptureScreenPath "Clicked on PROCEED", Global TestCaseName
+			set the SearchRectangle to []
+			LogSuccess "Saved Successfully"
+		Else if selection is "CANCEL" 
+			Click Text:selection
+			"Utility/UtilityScritps".SetCaptureScreenPath "Clicked on CANCEL", Global TestCaseName
+		End if 
+	Catch theException
+		LogError "Failed Screen " & theException
+		"Utility/UtilityScritps".SetCaptureScreenPath  "Text Management tab failed to Load", Global TestCaseName
+	End try
+End ClickOnActionsTypes
+
+(*CreatedBy: Rekha B     CreatedOn: 07-Aug-2026
+PeerReviewedBy:          PeerReviewedOn:
+Description: This handler helps to Click on Preview Button
+Pre-Conditions: 
+EditedBy:       EditedOn: 
+Usage:"BE_Admin/Configurations/TextManagement".CilckPreview "PROCEED" *)
+"BE_Admin/Configurations/TextManagement".CilckPreview "PREVIEW"
+To CilckPreview prevbttn
+	Try
+		ScrollWheelDown 10
+		Click ImageLocation(text:prevbttn)
+		"Utility/UtilityScritps".SetCaptureScreenPath "Clicked on Preview Button",Global TestCaseName
+		WaitFor 1min, Text:"Measurement Period"
+		Assert that ImageFound(text:"Leave Details",SearchRectangle:"Utility/UtilityScritps".ScreenPart("BottomHalf")) 
+		"Utility/UtilityScritps".SetCaptureScreenPath "Preview Popup is opened",Global TestCaseName
+	Catch theException
+		LogError "Failed Screen " & theException
+		"Utility/UtilityScritps".SetCaptureScreenPath  "Preview Popup is failed to Load", Global TestCaseName
+		throw theException — re-throw the exception (if desired)
+	End try
+End CilckPreview
+
+(*CreatedBy: Rekha B     CreatedOn: 07-Aug-2026
+PeerReviewedBy:          PeerReviewedOn:
+Description: This handler helps to Validate the Preview
+Pre-Conditions: 
+EditedBy:       EditedOn: 
+Usage:"BE_Admin/Configurations/TextManagement".PreviewPopupValidation "PROCEED" *)
+"BE_Admin/Configurations/TextManagement".PreviewPopupValidation "Type of Leave","123@eee"
+To PreviewPopupValidation fieldname,vardata
+	Try
+		Click Text:"Measurement Period"
+		ScrollWheelDown 8
+		Click ImageLocation(text:fieldname)+[0,30]
+		Typetext vardata
+		if fieldname is not vardata
+			LogSuccess "The Preview is Read-Only and not editable"
+		else if fieldname is equal vardata
+			Log "The Preview is editable"
+		end if 
+		"BE_Admin/Configurations/TextManagement".ClosePreviewPopup
+	Catch theException
+		LogError "Failed Screen " & theException
+		"Utility/UtilityScritps".SetCaptureScreenPath  "ConfirmOverwrite popup is failed to load", Global TestCaseName
+		throw theException — re-throw the exception (if desired)
+	End try
+End PreviewPopupValidation
+
+(*CreatedBy: Rekha B     CreatedOn:07-Aug-2026
+PeerReviewedBy:          PeerReviewedOn:
+Description: This handler to close the Preview popup 
+Pre-Conditions: 
+EditedBy:       EditedOn: 
+Usage:"BE_Admin/Configurations/TextManagement".ClosePreview*)
+
+"BE_Admin/Configurations/TextManagement".ClosePreviewPopup
+To ClosePreviewPopup
+	Try
+		Click Text:"Back"
+		"Utility/UtilityScritps".SetCaptureScreenPath "After Close the Preview Screen", Global TestCaseName
+	Catch theException
+		LogError "Failed Screen " & theException
+		"Utility/UtilityScritps".SetCaptureScreenPath "Benefit Estimator Sections is failed to Close Preview", Global TestCaseName
+		throw theException — re-throw the exception (if desired)
+	End try
+End ClosePreviewPopup
+
+(*CreatedBy: Rekha B     CreatedOn: 06-Aug-2026
+PeerReviewedBy:          PeerReviewedOn:
+Description: This handler helps to select the option from the Confirm Overwritten popup
+Pre-Conditions: 
+EditedBy:       EditedOn: 
+Usage:"BE_Admin/Configurations/TextManagement".ConfirmOverwrite "PROCEED" *)
+
+"BE_Admin/Configurations/TextManagement".ConfirmOverwrite "PROCEED" 
+To ConfirmOverwrite selection
+	Try
+		"Utility/UtilityScritps".SetCaptureScreenPath "Confirm Overwritte popup display", Global TestCaseName
+		set the SearchRectangle to "Utility/UtilityScritps".ScreenPart("HorizontalMiddle")
+		if selection is "PROCEED"  
+			Click ImageLocation(text:"Proceed")+[0,98]
+			"Utility/UtilityScritps".SetCaptureScreenPath "Clicked on PROCEED", Global TestCaseName
+			set the SearchRectangle to []
+			LogSuccess "Saved Successfully"
+		Else if selection is "CANCEL" 
+			Click Text:selection
+			"Utility/UtilityScritps".SetCaptureScreenPath "Clicked on CANCEL", Global TestCaseName
+		End if 
+	Catch theException
+		LogError "Failed Screen " & theException
+		"Utility/UtilityScritps".SetCaptureScreenPath  "ConfirmOverwrite popup is failed to load", Global TestCaseName
+		throw theException — re-throw the exception (if desired)
+	End try
+End ConfirmOverwrite
+
+"BE_Admin/Configurations/TextManagement".ActionsPopups "Publish for the Next Period","PROCEED" 
+
+To ActionsPopups selectactiontype, selection
+	if selectactiontype is "Save as Draft"
+		"Utility/UtilityScritps".SetCaptureScreenPath "Confirm Overwritte popup display", Global TestCaseName
+	else if selectactiontype is "Publish Now"
+		"Utility/UtilityScritps".SetCaptureScreenPath "Confirm Publish Now shown", Global TestCaseName
+	else if  selectactiontype is "Publish for the Next Period"	
+		"Utility/UtilityScritps".SetCaptureScreenPath "Confirm Publish Now shown", Global TestCaseName
+	end if
+	
+	set the SearchRectangle to "Utility/UtilityScritps".ScreenPart("HorizontalMiddle")
+	if selection is "PROCEED"  
+		Click ImageLocation(text:"Proceed")+[0,98]
+		"Utility/UtilityScritps".SetCaptureScreenPath "Clicked on PROCEED", Global TestCaseName
+		set the SearchRectangle to []
+		LogSuccess "Saved Successfully"
+	Else if selection is "CANCEL" 
+		Click Text:selection
+		"Utility/UtilityScritps".SetCaptureScreenPath "Clicked on CANCEL", Global TestCaseName
+	End if 
+	
+End ActionsPopups
+
+(*CreatedBy: Rekha B     CreatedOn: 04-Aug-2026
+PeerReviewedBy:          PeerReviewedOn:
+Description: This handler helps to open the CURRENT Form in Text Management Tab
+Pre-Conditions: 
+EditedBy:       EditedOn: 
+Usage:"BE_Admin/Configurations/TextManagement/BenefitsEstimator".NavigateToTextManagement "Text Management" *)
+"BE_Admin/Configurations/TextManagement".CurrentForm "CURRENT FORM"
+To CurrentForm currentform
+	Try
+		Click text:currentform
+		WaitFor 10,Text:"Introduction"
+		Assert that ImageFound(Text:"Introduction", caseSensitive:"Yes", IgnoreSpaces:"Yes", contrastColor:[255,255,255], contrast:"On", WaitFor:8, contrastTolerance:"45") 
+		"Utility/UtilityScritps".SetCaptureScreenPath "CurrentForm Clicked and Opened the Form",Global TestCaseName
+		LogSuccess "CurrentForm opened succesfully"
+	Catch theException
+		LogError "Failed Screen " & theException
+		"Utility/UtilityScritps".SetCaptureScreenPath  "Configurations >Text Management tab >Current Form Type", Global TestCaseName
+		throw theException — re-throw the exception (if desired)
+	End try
+End CurrentForm
+
+(*CreatedBy: Rekha B     CreatedOn: 11-Aug-2026
+PeerReviewedBy:          PeerReviewedOn:
+Description: This handler helps to Validate the CURRENT Form in Text Management Tab
+Pre-Conditions: 
+EditedBy:       EditedOn: 
+Usage:"BE_Admin/Configurations/TextManagement".ValidateCurrentForm *)
+To ValidateCurrentForm Selection,var
+	Try
+		If Selection is "Benefits Estimator"
+			Assert that ImageFound(Text:"Introduction", caseSensitive:"Yes", IgnoreSpaces:"Yes", contrastColor:[255,255,255], contrast:"On", WaitFor:8, contrastTolerance:"45") 
+			Assert that ImageFound(text:"Measurement Period")
+			LogSuccess "Measurement Period Tab is visible"
+			ScrollWheelDown 2
+			Assert that ImageFound(text:"Leave Details")
+			LogSuccess "Leave Details Tab with Type of Leave input boxes are visible"
+			ScrollWheelDown 5
+			Assert that ImageFound(text:"Hours current as of")
+			LogSuccess "Medical and Dental Hours are visible"
+			Typetext var
+			ScrollWheelDown 8
+		else if Selection is "Personal Summary"
+			Assert that ImageFound(Text:"Introduction", caseSensitive:"Yes", IgnoreSpaces:"Yes", contrastColor:[255,255,255], contrast:"On", WaitFor:8, contrastTolerance:"45") 
+			LogSuccess "Personal Summary Published Form is visible"
+			Assert that ImageFound(text:"Employee Information")
+			LogSuccess "Employee Information is visible"
+			ScrollWheelDown 1
+			Assert that ImageFound(text:"Personal Summary")
+			LogSuccess "Personal Summary tab is visible"
+			ScrollWheelDown 2
+			Assert that ImageFound(text:"Results")
+			LogSuccess "Results tab is visible"
+			ScrollWheelDown 5
+			Click ImageLocation(text:"Employee Information")+[0,30]
+			Typetext var
+		End If
+	Catch theException
+		LogError "Failed Screen " & theException
+		"Utility/UtilityScritps".SetCaptureScreenPath  "Text Management tab, Current Form Type is not loaded", Global TestCaseName
+		throw theException — re-throw the exception (if desired)
+	End try
+	
+End ValidateCurrentForm
+
+
+(*CreatedBy: Rekha B     CreatedOn: 04-Aug-2026
+PeerReviewedBy:          PeerReviewedOn:
+Description: This handler helps to Close the CURRENT Form in Text Management Tab
+Pre-Conditions: 
+EditedBy:       EditedOn: 
+Usage:"BE_Admin/Configurations/TextManagement/BenefitsEstimator".NavigateToTextManagement "Text Management" *)
+"BE_Admin/Configurations/TextManagement/FormsAndSections".CloseCurrentForm 
+To CloseCurrentForm 
+	Try
+		Click "Filters/Close_Icon.png"
+		"Utility/UtilityScritps".SetCaptureScreenPath "CurrentForm Closed",Global TestCaseName
+		LogSuccess "CurrentForm Closed succesfully"
+	Catch theException
+		LogError "Failed Screen " & theException
+		"Utility/UtilityScritps".SetCaptureScreenPath  "Configurations >Text Management tab failed to Load the Form Type", Global TestCaseName
+		throw theException — re-throw the exception (if desired)
+	End try
+End CloseCurrentForm
+
+(*CreatedBy: Rekha B     CreatedOn: 05-Aug-2026
+PeerReviewedBy:          PeerReviewedOn:
+Description: This handler helps to open the Sections Dropddown in Management Tab
+Pre-Conditions: 
+EditedBy:       EditedOn: 
+Usage:"BE_Admin/Configurations/TextManagement/FormsAndSections".BESections "Section" *)
+"BE_Admin/Configurations/TextManagement".BESections "Sections"
+
+To BESections sectionname
+	Try
+		Assert that ImageFound(text:sectionname,SearchRectangle:"Utility/UtilityScritps".ScreenPart("TopHalf")) 
+		"Utility/UtilityScritps".SetCaptureScreenPath "Text Management Tab Clicked",Global TestCaseName
+		Click ImageLocation(text:sectionname)+[80,0]
+		"Utility/UtilityScritps".SetCaptureScreenPath "AllSection Options are visible",Global TestCaseName
+		Assert that ImageFound(Text:"Introduction")
+		LogSuccess "Introduction dropdown visible"
+		Assert that ImageFound(Text:"Conditional: FMLA Credit Message")
+		LogSuccess "FMLA Credit Message is visible in the Dropdown succesfully"
+		Assert that ImageFound(Text:"Conditional: Leave Instructions")
+		LogSuccess "Leave Instructions option is visible in the Dropdown succesfully"
+		Assert that ImageFound(Text:"Conditional: FMLA Instructions")
+		LogSuccess "FMLA Instructions option is visible in the Dropdown succesfully"
+		"Utility/UtilityScritps".SetCaptureScreenPath "Section All Dropdown Options are visible",Global TestCaseName
+	Catch theException
+		LogError "Failed Screen " & theException
+		"Utility/UtilityScritps".SetCaptureScreenPath  "Configurations >Text Management > Sections are failed to Load", Global TestCaseName
+		throw theException — re-throw the exception (if desired)
+	End try
+End BESections
+
+(*CreatedBy: Rekha B     CreatedOn: 06-Aug-2026
+PeerReviewedBy:          PeerReviewedOn:
+Description: This handler helps to open the Sections Dropddown with the Personal Summary Form type in Management Tab
+Pre-Conditions: 
+EditedBy:       EditedOn: 
+Usage:"BE_Admin/Configurations/TextManagement/FormsAndSections".PSSections "Section" *)
+"BE_Admin/Configurations/TextManagement".PSSections "Personal Summary"
+
+To PSSections sectionname
+	Try
+		Assert that ImageFound(text:sectionname,SearchRectangle:"Utility/UtilityScritps".ScreenPart("TopHalf")) 
+		"Utility/UtilityScritps".SetCaptureScreenPath "Text Management Tab Clicked",Global TestCaseName
+		Click ImageLocation(text:sectionname,SearchRectangle:"Utility/UtilityScritps".ScreenPart("TopHalf"))+[80,0]
+		"Utility/UtilityScritps".SetCaptureScreenPath "AllSection Options are visible",Global TestCaseName
+		Assert that ImageFound(Text:"Introduction")
+		LogSuccess "Introduction dropdown is visible"
+		Assert that ImageFound(Text:"Personal Summary Instructions")
+		LogSuccess "Personal Summary Instructions is visible in the Dropdown succesfully"
+		Assert that ImageFound(Text:"Additional Information")
+		LogSuccess "Additional Information option is visible in the Dropdown succesfully"
+		"Utility/UtilityScritps".SetCaptureScreenPath "Section All Dropdown Options are visible",Global TestCaseName
+	Catch theException
+		LogError "Failed Screen " & theException
+		"Utility/UtilityScritps".SetCaptureScreenPath  "Configurations >Text Management > Sections are failed to Load", Global TestCaseName
+		throw theException — re-throw the exception (if desired)
+	End try
+End PSSections
+
+(*CreatedBy: Rekha B     CreatedOn: 07-Aug-2026
+PeerReviewedBy:          PeerReviewedOn:
+Description: This handler helps to validate the Select System Field Dropdown List for BE and PS in Text Management Tab
+Pre-Conditions: 
+EditedBy:       EditedOn: 
+Usage:"BE_Admin/Configurations/TextManagement/BenefitsEstimator".SelectSystemFieldDropdown "Personal Summary" *)
+
+"BE_Admin/Configurations/TextManagement".SelectSystemFieldDropdown "Benefits Eligibility Estimator","Select System Field"
+
+To SelectSystemFieldDropdown BSorPS,ssf
+	Try
+		If BSorPS is "Benefits Eligibility Estimator"
+			ScrollWheelDown 9
+			WaitFor 2,Text:"Select System Field"
+			"Utility/UtilityScritps".SetCaptureScreenPath "Select System Field Visible",Global TestCaseName
+			Click {Text: ssf,SearchRectangle:"Utility/UtilityScritps".ScreenPart("RightHalf")}
+			Assert that ImageFound(Text:"Employee Name")
+			Assert that ImageFound(Text:"Hire Date")
+			Assert that ImageFound(Text:"Measurement Period Start Date")
+			Assert that ImageFound(Text:"Measurement Period End Date")
+			LogSuccess "Actions Dropdown Opened succesfully"
+			"Utility/UtilityScritps".SetCaptureScreenPath "Clicked on Actions Dropdown",Global TestCaseName
+		else if BSorPS is "Personal Summary"
+			ScrollWheelDown 10
+			WaitFor 2,Text:"Select System Field"
+			"Utility/UtilityScritps".SetCaptureScreenPath "Select System Field Visible",Global TestCaseName
+			Click {Text: ssf,SearchRectangle:"Utility/UtilityScritps".ScreenPart("RightHalf")}
+			Assert that ImageFound(Text:"Stability Date")
+			Assert that ImageFound(Text:"Measurement Period Start Date")
+			Assert that ImageFound(Text:"Measurement Period End Date")
+			Assert that ImageFound(Text:"Last Updated ON")
+			LogSuccess "Actions Dropdown Opened succesfully"
+			"Utility/UtilityScritps".SetCaptureScreenPath "Clicked on Actions Dropdown",Global TestCaseName
+		end if
+		
+	Catch theException
+		LogError "Failed Screen " & theException
+		"Utility/UtilityScritps".SetCaptureScreenPath  "Text Management tab failed to Load", Global TestCaseName
+	End try
+End SelectSystemFieldDropdown
+
+
+"BE_Admin/Configurations/TextManagement".BE_SSFDropdownVal "Measurement Period End Date"
+
+To BE_SSFDropdownVal be_ssfdropdown
+	Try
+	repeat 10 times
+			if ImageFound(Text:"Select System Field") 
+				exit repeat
+			end if
+			ScrollWheelUp 30
+		end repeat	
+		If be_ssfdropdown is "Employee Name"
+		
+			Click text:"Employee Name"
+			Put ImageRectangle(Text:"New Value", waitFor:2) +[0,90,1425,265]  into NewValueData
+			put ReadText(NewValueData) into defaultNewValueData
+			Log "The New Value Data is:" &defaultNewValueData
+			
+			if defaultNewValueData contains "Employee_Name"
+				LogSuccess "Select System field is added to The New Value input box"
+			else 
+				Log "Select System field is not added to The New Value input box"
+			end if
+		else If be_ssfdropdown is "Hire Date"
+			Click text:  "Hire Date"
+			Put ImageRectangle(Text:"New Value", waitFor:2) +[0,90,1425,265]  into NewValueData
+			put ReadText(NewValueData) into defaultNewValueData
+			Log "The New Value Data is:" &defaultNewValueData
+			
+			if defaultNewValueData contains "Hire_Date"
+				LogSuccess "Select System field is added to The New Value input box"
+			else 
+				Log "Select System field is not added to The New Value input box"
+			end if
+		else If be_ssfdropdown is "Measurement Period Start Date"
+			Click text: "Measurement Period Start Date"
+			Put ImageRectangle(Text:"New Value", waitFor:2) +[0,90,1425,265]  into NewValueData
+			put ReadText(NewValueData) into defaultNewValueData
+			Log "The New Value Data is:" &defaultNewValueData
+			
+			if defaultNewValueData contains "Measurement_Period_Start_Date"
+				LogSuccess "Select System field is added to The New Value input box"
+			else 
+				Log "Select System field is not added to The New Value input box"
+			end if
+		else If be_ssfdropdown is "Measurement Period End Date"
+			Click text:"Measurement Period End Date"
+			Put ImageRectangle(Text:"New Value", waitFor:2) +[0,90,1425,265]  into NewValueData
+			put ReadText(NewValueData) into defaultNewValueData
+			Log "The New Value Data is:" &defaultNewValueData
+			
+			if defaultNewValueData contains "Measurement_Period_End_Date"
+				LogSuccess "Select System field is added to The New Value input box"
+			else 
+				Log "Select System field is not added to The New Value input box"
+			end if
+		End If
+	Catch theException
+		LogError "Failed Screen " & theException
+		throw theException — re-throw the exception (if desired)
+	End try
+	
+End BE_SSFDropdownVal
+
+"BE_Admin/Configurations/TextManagement".PS_SSFDropdownVal "Last Updated ON"
+To PS_SSFDropdownVal be_ssfdropdown
+	Try
+		repeat 10 times
+			if ImageFound(Text:"Select System Field") 
+				exit repeat
+			end if
+			ScrollWheelUp 30
+		end repeat			
+		If be_ssfdropdown is "Stability Date"
+			Click text:"Stability Date"
+			
+			Put ImageRectangle(Text:"New Value", waitFor:2) +[0,90,1425,265]  into NewValueData
+			put ReadText(NewValueData) into defaultNewValueData
+			Log "The New Value Data is:" &defaultNewValueData
+			
+			if defaultNewValueData contains "Stability_Date"
+				LogSuccess "Select System field is added to The New Value input box"
+			else 
+				Log "Select System field is not added to The New Value input box"
+			end if
+			
+		else If be_ssfdropdown is "Measurement Period Start Date"
+			Click text: "Measurement Period Start Date"
+			Put ImageRectangle(Text:"New Value", waitFor:2) +[0,90,1425,265]  into NewValueData
+			put ReadText(NewValueData) into defaultNewValueData
+			Log "The New Value Data is:" &defaultNewValueData
+			
+			if defaultNewValueData contains "Measurement_Period_Start_Date"
+				LogSuccess "Select System field is added to The New Value input box"
+			else 
+				Log "Select System field is not added to The New Value input box"
+			end if
+		else If be_ssfdropdown is "Measurement Period End Date"
+			Click text:"Measurement Period End Date"
+			Put ImageRectangle(Text:"New Value", waitFor:2) +[0,90,1425,265]  into NewValueData
+			put ReadText(NewValueData) into defaultNewValueData
+			Log "The New Value Data is:" &defaultNewValueData
+			
+			if defaultNewValueData contains "Measurement_Period_End_Date"
+				LogSuccess "Select System field is added to The New Value input box"
+			else 
+				Log "Select System field is not added to The New Value input box"
+			end if
+		else If be_ssfdropdown is "Last Updated ON"
+			Click text:  "Last Updated ON"
+			Put ImageRectangle(Text:"New Value", waitFor:2) +[0,90,1425,265]  into NewValueData
+			put ReadText(NewValueData) into defaultNewValueData
+			Log "The New Value Data is:" &defaultNewValueData
+			
+			if defaultNewValueData contains "Last_Updated_ON"
+				LogSuccess "Select System field is added to The New Value input box"
+			else 
+				Log "Select System field is not added to The New Value input box"
+			end if
+		End If
+	Catch theException
+		LogError "Failed Screen " & theException
+		throw theException — re-throw the exception (if desired)
+	End try
+End PS_SSFDropdownVal
+
+(*CreatedBy: Rekha B     CreatedOn: 08-Aug-2026
+PeerReviewedBy:          PeerReviewedOn:
+Description: This handler helps to validate the Reset Button in Text Management Tab
+Pre-Conditions: 
+EditedBy:       EditedOn: 
+Usage:"BE_Admin/Configurations/TextManagementr".Reset "RESET" *)
+"BE_Admin/Configurations/TextManagement".Reset "RESET"
+To Reset resetbtn
+	Try
+		ScrollWheelDown 9
+		WaitFor 8,Text:"RESET"
+		Assert that  ImageFound(text:"RESET",SearchRectangle:"Utility/UtilityScritps".ScreenPart("RightHalf"))
+		"Utility/UtilityScritps".SetCaptureScreenPath "RESET Button is visible",Global TestCaseName
+		Click Text:"RESET"
+	Catch theException
+		LogError "Failed Screen " & theException
+		throw theException — re-throw the exception (if desired)
+	End try
+End Reset
+
+(*CreatedBy: Rekha B     CreatedOn: 08-Aug-2026
+PeerReviewedBy:          PeerReviewedOn:
+Description: This handler helps to validate the Reset Button in Text Management Tab
+Pre-Conditions: 
+EditedBy:       EditedOn: 
+Usage:"BE_Admin/Configurations/TextManagementr".Reset "RESET" *)
+"BE_Admin/Configurations/TextManagement".ResetChangesPopup "PROCEED" 
+To ResetChangesPopup selection
+	Try
+		"Utility/UtilityScritps".SetCaptureScreenPath "Confirm Reset Changes popup display", Global TestCaseName
+		set the SearchRectangle to "Utility/UtilityScritps".ScreenPart("HorizontalMiddle")
+		if selection is "PROCEED"  
+			Click ImageLocation(text:"Proceed")+[0,98]
+			"Utility/UtilityScritps".SetCaptureScreenPath "Clicked on PROCEED", Global TestCaseName
+			set the SearchRectangle to []
+			LogSuccess "Saved Successfully"
+		Else if selection is "CANCEL" 
+			Click Text:selection
+			"Utility/UtilityScritps".SetCaptureScreenPath "Clicked on CANCEL", Global TestCaseName
+		End if 
+		set the SearchRectangle to []
+	Catch theException
+		LogError "Failed Screen " & theException
+		throw theException — re-throw the exception (if desired)
+	End try	
+End ResetChangesPopup
+
+"BE_Admin/Configurations/TextManagement".ValidateTheResetChanges "PROCEED" 
+
+To ValidateTheResetChanges selection
+	Try
+		Put ImageRectangle(Text:"New Value", waitFor:2) +[0,90,1425,265]  into NewValue
+		put ReadText(NewValue) into defaultNewValue
+		Log "The New Value Data is:" &defaultNewValue
+		
+		"BE_Admin/Configurations/TextManagement".Reset "RESET"
+		"BE_Admin/Configurations/TextManagement".ResetChangesPopup selection
+		
+		Put ImageRectangle(Text:"New Value", waitFor:2) +[0,90,1425,265]  into NewValueData
+		put ReadText(NewValueData) into defaultNewValueData
+		Log "The New Value Data is:" &defaultNewValueData
+		
+		if selection is "CANCEL"
+			if defaultNewValueData is equal defaultNewValue
+				LogSuccess "Reset is working as expected"
+			end if
+		Else If selection is "PROCEED"
+			if defaultNewValueData is not defaultNewValue
+				LogSuccess "Reset is working as expected"
+			end if
+		End if
+	Catch theException
+		LogError "Failed Screen " & theException
+		throw theException — re-throw the exception (if desired)
+	End try
+	
+End ValidateTheResetChanges
+//========================= Arijit Code=============================
+
+(*CreatedBy: Arijit     CreatedOn: 12-Aug-2026
+PeerReviewedBy:          PeerReviewedOn:
+Description: This handler helps to validate the edit icon is visibility in all the rows of the grid(Pending Changes Grid)
+Pre-Conditions: 
+EditedBy:       EditedOn: 
+Usage: Run "BE_Admin/Configurations/TextManagement".checkEditIconVisibility "6" *)
+to checkEditIconVisibility rowCount
+	Try
+		put ImageRectangle(text:"No.", waitFor:20,caseSensitive:"yes",SearchRectangle:"Utility/UtilityScritps".ScreenPart("BottomHalf"))+[-20,20,0,350] into srNoRect
+		put ImageRectangle(text:"Actions", waitFor:20,caseSensitive:"yes",SearchRectangle:"Utility/UtilityScritps".ScreenPart("BottomHalf")) into actionRect
+		Repeat for i=1 to rowCount
+			put ImageRectangle(text:i, waitFor:20,SearchRectangle:srNoRect) into srRect
+			put [left of actionRect,top of srRect,right of actionRect,bottom of srRect]+[0,-10,60,15] into actionIconRect
+			Assert that ImageFound(imageName:"Configurations/TextManagement/edit_icon", waitFor:60,SearchRectangle:actionIconRect)
+		End repeat
+		"Utility/UtilityScritps".SetCaptureScreenPath "Edit Icon is availablr for all the rows in the grid",Global TestCaseName
+	Catch theException
+		"Utility/UtilityScritps".SetCaptureScreenPath "Edit Icon is NOT available in all the rows of the grid",Global TestCaseName
+		throw theException — re-throw the exception (if desired)
+	End try
+end checkEditIconVisibility
+
+(*CreatedBy: Arijit     CreatedOn: 12-Aug-2026
+PeerReviewedBy:          PeerReviewedOn:
+Description: This handler helps to click on the eye icon of specified Pending Changes Status 
+Pre-Conditions: 
+EditedBy:       EditedOn: 
+Usage: Run "BE_Admin/Configurations/TextManagement".clickEditIcon "Draft" *)
+"BE_Admin/Configurations/TextManagement".clickEditIcon "Draft"
+to clickEditIcon byStatus
+	Try
+		Repeat 3 times
+			typetext pageUp
+		End repeat
+		put ImageRectangle(text:"Status", waitFor:60,caseSensitive:"yes",SearchRectangle:"Utility/UtilityScritps".ScreenPart("HorizontalMiddle"))+[-20,20,200,350] into statusColRect
+		put ImageRectangle(text:byStatus, waitFor:60,SearchRectangle:statusColRect) into foundStatusRect
+		put ImageRectangle(text:"Actions", waitFor:20,caseSensitive:"yes",SearchRectangle:"Utility/UtilityScritps".ScreenPart("HorizontalMiddle")) into actionRect
+		
+		put [left of actionRect,top of foundStatusRect,right of actionRect,bottom of foundStatusRect]+[0,-10,60,15] into actionIconRect
+
+		click ImageLocation(imageName:"Configurations/TextManagement/edit_icon",SearchRectangle:actionIconRect)
+		"Utility/UtilityScritps".SetCaptureScreenPath "Edit_icon is clicked for the specified status",Global TestCaseName
+		
+	Catch theException
+		"Utility/UtilityScritps".SetCaptureScreenPath "Failed to click on the Eye_icon for the specified status",Global TestCaseName
+		throw theException — re-throw the exception (if desired)
+	End try
+	
+end clickEditIcon
+
+(*CreatedBy: Arijit     CreatedOn: 12-Aug-2026
+PeerReviewedBy:          PeerReviewedOn:
+Description: This handler helps to get the new value text
+Pre-Conditions: 
+EditedBy:       EditedOn: 
+Usage: Run "BE_Admin/Configurations/TextManagement".getNewValueText *)
+to getNewValueText
+	Try
+		click ImageLocation(text:"New Value",caseSensitive:"yes",waitFor:60,SearchRectangle:"Utility/UtilityScritps".ScreenPart("LeftHalf"))+[20,100]
+		TypeText controlKey,a
+		TypeText controlKey,c
+		put RemoteClipboard() into copiedText
+		"Utility/UtilityScritps".SetCaptureScreenPath "New Value Text copied successfuly",Global TestCaseName
+		return copiedText
+		
+	Catch theException
+		"Utility/UtilityScritps".SetCaptureScreenPath "Failed to copy",Global TestCaseName
+		throw theException — re-throw the exception (if desired)
+	End try
+	
+end getNewValueText
+
+(*CreatedBy: Arijit     CreatedOn: 12-Aug-2026
+PeerReviewedBy:          PeerReviewedOn:
+Description: This handler helps to modify the new value field content
+Pre-Conditions: 
+EditedBy:       EditedOn: 
+Usage: Run "BE_Admin/Configurations/TextManagement".modifyNewValue "xyz" *)
+to modifyNewValue text
+	Try
+		click ImageLocation(text:"New Value",caseSensitive:"yes",waitFor:60,SearchRectangle:"Utility/UtilityScritps".ScreenPart("LeftHalf"))+[-15,100]
+		typeText text
+		"Utility/UtilityScritps".SetCaptureScreenPath "Modified the new Valie Field Content successfully",Global TestCaseName
+	Catch theException
+		"Utility/UtilityScritps".SetCaptureScreenPath "Failed to Modify the new Valie Field Content",Global TestCaseName
+		throw theException — re-throw the exception (if desired)
+	End try
+	
+end modifyNewValue
+
+(*CreatedBy: Arijit     CreatedOn: 13-Aug-2026
+PeerReviewedBy:          PeerReviewedOn:
+Description: This handler helps to get the current value non editable field text
+Pre-Conditions: 
+EditedBy:       EditedOn: 
+Usage: Run "BE_Admin/Configurations/TextManagement".getCurrentValueText *)
+to getCurrentValueText
+	Try
+		put ImageRectangle(text:"Current Value", waitFor:60,caseSensitive:"yes",SearchRectangle:"Utility/UtilityScritps".ScreenPart("LeftHalf")) into currentValueRect
+		put ImageRectangle(text:"New Value", waitFor:60,caseSensitive:"yes",SearchRectangle:"Utility/UtilityScritps".ScreenPart("LeftHalf")) into NewValueRect
+		put [left of currentValueRect,bottom of currentValueRect,right of currentValueRect,top of NewValueRect]+[-5,10,1390,-40] into currentValTextRect
+		put readText(currentValTextRect) into currentValText
+		replace every occurrence of " " in currentValText with ""
+		"Utility/UtilityScritps".SetCaptureScreenPath "Current Value Read Successfuly",Global TestCaseName
+		return currentValText
+		
+	Catch theException
+		"Utility/UtilityScritps".SetCaptureScreenPath "Failed to read Current Value",Global TestCaseName
+		throw theException — re-throw the exception (if desired)
+	End try
+end getCurrentValueText
+
+(*CreatedBy: Arijit     CreatedOn: 13-Aug-2026
+PeerReviewedBy:          PeerReviewedOn:
+Description: This handler helps to get the current value non editable field text
+Pre-Conditions: 
+EditedBy:       EditedOn: 
+Usage: Run "BE_Admin/Configurations/TextManagement".modifyCurrentValueText "abcd" *)
+to modifyCurrentValueText text
+	Try
+		put ImageRectangle(text:"Current Value", waitFor:60,caseSensitive:"yes",SearchRectangle:"Utility/UtilityScritps".ScreenPart("LeftHalf")) into currentValueRect
+		put ImageRectangle(text:"New Value", waitFor:60,caseSensitive:"yes",SearchRectangle:"Utility/UtilityScritps".ScreenPart("LeftHalf")) into NewValueRect
+		put [left of currentValueRect,bottom of currentValueRect,right of currentValueRect,top of NewValueRect]+[-5,10,1390,-40] into currentValTextRect
+		doubleClick (topLeft of currentValTextRect+[10,5])
+		typeText text
+		click [155,467]
+		"Utility/UtilityScritps".SetCaptureScreenPath "Tried to Modify Current Value",Global TestCaseName
+		
+	Catch theException
+		"Utility/UtilityScritps".SetCaptureScreenPath "Failed to Attempt modify in the  Current Value content",Global TestCaseName
+		throw theException — re-throw the exception (if desired)
+	End try
+	
+end modifyCurrentValueText
+
+(*CreatedBy: Arijit     CreatedOn: 12-Aug-2026
+PeerReviewedBy:          PeerReviewedOn:
+Description: This handler helps to validate the Edit Text Section upon clicking on edit icon for specified status
+Pre-Conditions: 
+EditedBy:       EditedOn: 
+Usage: Run "BE_Admin/Configurations/TextManagement".validateEditTextSection "status_val","Draft" *)
+"BE_Admin/Configurations/TextManagement".validateEditTextSection "status_val","Draft" 
+to validateEditTextSection typee,status,testData
+	Try
+		
+		if typee is "status_val" then
+			Assert that ImageFound (Text:status, IgnoreSpaces:"Yes", contrastColor:[255,255,255], contrast:"On", WaitFor:8,contrastTolerance:"45",SearchRectangle:"Utility/UtilityScritps".ScreenPart("LeftHalf"))
+			"Utility/UtilityScritps".SetCaptureScreenPath "Edit Section opened for the specified status",Global TestCaseName
+			
+		else if typee is "new_value_not_null" then
+			put "BE_Admin/Configurations/TextManagement".getNewValueText into newValueText
+			Assert that newValueText <> ""
+			"Utility/UtilityScritps".SetCaptureScreenPath "Content successfully loaded on New Value Field",Global TestCaseName
+		else if typee is "compare_cVal_nVal" then
+			
+			"BE_Admin/Configurations/TextManagement".modifyNewValue testData
+			put "BE_Admin/Configurations/TextManagement".getNewValueText into newValueText
+			put "BE_Admin/Configurations/TextManagement".getCurrentValueText into currentValueText
+			Assert that currentValueText <> newValueText
+			"Utility/UtilityScritps".SetCaptureScreenPath "Comaprision of content worked as expected",Global TestCaseName
+		else if typee is "read_only_cVal" then
+			put "BE_Admin/Configurations/TextManagement".getCurrentValueText into initialCurVal
+			"BE_Admin/Configurations/TextManagement".modifyCurrentValueText "xyz"
+			put "BE_Admin/Configurations/TextManagement".getCurrentValueText into nowCurVal
+			
+			Assert that initialCurVal is nowCurVal
+			"Utility/UtilityScritps".SetCaptureScreenPath "Current value field is read only",Global TestCaseName
+		end if
+	Catch theException
+		"Utility/UtilityScritps".SetCaptureScreenPath "Failed to open Edit Section for the specified status",Global TestCaseName
+		throw theException — re-throw the exception (if desired)
+	End try
+	
+end validateEditTextSection
+
+(*CreatedBy: Arijit     CreatedOn: 04-Aug-2026
+PeerReviewedBy:          PeerReviewedOn:
+Description: This handler helps to validate the eye icon is visibility in all the rows of the grid(Pending Changes Grid)
+Pre-Conditions: 
+EditedBy:       EditedOn: 
+Usage: Run "BE_Admin/Configurations/TextManagement".checkEyeIconVisibility "6" *)
+to checkEyeIconVisibility rowCount
+	Try
+		put ImageRectangle(text:"No.", waitFor:20,caseSensitive:"yes",SearchRectangle:"Utility/UtilityScritps".ScreenPart("BottomHalf"))+[-20,20,0,350] into srNoRect
+		put ImageRectangle(text:"Actions", waitFor:20,caseSensitive:"yes",SearchRectangle:"Utility/UtilityScritps".ScreenPart("BottomHalf")) into actionRect
+		Repeat for i=1 to rowCount
+			put ImageRectangle(text:i, waitFor:20,SearchRectangle:srNoRect) into srRect
+			put [left of actionRect,top of srRect,right of actionRect,bottom of srRect]+[0,-10,60,15] into actionIconRect
+			Assert that ImageFound(imageName:"Configurations/TextManagement/eye_icon", waitFor:60,SearchRectangle:actionIconRect)
+		End repeat
+		"Utility/UtilityScritps".SetCaptureScreenPath "Eye Icon is availablr for all the rows in the grid",Global TestCaseName
+	Catch theException
+		"Utility/UtilityScritps".SetCaptureScreenPath "Eye Icon is NOT available in all the rows of the grid",Global TestCaseName
+		throw theException — re-throw the exception (if desired)
+	End try
+	
+	
+end checkEyeIconVisibility
+
+
+(*CreatedBy: Arijit     CreatedOn: 04-Aug-2026
+PeerReviewedBy:          PeerReviewedOn:
+Description: This handler helps to get the row count of the Pending Changes grid
+Pre-Conditions: 
+EditedBy:       EditedOn: 
+Usage: Run "BE_Admin/Configurations/TextManagement".getPendingChangesRowCount *)
+to getPendingChangesRowCount
+	Try
+		put ImageRectangle(text:"No.", waitFor:20,caseSensitive:"yes",SearchRectangle:"Utility/UtilityScritps".ScreenPart("BottomHalf"))+[-20,20,0,350] into srNoRect
+		put readText(srNoRect) into colText
+		put the last line of colText into rowCount
+		return rowCount
+		"Utility/UtilityScritps".SetCaptureScreenPath "Row Count Fetched successfully",Global TestCaseName
+	Catch theException
+		"Utility/UtilityScritps".SetCaptureScreenPath "Not able to get the row count",Global TestCaseName
+		throw theException — re-throw the exception (if desired)
+	End try
+end getPendingChangesRowCount
+
+(*CreatedBy: Arijit     CreatedOn: 10-Aug-2026
+PeerReviewedBy:          PeerReviewedOn:
+Description: This handler helps to validate the view popup displays the pending changes for specified field name
+Pre-Conditions: 
+EditedBy:       EditedOn: 
+Usage: Run "BE_Admin/Configurations/TextManagement".validatePCpopup "Introduction" *)
+
+to validatePCpopup fieldName
+	Try
+		
+		moveTo [945,517]
+		put "" into imagePath
+		if fieldName is "Introduction" then
+			put "Configurations/TextManagement/Introduction_badge" into imagePath
+		else if fieldName is "Conditional: FMLA Credit Message" then
+			put "Configurations/TextManagement/ConditionalFMLACreditMessage_badge" into imagePath
+		else if fieldName is "Conditional: Leave Instructions" then
+			put "Configurations/TextManagement/ConditionalLeaveInstructions_badge" into imagePath
+		else if fieldName is "Conditional: FMLA Instructions" then
+			put "Configurations/TextManagement/ConditionalFMLAInstructions_badge" into imagePath
+		end if 
+		
+		Repeat
+			if ImageFound(imagePath) then
+				Assert TRUE
+				"Utility/UtilityScritps".SetCaptureScreenPath "Pending Changes Popup displyed properly for the specified field name",Global TestCaseName
+				Exit repeat
+			else if repeatIndex() is "38"
+				Exit repeat
+			else
+				ScrollWheelDown 1
+			end if
+		End repeat
+		
+	Catch theException
+		"Utility/UtilityScritps".SetCaptureScreenPath "Failed to verify Pending Changes Popup displyed for the specified field name",Global TestCaseName
+		throw theException — re-throw the exception (if desired)
+	End try
+	
+end validatePCpopup
+validatePCpopup "Conditional: FMLA Instructions"
+(*CreatedBy: Arijit     CreatedOn: 04-Aug-2026
+PeerReviewedBy:          PeerReviewedOn:
+Description: This handler helps to click on the eye icon of specified row (max 8 row is ossible accroding to application usecase)
+Pre-Conditions: 
+EditedBy:       EditedOn: 
+Usage: Run "BE_Admin/Configurations/TextManagement".viewByRowNumber "1" *)
+to viewByRowNumber rowNumber
+	Try
+		put ImageRectangle(text:"No.", waitFor:20,caseSensitive:"yes",SearchRectangle:"Utility/UtilityScritps".ScreenPart("BottomHalf"))+[-20,20,0,350] into srNoRect
+		put ImageRectangle(text:"Actions", waitFor:20,caseSensitive:"yes",SearchRectangle:"Utility/UtilityScritps".ScreenPart("BottomHalf")) into actionRect
+		
+		put ImageRectangle(text:rowNumber, waitFor:20,SearchRectangle:srNoRect) into srRect
+		put [left of actionRect,top of srRect,right of actionRect,bottom of srRect]+[0,-10,60,15] into actionIconRect
+		
+		click ImageLocation(imageName:"Configurations/TextManagement/eye_icon",SearchRectangle:actionIconRect)
+		"Utility/UtilityScritps".SetCaptureScreenPath "Eye_icon is clicked for the specified row number",Global TestCaseName
+		Assert that ImageFound(imageName:"Configurations/TextManagement/close_btn", waitFor:60,SearchRectangle:"Utility/UtilityScritps".ScreenPart("RightHalf"))
+		"Utility/UtilityScritps".SetCaptureScreenPath "pending changes popup open successfuly",Global TestCaseName
+	Catch theException
+		"Utility/UtilityScritps".SetCaptureScreenPath "Not able to click on Eye Icon ",Global TestCaseName
+		throw theException — re-throw the exception (if desired)
+	End try
+	
+end viewByRowNumber
+
+(*CreatedBy: Arijit     CreatedOn: 10-Aug-2026
+PeerReviewedBy:          PeerReviewedOn:
+Description: This handler helps to click on the eye icon of specified Field Name 
+Pre-Conditions: 
+EditedBy:       EditedOn: 
+Usage: Run "BE_Admin/Configurations/TextManagement".viewByFieldName "Introduction" *)
+to viewByFieldName fieldName
+	Try
+		put ImageRectangle(text:"Field Name", waitFor:60,caseSensitive:"yes",SearchRectangle:"Utility/UtilityScritps".ScreenPart("BottomHalf"))+[-20,20,200,350] into fieldNameColRect
+		put ImageRectangle(text:fieldName, waitFor:60,SearchRectangle:fieldNameColRect) into foundFieldNameRect
+		put ImageRectangle(text:"Actions", waitFor:20,caseSensitive:"yes",SearchRectangle:"Utility/UtilityScritps".ScreenPart("BottomHalf")) into actionRect
+		
+		put [left of actionRect,top of foundFieldNameRect,right of actionRect,bottom of foundFieldNameRect]+[0,-10,60,15] into actionIconRect
+		click ImageLocation(imageName:"Configurations/TextManagement/eye_icon",SearchRectangle:actionIconRect)
+		"Utility/UtilityScritps".SetCaptureScreenPath "Eye_icon is clicked for the specified field name",Global TestCaseName
+		Assert that ImageFound(imageName:"Configurations/TextManagement/close_btn", waitFor:60,SearchRectangle:"Utility/UtilityScritps".ScreenPart("RightHalf"))
+		"Utility/UtilityScritps".SetCaptureScreenPath "pending changes popup open successfuly",Global TestCaseName
+		
+	Catch theException
+		"Utility/UtilityScritps".SetCaptureScreenPath "Failed to click on the Eye_icon for the specified field name",Global TestCaseName
+		throw theException — re-throw the exception (if desired)
+	End try
+	
+end viewByFieldName
+
+(*CreatedBy: Arijit     CreatedOn: 10-Aug-2026
+PeerReviewedBy:          PeerReviewedOn:
+Description: This handler helps to click on the eye icon of specified Pending Changes Status 
+Pre-Conditions: 
+EditedBy:       EditedOn: 
+Usage: Run "BE_Admin/Configurations/TextManagement".viewByStatus "Draft" *)
+to viewByStatus statusName
+	Try
+		put ImageRectangle(text:"Status", waitFor:60,caseSensitive:"yes",SearchRectangle:"Utility/UtilityScritps".ScreenPart("BottomHalf"))+[-20,20,200,350] into statusColRect
+		put ImageRectangle(text:statusName, waitFor:60,SearchRectangle:statusColRect) into foundStatusRect
+		put ImageRectangle(text:"Actions", waitFor:20,caseSensitive:"yes",SearchRectangle:"Utility/UtilityScritps".ScreenPart("BottomHalf")) into actionRect
+		
+		put [left of actionRect,top of foundStatusRect,right of actionRect,bottom of foundStatusRect]+[0,-10,60,15] into actionIconRect
+
+		click ImageLocation(imageName:"Configurations/TextManagement/eye_icon",SearchRectangle:actionIconRect)
+		"Utility/UtilityScritps".SetCaptureScreenPath "Eye_icon is clicked for the specified status",Global TestCaseName
+		Assert that ImageFound(imageName:"Configurations/TextManagement/close_btn", waitFor:60,SearchRectangle:"Utility/UtilityScritps".ScreenPart("RightHalf"))
+		"Utility/UtilityScritps".SetCaptureScreenPath "pending changes popup open successfuly",Global TestCaseName
+		
+	Catch theException
+		"Utility/UtilityScritps".SetCaptureScreenPath "Failed to click on the Eye_icon for the specified status",Global TestCaseName
+		throw theException — re-throw the exception (if desired)
+	End try
+	
+end viewByStatus
+
+(*CreatedBy: Arijit     CreatedOn: 10-Aug-2026
+PeerReviewedBy:          PeerReviewedOn:
+Description: This handler helps to click on the eye iconeither by row Number or by the field name
+Pre-Conditions: 
+EditedBy:       EditedOn: 
+Usage: Run "BE_Admin/Configurations/TextManagement".clickOnEyeIcon "fName","Introduction" *)
+clickOnEyeIcon "fName","Introduction"
+to clickOnEyeIcon byRowOrFName,val
+	Try
+		if byRowOrFName is "row" then
+			put  "BE_Admin/Configurations/TextManagement".getPendingChangesRowCount into rowCount
+			put random(1,rowCount) into selectedRow
+			"BE_Admin/Configurations/TextManagement".viewByRowNumber selectedRow
+		else if byRowOrFName is "fName" then
+			"BE_Admin/Configurations/TextManagement".viewByFieldName val
+		else if byRowOrFName is "status" then
+			"BE_Admin/Configurations/TextManagement".viewByStatus val
+		end if
+		"Utility/UtilityScritps".SetCaptureScreenPath "eye icon clicked & view popup opened",Global TestCaseName
+	Catch theException
+		"Utility/UtilityScritps".SetCaptureScreenPath "Failed to click on the eye icon",Global TestCaseName
+		throw theException — re-throw the exception (if desired)
+	End try
+	
+end clickOnEyeIcon
+
+(*CreatedBy: Arijit     CreatedOn: 10-Aug-2026
+PeerReviewedBy:          PeerReviewedOn:
+Description: This handler helps to close the pending changes popup
+Pre-Conditions: 
+EditedBy:       EditedOn: 
+Usage: Run "BE_Admin/Configurations/TextManagement".closePCpopup *)
+to closePCpopup
+	Try
+		click ImageLocation(imageName:"Configurations/TextManagement/close_btn",waitFor:60,SearchRectangle:"Utility/UtilityScritps".ScreenPart("RightHalf"))
+		"Utility/UtilityScritps".SetCaptureScreenPath "Closed the pending changes popup",Global TestCaseName
+	Catch theException
+		"Utility/UtilityScritps".SetCaptureScreenPath "failed to close the pending changes popup",Global TestCaseName
+		throw theException — re-throw the exception (if desired)
+	End try
+	
+end closePCpopup
+
+(*CreatedBy: Arijit     CreatedOn: 10-Aug-2026
+PeerReviewedBy:          PeerReviewedOn:
+Description: This handler helps to validate the Actions in pending changes 
+Pre-Conditions: 
+EditedBy:       EditedOn: 
+Usage: Run "BE_Admin/Configurations/TextManagement".validatePCActions "title_val" "xyz"*)
+to validatePCActions typee
+	Try
+		if typee is "title_val" then
+			Assert that ImageFound(text:"Pending Changes", waitFor:60,caseSensitive:"yes",SearchRectangle:"Utility/UtilityScritps".ScreenPart("LeftHalf"))
+			"Utility/UtilityScritps".SetCaptureScreenPath "Title Validated ",Global TestCaseName
+		else if typee is "eye_icon" then
+			put  "BE_Admin/Configurations/TextManagement".getPendingChangesRowCount into rowCount
+			"BE_Admin/Configurations/TextManagement".checkEyeIconVisibility rowCount
+			"Utility/UtilityScritps".SetCaptureScreenPath "Eye_icon is visible in all the rows of the Pending Changes Grid ",Global TestCaseName
+		else if typee is "edit_icon" then
+			put  "BE_Admin/Configurations/TextManagement".getPendingChangesRowCount into rowCount
+			"BE_Admin/Configurations/TextManagement".checkEditIconVisibility rowCount
+			"Utility/UtilityScritps".SetCaptureScreenPath "Edit_icon is visible in all the rows of the Pending Changes Grid ",Global TestCaseName
+		else if typee is "delete_icon" then
+			put  "BE_Admin/Configurations/TextManagement".getPendingChangesRowCount into rowCount
+			"BE_Admin/Configurations/TextManagement".checkDelIconVisibility rowCount
+			"Utility/UtilityScritps".SetCaptureScreenPath "Delete icon is visible in all the rows of the Pending Changes Grid ",Global TestCaseName
+			
+		else if typee is "proceed_del_val" then
+			put global mData into prevMData
+			put "BE_Admin/Configurations/TextManagement".getCorespondingMetaData into curMData
+			Assert that prevMData <>curMData
+			"Utility/UtilityScritps".SetCaptureScreenPath "Deleted Pending changed successfuly removed from the grid ",Global TestCaseName
+		else if typee is "cancel_del_val" then
+			put global mData into prevMData
+			put "BE_Admin/Configurations/TextManagement".getCorespondingMetaData into curMData
+			Assert that prevMData is curMData
+			"Utility/UtilityScritps".SetCaptureScreenPath "Cancellation of Delete opeartion kept the pendings changes grid unchanged ",Global TestCaseName
+			
+		end if
+	Catch theException
+		"Utility/UtilityScritps".SetCaptureScreenPath "Pending Changes Grid Validation Failed !",Global TestCaseName
+		throw theException — re-throw the exception (if desired)
+	End try
+	
+end validatePCActions
+
+(*CreatedBy: Arijit     CreatedOn: 10-Aug-2026
+PeerReviewedBy:          PeerReviewedOn:
+Description: This handler helps to validate the pending changes popup UI
+Pre-Conditions: 
+EditedBy:       EditedOn: 
+Usage: Run "BE_Admin/Configurations/TextManagement".validatePCpopupUI "popup_val" "Introduction"*)
+to validatePCpopupUI typee,value,testData
+	Try
+		if typee is "popup_val" then
+			"BE_Admin/Configurations/TextManagement".validatePCpopup value
+			"Utility/UtilityScritps".SetCaptureScreenPath "pending changes popup is validated against selected field name",Global TestCaseName
+		else if typee is "read_only" then
+			put ImageRectangle(text:"hello", waitFor:20,caseSensitive:"no") into helloRect
+			DoubleClick center of helloRect
+			typeText controlKey,c
+			put RemoteClipboard() into initalVal
+			typeText testData
+			DoubleClick center of helloRect
+			typeText controlKey,c
+			put RemoteClipboard() into currentVal
+			Assert that initalVal is currentVal
+			"Utility/UtilityScritps".SetCaptureScreenPath "Pending Changes Popup is readonly ",Global TestCaseName
+		end if
+		
+	Catch theException
+		"Utility/UtilityScritps".SetCaptureScreenPath "pending changes validation failed",Global TestCaseName
+		throw theException — re-throw the exception (if desired)
+	End try
+	
+end validatePCpopupUI
+
+(*CreatedBy: Arijit     CreatedOn: 11-Aug-2026
+PeerReviewedBy:          PeerReviewedOn:
+Description: This handler helps to validate the delete icon visibility in all the rows of the grid(Pending Changes Grid)
+Pre-Conditions: 
+EditedBy:       EditedOn: 
+Usage: Run "BE_Admin/Configurations/TextManagement".checkDelIconVisibility "6" *)
+to checkDelIconVisibility rowCount
+	Try
+		put ImageRectangle(text:"No.", waitFor:20,caseSensitive:"yes",SearchRectangle:"Utility/UtilityScritps".ScreenPart("BottomHalf"))+[-20,20,0,350] into srNoRect
+		put ImageRectangle(text:"Actions", waitFor:20,caseSensitive:"yes",SearchRectangle:"Utility/UtilityScritps".ScreenPart("BottomHalf")) into actionRect
+		Repeat for i=1 to rowCount
+			put ImageRectangle(text:i, waitFor:20,SearchRectangle:srNoRect) into srRect
+			put [left of actionRect,top of srRect,right of actionRect,bottom of srRect]+[0,-10,60,15] into actionIconRect
+			Assert that ImageFound(imageName:"Configurations/TextManagement/delete_icon", waitFor:60,SearchRectangle:actionIconRect)
+		End repeat
+		"Utility/UtilityScritps".SetCaptureScreenPath "Delete Icon is available for all the rows in the grid",Global TestCaseName
+	Catch theException
+		"Utility/UtilityScritps".SetCaptureScreenPath "Delete Icon is NOT available in all the rows of the grid",Global TestCaseName
+		throw theException — re-throw the exception (if desired)
+	End try
+end checkDelIconVisibility
+
+(*CreatedBy: Arijit     CreatedOn: 11-Aug-2026
+PeerReviewedBy:          PeerReviewedOn:
+Description: This handler helps to click on the delete icon for the specified status
+Pre-Conditions: 
+EditedBy:       EditedOn: 
+Usage: Run "BE_Admin/Configurations/TextManagement".clickDeleteIcon "published for the next period" *)
+to clickDeleteIcon byStatus
+	Try
+		put ImageRectangle(text:"Status", waitFor:60,caseSensitive:"yes",SearchRectangle:"Utility/UtilityScritps".ScreenPart("BottomHalf"))+[-20,20,200,350] into statusColRect
+		put ImageRectangle(text:byStatus, waitFor:60,SearchRectangle:statusColRect) into foundStatusRect
+		put ImageRectangle(text:"Actions", waitFor:20,caseSensitive:"yes",SearchRectangle:"Utility/UtilityScritps".ScreenPart("BottomHalf")) into actionRect
+		set global co_ordinates to foundStatusRect
+		"BE_Admin/Configurations/TextManagement".getCorespondingMetaData
+		put [left of actionRect,top of foundStatusRect,right of actionRect,bottom of foundStatusRect]+[0,-10,60,15] into actionIconRect
+
+		click ImageLocation(imageName:"Configurations/TextManagement/delete_icon",SearchRectangle:actionIconRect)
+		"Utility/UtilityScritps".SetCaptureScreenPath "Delete_icon is clicked for the specified status",Global TestCaseName
+		Assert that ImageFound(text:"Confirm Deletion", waitFor:60,SearchRectangle:"Utility/UtilityScritps".ScreenPart("Center"))
+		"Utility/UtilityScritps".SetCaptureScreenPath "Delete Confirmation popup open successfuly",Global TestCaseName
+		
+	Catch theException
+		"Utility/UtilityScritps".SetCaptureScreenPath "Failed to click on the Delete icon for the specified status",Global TestCaseName
+		throw theException — re-throw the exception (if desired)
+	End try
+end clickDeleteIcon
+
+(*CreatedBy: Arijit     CreatedOn: 11-Aug-2026
+PeerReviewedBy:          PeerReviewedOn:
+Description: This handler helps tovalidate the UI elements inside Delete Confirmation Popup
+Pre-Conditions: 
+EditedBy:       EditedOn: 
+Usage: Run "BE_Admin/Configurations/TextManagement".validateDeletePopupUI *)
+to validateDeletePopupUI 
+	Try
+		set the SearchRectangle to "Utility/UtilityScritps".ScreenPart("Center")
+		Assert that ImageFound(text:"Are you sure you want to delete this pending change?", waitFor:60)
+		Assert that ImageFound(text:"Changes will be removed for the current form type", waitFor:60)
+		"Utility/UtilityScritps".SetCaptureScreenPath "Warning Massage displayed acorrectly",Global TestCaseName
+		Assert that ImageFound(text:"CANCEL", waitFor:30,caseSensitive:"yes")
+		Assert that ImageFound (Text:"PROCEED", caseSensitive:"Yes", IgnoreSpaces:"Yes", contrastColor:[255,255,255], contrast:"On", contrastTolerance:"45")
+		"Utility/UtilityScritps".SetCaptureScreenPath "Both the buttons visible inthe Delete Confirmation Popup",Global TestCaseName
+		set the SearchRectangle to empty
+		
+	Catch theException
+		"Utility/UtilityScritps".SetCaptureScreenPath "Delete Confirmation Popup UI validation failed",Global TestCaseName
+		throw theException — re-throw the exception (if desired)
+	End try
+	
+end validateDeletePopupUI
+
+(*CreatedBy: Arijit     CreatedOn: 11-Aug-2026
+PeerReviewedBy:          PeerReviewedOn:
+Description: This handler helps to click specified buttons (proceed/cancel) inside Delete Confirmation Popup
+Pre-Conditions: 
+EditedBy:       EditedOn: 
+Usage: Run "BE_Admin/Configurations/TextManagement".clickDelPopUpBtn "proceed" *)
+to clickDelPopUpBtn typee
+	Try
+		if typee is "proceed" then
+			click ImageLocation(Text:"PROCEED", caseSensitive:"Yes", IgnoreSpaces:"Yes", contrastColor:[255,255,255], contrast:"On", contrastTolerance:"45")
+			"Utility/UtilityScritps".SetCaptureScreenPath "proceed button clicked",Global TestCaseName
+			Assert that ImageFound(text:"Pending Changes Deleted Successfully", waitFor:60,SearchRectangle:"Utility/UtilityScritps".ScreenPart("TopRightQuadrant"))
+		else if typee is "cancel" then
+			click ImageLocation(text:"CANCEL",waitFor:60,caseSensitive:"yes")
+			"Utility/UtilityScritps".SetCaptureScreenPath "cancel button clicked",Global TestCaseName
+		end if
+	Catch theException
+		"Utility/UtilityScritps".SetCaptureScreenPath "Failed to click Delete Confirmation Popup Buttons",Global TestCaseName
+		throw theException — re-throw the exception (if desired)
+	End try
+	
+end clickDelPopUpBtn
+
+(*CreatedBy: Arijit     CreatedOn: 11-Aug-2026
+PeerReviewedBy:          PeerReviewedOn:
+Description: This handler helps to get the fieldname and status name for the row which we intended to delete
+Pre-Conditions: 
+EditedBy:       EditedOn: 
+Usage: Run "BE_Admin/Configurations/TextManagement".getCorespondingMetaData *)
+to getCorespondingMetaData 
+	Try
+		put global co_ordinates into temp_cord
+		put imageRectangle(text:"Field Name", waitFor:20,caseSensitive:"yes",SearchRectangle:"Utility/UtilityScritps".ScreenPart("BottomHalf")) into fNameHeaderRect
+		put [left of fNameHeaderRect,top of temp_cord,right of temp_cord,bottom of temp_cord]+[-20,-20,20,20] into deletedRowMetaDataRect
+		
+		put readText(deletedRowMetaDataRect) into deletedRowMetaData
+		log deletedRowMetaData
+		replace every occurrence of return in deletedRowMetaData with ""
+		replace every occurrence of " " in deletedRowMetaData with ""
+		put deletedRowMetaData into global mData
+		return deletedRowMetaData
+	Catch theException
+		"Utility/UtilityScritps".SetCaptureScreenPath "Failed to Capture the metadata",Global TestCaseName
+		throw theException — re-throw the exception (if desired)
+	End try
+	
+end getCorespondingMetaData
+
+
+(*CreatedBy: Arijit     CreatedOn: 14-Aug-2026
+PeerReviewedBy:          PeerReviewedOn:
+Description: This handler helps to select the option from the Leave Without Saving Warning popup
+Pre-Conditions: 
+EditedBy:       EditedOn: 
+Usage:"BE_Admin/Configurations/TextManagement".ConfirmOverwrite "PROCEED" *)
+To LeaveWOSavingPopup selection
+	Try
+		set the SearchRectangle to "Utility/UtilityScritps".ScreenPart("Center")
+		if selection is "PROCEED"  then
+			Click imageLocation(Text:"PROCEED", caseSensitive:"Yes", IgnoreSpaces:"Yes", contrastColor:[255,255,255], contrast:"On", WaitFor:60, contrastTolerance:"45")
+			"Utility/UtilityScritps".SetCaptureScreenPath "Clicked on PROCEED", Global TestCaseName
+			LogSuccess "Saved Successfully"
+		Else if selection is "CANCEL" then 
+			Click imageLocation(Text:"CANCEL", caseSensitive:"Yes",waitFor:60)
+			"Utility/UtilityScritps".SetCaptureScreenPath "Clicked on CANCEL", Global TestCaseName
+		End if 
+	Catch theException
+		LogError "Failed Screen " & theException
+		"Utility/UtilityScritps".SetCaptureScreenPath  "Confirm Overwrite popup is failed to load", Global TestCaseName
+		throw theException — re-throw the exception (if desired)
+	End try
+End LeaveWOSavingPopup
+
+(*CreatedBy: Arijit     CreatedOn: 14-Aug-2026
+PeerReviewedBy:          PeerReviewedOn:
+Description: This handler helps to validate the Leave Without Saving Warning popup
+Pre-Conditions: 
+EditedBy:       EditedOn: 
+Usage:"BE_Admin/Configurations/TextManagement".validateLeaveWOSavingPopupUI " *)
+to validateLeaveWOSavingPopupUI 
+	Try
+		
+		set the SearchRectangle to "Utility/UtilityScritps".ScreenPart("Center")
+		Assert that ImageFound(text:"Leave Without Saving", waitFor:60)
+		"Utility/UtilityScritps".SetCaptureScreenPath  "Leave Without Saving Warning Title is Displayed Successfully", Global TestCaseName
+		Assert that ImageFound(text:"Are you sure you want to leave without saving changes?", waitFor:60)
+		"Utility/UtilityScritps".SetCaptureScreenPath  "Warning Message is Displayed Successfully", Global TestCaseName
+		Assert that ImageFound(text:"All changes will be discarded for the current form type.", waitFor:60)
+		"Utility/UtilityScritps".SetCaptureScreenPath  "Warning Sub Message is Displayed Successfully", Global TestCaseName
+		Assert that  imageFound(Text:"PROCEED", caseSensitive:"Yes", IgnoreSpaces:"Yes", contrastColor:[255,255,255], contrast:"On", WaitFor:60, contrastTolerance:"45")
+		Assert that imageFound(Text:"CANCEL", caseSensitive:"Yes",waitFor:60)
+		"Utility/UtilityScritps".SetCaptureScreenPath  "Both the buttons are visible inside Leave Without Saving popup", Global TestCaseName
+		
+	Catch theException
+		"Utility/UtilityScritps".SetCaptureScreenPath  "Failed to validate Leave Without Saving popup", Global TestCaseName
+		throw theException — re-throw the exception (if desired)
+	End try
+	
+end validateLeaveWOSavingPopupUI
+
+
+(*CreatedBy: Arijit     CreatedOn: 14-Aug-2026
+PeerReviewedBy:          PeerReviewedOn:
+Description: This handler helps to scroll to new value section
+Pre-Conditions: 
+EditedBy:       EditedOn: 
+Usage:"BE_Admin/Configurations/TextManagement".scrollToNewValue " *)
+to scrollToNewValue
+	Try
+		repeat until ImageFound(text:"New Value", SearchRectangle: "Utility/UtilityScritps".ScreenPart("BottomLeftQuadrant"),caseSensitive:"yes")
+			ScrollWheelDown 1
+		end repeat		
+		"Utility/UtilityScritps".SetCaptureScreenPath  "Successfully Scrolled to New Value", Global TestCaseName
+	Catch theException
+		"Utility/UtilityScritps".SetCaptureScreenPath  "Failed to Scroll to New Value", Global TestCaseName
+		throw theException — re-throw the exception (if desired)
+	End try
+	
+end scrollToNewValue
+
+//=====Arijit Code=====
+//========Anjaly Code==== InProgress
+
+(*CreatedBy: Anjaly     CreatedOn: 06-Aug-2026
+PeerReviewedBy:          PeerReviewedOn:
+Description: This handler helps to open the Actions and will select Publish Now functionality
+Pre-Conditions: 
+EditedBy:       EditedOn: 
+Usage:"BE_Admin/Configurations/TextManagement/BenefitsEstimator".NavigateToTextManagement "Text Management" *)
+(*BE-200 *)
+"BE_Admin/Configurations/TextManagement".VerifyPublishfortheNextPeriod "PublishfortheNextPeriodAction","Introduction","Save as Draft","ACTIONS","PROCEED","Sections","Field Name","Introduction"
+
+To VerifyPublishfortheNextPeriod typee,fieldtype,actionslist,actions,proceedcancel,field,Colname,ColValue
+	Try
+		if typee is  "PublishfortheNextPeriodAction" then	
+			"BE_Admin/Configurations/TextManagement".ActionsVal actions
+			"BE_Admin/Configurations/TextManagement".ClickOnActionsTypes actionslist
+			LogSuccess "Clicked on Publish for the Next Period Successfully"
+			"Utility/UtilityScritps".SetCaptureScreenPath "Publish for the Next Period available", Global TestCaseName
+			"BE_Admin/Configurations/TextManagement".VerifyProceedCancel proceedcancel,fieldname
+			"Utility/UtilityScritps".SetCaptureScreenPath "Publish for the Next Period available",Global TestCaseName
+			Exit handler
+		Else if typee is "confirmationdialog" then	
+			"BE_Admin/Configurations/TextManagement".ActionsVal "Actions"
+			"BE_Admin/Configurations/TextManagement".ClickOnActionsTypes actionslist
+			LogSuccess "Clicked on Publish for the Next Period Successfully"
+			"BE_Admin/Configurations/TextManagement".VerifyProceedCancel proceedcancel,fieldname
+			"Utility/UtilityScritps".SetCaptureScreenPath "confirmationdialog available",Global TestCaseName
+			Exit handler
+		Else if typee is "Cancelpublish" then	
+			"BE_Admin/Configurations/TextManagement".ActionsVal "Actions"
+			"BE_Admin/Configurations/TextManagement".ClickOnActionsTypes actionslist
+			LogSuccess "Clicked on Publish for the Next Period Successfully"
+			"Utility/UtilityScritps".SetCaptureScreenPath "Publish for the Next Period available", Global TestCaseName
+			"BE_Admin/Configurations/TextManagement".VerifyProceedCancel proceedcancel,fieldname
+			"Utility/UtilityScritps".SetCaptureScreenPath "Publish for the Next Period available",Global TestCaseName
+			Exit handler
+		Else if typee is "statusNewValue" then	
+			"BE_Admin/Configurations/TextManagement".ActionsVal "Actions"
+			"BE_Admin/Configurations/TextManagement".ClickOnActionsTypes actionslist
+			LogSuccess "Clicked on Publish for the Next Period Successfully"
+			"Utility/UtilityScritps".SetCaptureScreenPath "Publish for the Next Period available", Global TestCaseName
+			"BE_Admin/Configurations/TextManagement".VerifyProceedCancel proceedcancel,fieldname
+			"Utility/UtilityScritps".SetCaptureScreenPath "Publish for the Next Period available",Global TestCaseName
+			set the SearchRectangle to "Utility/UtilityScritps".ScreenPart("HorizontalMiddle")
+			"BE_Admin/Configurations/TextManagement".VerifyPendingchangescolumn Colname,ColValue
+			Exit handler
+		End if 
+	Catch theException
+		Logerror "UI Validation Failed"
+		"Utility/UtilityScritps".SetCaptureScreenPath " UI Validation Failed ", Global TestCaseName
+		throw theException
+	End try
+End VerifyPublishfortheNextPeriod
+
+
+(*CreatedBy: Anjaly     CreatedOn: 06-Aug-2026
+PeerReviewedBy:          PeerReviewedOn:
+Description: This handler verify Proceed Cancel functionality under Text Management Tab: Publish for the Next Period
+Pre-Conditions: 
+EditedBy:       EditedOn: 
+Usage:"BE_Admin/Configurations/TextManagement/BenefitsEstimator".NavigateToTextManagement "Text Management" *)
+
+To VerifyProceedCancel inputvalue,fieldname
+
+	if inputvalue is "PROCEED" then 
+		set the SearchRectangle to "Utility/UtilityScritps".ScreenPart("BottomRightQuadrant")
+		set the SearchRectangle to "Utility/UtilityScritps".ScreenPart("BottomHalf")
+		
+		click imageLocation(Text:"PROCEED", caseSensitive:"Yes", IgnoreSpaces:"Yes", contrastColor:[255,255,255], contrast:"On", WaitFor:60, contrastTolerance:"45")
+		set the SearchRectangle to "Utility/UtilityScritps".ScreenPart("TopRightQuadrant")
+		if fieldname is "Publish for the Next Period" then
+			Assert that ImageFound(text:"Changes scheduled for the next measurement period successfully", waitFor:2)
+		Else if fieldname is "Publish Now" then
+			Assert that ImageFound(text:"Changes published successfully", waitFor:2)
+		Else if fieldname is "Save as Draft" then
+			Assert that ImageFound(text:"Draft saved successfully.", waitFor:2)
+			LogSuccess "Saved Successfully"
+			"Utility/UtilityScritps".SetCaptureScreenPath "Changes saved successfully!!", Global TestCaseName
+			exit handler
+		End If
+	Else if inputvalue is "CANCEL" then
+		set the SearchRectangle to "Utility/UtilityScritps".ScreenPart("BottomLeftQuadrant")
+		Click Text:"CANCEL"
+		"Utility/UtilityScritps".SetCaptureScreenPath "Clicked on CANCEL Button successfully", Global TestCaseName
+	End if 
+	
+End VerifyProceedCancel
+
+(*CreatedBy: Anjaly     CreatedOn: 27-Jul-2026
+PeerReviewedBy: Done         PeerReviewedOn: 
+Description: This handler verify Readonly, Editable functionality under Measurement period and threashold hours
+Pre-Conditions:
+EditedBy:       EditedOn:
+Usage: Run "BE_Admin/Configurations/TextManagement".VerifyPendingchangescolumn typee,"Field Name","Introduction" *)
+
+"BE_Admin/Configurations/TextManagement".VerifyPendingchangescolumn "Status","Published for the Next Period"
+
+to VerifyPendingchangescolumn fieldname,inputValue
+
+	Try
+		Click Text:fieldname
+		put ImageRectangle(text:fieldname, waitFor:2)+[0,30,150,70] into searchBarRect
+		click center of searchBarRect
+		put ReadText(searchBarRect) into actualValue
+		Log actualValue
+		If fieldname is "Field Name" then
+			Assert that inputValue is equal to actualValue
+			LogSuccess "Field Name Column Validation is successful"
+			"Utility/UtilityScritps".SetCaptureScreenPath "Field Name Column Validation is successful", Global TestCaseName
+			Exit handler
+			
+		else if fieldname is "Status" then
+			if  inputValue is equal to actualValue then
+				LogSuccess "Status Column Validation is successful"
+				"Utility/UtilityScritps".SetCaptureScreenPath "Status Column Validation is successful", Global TestCaseName
+			End if 
+			Exit handler
+		else if fieldname is "Updated by" then
+			if  inputValue is equal to actualValue then
+				LogSuccess "Updated by Column Validation is successful"
+				"Utility/UtilityScritps".SetCaptureScreenPath "Updated by Column Validation is successful", Global TestCaseName
+			End If 
+			Exit handler
+		else if fieldname is "Updated on" then
+			Assert that ImageFound(text:"Updated on", waitFor:3)
+			LogSuccess "Updated on Column Validation is successful"
+			"Utility/UtilityScritps".SetCaptureScreenPath "Updated on Column Validation is successful", Global TestCaseName
+			Exit handler
+		else if fieldname is "Actions" then
+			Assert that ImageFound(text:"Actions", waitFor:5)
+			LogSuccess "Actions Column Validation is successful"
+			"Utility/UtilityScritps".SetCaptureScreenPath "Actions Column Validation is successful", Global TestCaseName
+			Exit handler
+		End if 
+		
+	Catch theException
+		
+		"Utility/UtilityScritps".SetCaptureScreenPath "Invalid input validation failed", Global TestCaseName
+		throw theException
+	End try	
+end VerifyPendingchangescolumn
+
+
+
+

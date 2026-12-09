@@ -1,0 +1,48 @@
+{
+	"originalcapturelocation": [
+		637,
+		164,
+		79,
+		27
+	],
+	"lastmodifieddate": 1782737401.3010001,
+	"createddate": 1782737401.3010001,
+	"name": "CrewDetails/Details",
+	"lastfounddate": 1782738770.5039999,
+	"ocrcapturestring": "Details",
+	"lastfoundlocation": [
+		637,
+		164,
+		79,
+		27
+	],
+	"testlocationdata": [
+		{
+				"connectionportnum": 3389,
+				"properties": {
+					"CropRectangle": "[0,0,0,0]",
+					"Rotate": 0,
+					"Scale": "    1",
+					"HotSpot": "[39,13]",
+					"Tolerance": "_73",
+					"Discrepancy": "_0",
+					"SearchType": "Smoothed for Text"
+				},
+				"sutinfo": {
+					"type": "Unknown RDP"
+				},
+				"name": "CrewDetails/Details.png",
+				"connectionname": "10.232.97.70",
+				"type": 1,
+				"connectionserverid": "10.232.97.70",
+				"capturerect": [
+					637,
+					164,
+					79,
+					27
+				],
+				"connectiontype": "RDP",
+				"capturedocrtext": "Details"
+			}
+	]
+}

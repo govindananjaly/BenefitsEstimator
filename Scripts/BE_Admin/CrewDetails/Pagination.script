@@ -1,0 +1,319 @@
+﻿(*CreatedBy: Arijit     CreatedOn: 08-Jul-2026
+PeerReviewedBy:          PeerReviewedOn:
+Description: This handler helps to scroll to pagination section
+Pre-Conditions: 
+EditedBy:       EditedOn: 
+Usage: Run "BE_Admin/CrewDetails/Pagination".scroll *)
+to scroll
+	ScrollWheelDown 1
+	"Utility/UtilityScritps".SetCaptureScreenPath "Scroll moved to down ",Global TestCaseName
+end scroll
+
+(*CreatedBy: Arijit     CreatedOn: 13-Jul-2026
+PeerReviewedBy:          PeerReviewedOn:
+Description: This handler helps to navigate to next page previous page
+Pre-Conditions: 
+EditedBy:       EditedOn: 
+Usage: Run  "BE_Admin/CrewDetails/Pagination".pageNavigation "next" *)
+to pageNavigation typee
+	if typee is "next" then
+		set the SearchRectangle to "Utility/UtilityScritps".ScreenPart("VerticalMiddle")
+		if ImageFound("CrewDetails/nxtPage") then
+			Click imageName:"CrewDetails/nxtPage", waitFor:20
+		else if ImageFound("CrewDetails/nxtPageHover") then
+			Click imageName:"CrewDetails/nxtPageHover", waitFor:20	
+		end if
+		WaitFor 20, text:"Transitional Duty"
+		
+		set the SearchRectangle to empty
+	else if typee is "prev" then
+		
+		set the SearchRectangle to "Utility/UtilityScritps".ScreenPart("VerticalMiddle")
+		if ImageFound("CrewDetails/prvPage") then
+			Click imageName:"CrewDetails/prvPage", waitFor:20
+		else if ImageFound("CrewDetails/prvPageHover") then
+			Click imageName:"CrewDetails/prvPageHover", waitFor:20	
+		end if
+		
+		WaitFor 20, text:"Transitional Duty"
+		set the SearchRectangle to empty
+		
+	end if
+end pageNavigation
+
+(*CreatedBy: Arijit     CreatedOn: 08-Jul-2026
+PeerReviewedBy:          PeerReviewedOn:
+Description: This handler helps to switch tabs easily(Eligibility Details/Transitional Duty)
+Pre-Conditions: 
+EditedBy:       EditedOn: 
+Usage: Run "BE_Admin/CrewDetails/Pagination".switchTab "Eligibility Details" *)
+to switchTab tabName
+	set the SearchRectangle to "Utility/UtilityScritps".ScreenPart("TopHalf")
+	Click text:tabName, waitFor:20
+	WaitFor 20, text:tabName
+	set the SearchRectangle to empty
+end switchTab
+
+
+(*CreatedBy: Arijit     CreatedOn: 09-Jul-2026
+PeerReviewedBy:          PeerReviewedOn:
+Description: This handler helps to go to a specific page
+Pre-Conditions: 
+EditedBy:       EditedOn: 
+Usage: Run "BE_Admin/CrewDetails/Pagination".goToPageNo "2" *)
+to goToPageNo pageNo
+	Try
+		if ImageFound("CrewDetails/nxtPage")then
+			put ImageRectangle(imageName:"CrewDetails/nxtPage", waitFor:20)+[-150,0,0,0] into paginationRect
+		else if ImageFound("CrewDetails/nxtPage_dsbl") then
+			
+			put ImageRectangle(imageName:"CrewDetails/nxtPage_dsbl", waitFor:20)+[-150,0,0,0] into paginationRect
+		end if
+		Click text:pageNo, waitFor:20,SearchRectangle:paginationRect
+		"Utility/UtilityScritps".SetCaptureScreenPath "navigation to specified page has been done ",Global TestCaseName
+	Catch theException
+		"Utility/UtilityScritps".SetCaptureScreenPath "failed to navigate to specified ",Global TestCaseName
+		throw theException — re-throw the exception (if desired)
+	End try
+end goToPageNo
+
+(*CreatedBy: Arijit     CreatedOn: 09-Jul-2026
+PeerReviewedBy:          PeerReviewedOn:
+Description: This handler helps to go to the last page
+Pre-Conditions: 
+EditedBy:       EditedOn: 
+Usage: Run "BE_Admin/CrewDetails/Pagination".goToLastPage*)
+to goToLastPage
+	click ImageLocation(imageName:"CrewDetails/nxtPage", waitFor:20)+[-40,-10] 
+	"Utility/UtilityScritps".SetCaptureScreenPath "After click on the next page",Global TestCaseName
+end goToLastPage
+
+(*CreatedBy: Arijit     CreatedOn: 08-Jul-2026
+PeerReviewedBy:          PeerReviewedOn:
+Description: This handler helps to validate pagination once applied to a specific tab(for example Eligibility Details Tab) wont be applied on another tab(For Example Transitional Duty Tab)
+Pre-Conditions: 
+EditedBy:       EditedOn: 
+Usage: Run "BE_Admin/CrewDetails/Pagination".validatePaginationAppliedTo "Eligibility Details","Transitional Duty" *)
+to validatePaginationAppliedTo toTab,otherTab
+	Try
+		"BE_Admin/CrewDetails/Pagination".pageNavigation "next"
+		ScrollWheelUp 1
+		"Utility/UtilityScritps".SetCaptureScreenPath "Second page navigated ",Global TestCaseName
+		WaitFor 2, Text:"Crew Details"
+		
+		"BE_Admin/CrewDetails/Pagination".switchTab otherTab
+		ScrollWheelDown 1
+		WaitFor 20, text:otherTab
+		
+		if ImageFound("CrewDetails/prvPage_dsbl") then
+			ScrollWheelUp 1
+			WaitFor 20, text:otherTab
+			"BE_Admin/CrewDetails/Pagination".switchTab toTab
+			ScrollWheelDown 1
+			WaitFor 20, text:toTab
+			if ImageFound("CrewDetails/prvPage") or ImageFound("CrewDetails/prvPageHover") then
+				set isTrue to TRUE
+			else
+				set isTrue to FALSE
+			end if
+		else
+			set isTrue to FALSE
+		end if
+		
+		Assert that isTrue=TRUE 
+		"Utility/UtilityScritps".SetCaptureScreenPath "Pagination Scoped to a specified tab only,TC Passed",Global TestCaseName
+		ScrollWheelUp 2
+	Catch theException
+		"Utility/UtilityScritps".SetCaptureScreenPath "Pagination NOT Scoped to a specified tab only,TC Failed",Global TestCaseName
+		throw theException — re-throw the exception (if desired)
+	End try
+end validatePaginationAppliedTo
+
+(*CreatedBy: Arijit     CreatedOn: 08-Jul-2026
+PeerReviewedBy:          PeerReviewedOn:
+Description: This handler helps to validate pagination option available,disabled on the first & last page ,and the page changes in one tab does not contaminate to other tab
+Pre-Conditions: 
+EditedBy:       EditedOn: 
+Usage: Run "BE_Admin/CrewDetails/Pagination".validatePaginationVisibilityDisablityScope "avl" *)
+to validatePaginationVisibilityDisablityScope typee
+	Try
+		if typee is "avl" then
+			SET isTrue to FALSE
+			if ImageFound("CrewDetails/nxtPage") or ImageFound("CrewDetails/nxtPageHover")then
+				if ImageFound("CrewDetails/prvPage_dsbl") or ImageFound("CrewDetails/prvPage") or ImageFound("CrewDetails/prvPageHover")  then
+					set isTrue to TRUE
+				else
+					set isTure to FALSE
+				end if
+			else
+				set isTure to FALSE
+			end if
+			
+			assert that isTrue=TRUE 
+			"Utility/UtilityScritps".SetCaptureScreenPath "Pagination Available",Global TestCaseName
+			
+		else if typee is "dsbl_first" then
+			log type
+			LogSuccess "inside first"
+			
+			"BE_Admin/CrewDetails/Pagination".goToPageNo "1"
+			MoveTo [0,0]
+			Assert that ImageFound("CrewDetails/prvPage_dsbl")
+			"Utility/UtilityScritps".SetCaptureScreenPath "Pagination is disabled as expected for previous page",Global TestCaseName
+			
+		else if typee is "dsbl_last" then
+			
+			"BE_Admin/CrewDetails/Pagination".goToLastPage
+			MoveTo [0,0]
+			Assert that ImageFound("CrewDetails/nxtPage_dsbl")
+			"Utility/UtilityScritps".SetCaptureScreenPath "Pagination is disabled as expected for next page",Global TestCaseName
+		else if typee is "scope_ED" then
+			
+			"BE_Admin/CrewDetails/Pagination".validatePaginationAppliedTo "Eligibility Details","Transitional Duty"
+		else if typee is "scope_TD" then
+			"BE_Admin/CrewDetails/Pagination".validatePaginationAppliedTo "Transitional Duty","Eligibility Details"
+			
+		end if
+		
+	Catch theException
+		"Utility/UtilityScritps".SetCaptureScreenPath "Pagination Visibility/disability/scope TC Failed !",Global TestCaseName
+		throw theException — re-throw the exception (if desired)
+	End try
+end validatePaginationVisibilityDisablityScope
+
+
+(*CreatedBy: Arijit     CreatedOn: 08-Jul-2026
+PeerReviewedBy:          PeerReviewedOn:
+Description: This handler helps to validate pagination navigation
+Pre-Conditions: 
+EditedBy:       EditedOn: 
+Usage: Run "BE_Admin/CrewDetails/Pagination".validatePageNavigation "next" *)
+to validatePageNavigation PrevOrNext
+	Try
+		if PrevOrNext is "next" then
+			
+			"BE_Admin/CrewDetails/Pagination".pageNavigation "next"
+			Assert that (ImageFound("CrewDetails/prvPage") or ImageFound("CrewDetails/prvPageHover"))
+			"Utility/UtilityScritps".SetCaptureScreenPath "Successfuly Navigated to next page",Global TestCaseName
+		else if PrevOrNext is "prev" then
+			"BE_Admin/CrewDetails/Pagination".pageNavigation "next"
+			"BE_Admin/CrewDetails/Pagination".pageNavigation "prev"
+			MoveTo [0,0]
+			Assert that (ImageFound("CrewDetails/prvPage_dsbl")) 
+			"Utility/UtilityScritps".SetCaptureScreenPath "Successfuly Navigated to previous page",Global TestCaseName
+			
+		else if PrevOrNext is "first" then
+			
+			"BE_Admin/CrewDetails/Pagination".goToLastPage
+			
+			"BE_Admin/CrewDetails/Pagination".goToPageNo "1"
+			MoveTo [0,0]
+			assert that ImageFound("CrewDetails/prvPage_dsbl")
+			"Utility/UtilityScritps".SetCaptureScreenPath "Successfuly Navigated to first page",Global TestCaseName
+			
+		else if PrevOrNext is "last" then
+			
+			"BE_Admin/CrewDetails/Pagination".goToLastPage
+			MoveTo [0,0]
+			Assert that ImageFound("CrewDetails/nxtPage_dsbl")  
+			
+			
+			"Utility/UtilityScritps".SetCaptureScreenPath "Successfuly Navigated to last page",Global TestCaseName
+		else if PrevOrNext is "specific" then
+			
+			"BE_Admin/CrewDetails/Pagination".goToPageNo "2"
+			MoveTo [0,0]
+			Assert that ImageFound("CrewDetails/page2_active")  
+			"Utility/UtilityScritps".SetCaptureScreenPath "Successfuly Navigated to specified page",Global TestCaseName
+		end if
+	Catch theException
+		"Utility/UtilityScritps".SetCaptureScreenPath "Page Navigation Failed",Global TestCaseName
+		throw theException — re-throw the exception (if desired)
+		
+	End try
+	
+end validatePageNavigation
+
+(*CreatedBy: Arijit     CreatedOn: 09-Jul-2026
+PeerReviewedBy:          PeerReviewedOn:
+Description: This handler helps to get the total page count
+Pre-Conditions: 
+EditedBy:       EditedOn: 
+Usage: Run "BE_Admin/CrewDetails/Pagination".getPageCount *)
+to getPageCount
+	set the SearchRectangle to "Utility/UtilityScritps".ScreenPart("BottomHalf")
+	put ImageRectangle(imageName:"CrewDetails/nxtPage", waitFor:20)+[-45,0,-25,0] into lastPageRect
+	set the SearchRectangle to lastPageRect
+	put ReadText(lastPageRect) into pageCount
+	return pageCount
+	set the SearchRectangle to empty
+end getPageCount
+
+(*CreatedBy: Arijit     CreatedOn: 09-Jul-2026
+PeerReviewedBy:          PeerReviewedOn:
+Description: This handler helps to validate the page count gets updated upon applying filters or search criteria & validate filter/search/both persist during page change
+Pre-Conditions: 
+EditedBy:       EditedOn: 
+Usage: Run "BE_Admin/CrewDetails/Pagination".validateFltrSrchCombCount "filter","no" *)
+to validateFltrSrchCombCount typee,isSet
+	Try
+		if typee is "filter" then
+			if isSet is "no" then
+				"BE_Admin/CrewDetails/Filters".NavigateToFilters
+				"BE_Admin/CrewDetails/Filters".selectCurrentStatusFilter "Transitional Duty"
+				set the SearchRectangle to "Utility/UtilityScritps".ScreenPart("RightHalf")
+				Click imageName:"CrewDetails/APPLY_btn", waitFor:20
+				set the SearchRectangle to empty
+			end if
+			"BE_Admin/CrewDetails/Filters".validateTheAppliedFilterOrSearch typee,"Transitional Duty"
+			"Utility/UtilityScritps".SetCaptureScreenPath "Applied Filter persist during page change",Global TestCaseName
+		else if typee is "search" then
+			
+			if isSet is "no" then
+				"BE_Admin/CrewDetails/Search".inputToSearchBar "ar"
+			end if
+			"BE_Admin/CrewDetails/Filters".validateTheAppliedFilterOrSearch typee
+			"Utility/UtilityScritps".SetCaptureScreenPath "Applied Search persist during page change",Global TestCaseName
+			
+		else if typee is "both" then
+			if isSet is "no" then
+				"BE_Admin/CrewDetails/Filters".NavigateToFilters
+				"BE_Admin/CrewDetails/Filters".selectCurrentStatusFilter "Transitional Duty"
+				set the SearchRectangle to "Utility/UtilityScritps".ScreenPart("RightHalf")
+				Click imageName:"CrewDetails/APPLY_btn", waitFor:20
+				set the SearchRectangle to empty
+				"BE_Admin/CrewDetails/Search".inputToSearchBar "ar"
+			end if
+			"BE_Admin/CrewDetails/Filters".validateTheAppliedFilterOrSearch typee,"Transitional Duty"
+			
+			"Utility/UtilityScritps".SetCaptureScreenPath "Applied Filter+Search persist during page change",Global TestCaseName
+		else if typee is "s_count" then
+			
+			put "BE_Admin/CrewDetails/Pagination".getPageCount into initialCount
+			"BE_Admin/CrewDetails/Search".inputToSearchBar "ar"
+			
+			put "BE_Admin/CrewDetails/Pagination".getPageCount into newCount
+			
+			Assert that initialCount<>newCount 
+			"Utility/UtilityScritps".SetCaptureScreenPath "Page counts changes upon appling the Search criteria",Global TestCaseName
+			
+		else if typee is "f_count" then
+			
+			put "BE_Admin/CrewDetails/Pagination".getPageCount into initialCount
+			"BE_Admin/CrewDetails/Filters".NavigateToFilters
+			"BE_Admin/CrewDetails/Filters".selectCurrentStatusFilter "Transitional Duty"
+			set the SearchRectangle to "Utility/UtilityScritps".ScreenPart("RightHalf")
+			Click imageName:"CrewDetails/APPLY_btn", waitFor:20
+			set the SearchRectangle to empty
+			put "BE_Admin/CrewDetails/Pagination".getPageCount into newCount
+			
+			Assert that initialCount<>newCount
+			"Utility/UtilityScritps".SetCaptureScreenPath "Page counts changes upon appling the filter",Global TestCaseName
+			
+		end if
+	Catch theException
+		
+		"Utility/UtilityScritps".SetCaptureScreenPath "Test Case Failed !",Global TestCaseName
+		throw theException — re-throw the exception (if desired)
+	End try
+end validateFltrSrchCombCount

@@ -1,0 +1,21 @@
+﻿(*CreatedBy: Anjaly G    CreatedOn: 07-Sept-2026
+PeerReviewedBy:          PeerReviewedOn:
+Description: This handler helps to open Login as Crew and verify Display New Hire Welcome Message
+Pre-Conditions: 
+EditedBy:       EditedOn: 
+Usage: Run "BE_Admin/SummaryStats/SummaryStatsTab".NavigateToSummaryStats *)
+"BE_Admin/NewHire/NewHireValidation".DisplayNewHire
+To DisplayNewHire 
+	Try
+		set the SearchRectangle to "Utility/UtilityScritps".ScreenPart("TopHalf")
+		WaitFor 20, Text:"Benefits Estimator"
+		Assert that ImageFound(text:"Hi",SearchRectangle:"Utility/UtilityScritps".ScreenPart("TopHalf")) 
+		set the SearchRectangle to "Utility/UtilityScritps".ScreenPart("HorizontalMiddle")
+		Assert that ImageFound(text:"Benefits Eligibility Estimator is a tool that provides the status of your hours in the current measurement period for health insurance",SearchRectangle:"Utility/UtilityScritps".ScreenPart("TopHalf")) 
+		"Utility/UtilityScritps".SetCaptureScreenPath "Summary Stats tab  Clicked",Global TestCaseName
+	Catch theException
+		LogError "Failed Screen " & theException
+		"Utility/UtilityScritps".SetCaptureScreenPath  "Summary Stats tab failed to Load", Global TestCaseName
+		throw theException — re-throw the exception (if desired)
+	End try
+End DisplayNewHire

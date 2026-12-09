@@ -1,0 +1,48 @@
+{
+	"originalcapturelocation": [
+		486,
+		555,
+		933,
+		150
+	],
+	"lastmodifieddate": 1790234801.3070002,
+	"createddate": 1790234801.3070002,
+	"name": "ExperienceScreens/LeaveselectType",
+	"lastfounddate": 1790242336.1459999,
+	"ocrcapturestring": "Type of Leave * Please select V Type of Leave *  Please select V Leave Start Date * MM/DD/YYYY  Leave Start Date *  MM/DD/YYYY s Leave End Date * IVIIVi/\t! Illi  Leave End Date *  IVIIVl/\t! Illi s",
+	"lastfoundlocation": [
+		486,
+		850,
+		933,
+		150
+	],
+	"testlocationdata": [
+		{
+				"connectionportnum": 3389,
+				"properties": {
+					"CropRectangle": "[0,0,0,0]",
+					"Rotate": 0,
+					"Scale": "    1",
+					"HotSpot": "[466,75]",
+					"Tolerance": "_73",
+					"Discrepancy": "_0",
+					"SearchType": "Smoothed for Text"
+				},
+				"sutinfo": {
+					"type": "Unknown RDP"
+				},
+				"name": "ExperienceScreens/LeaveselectType.png",
+				"connectionname": "10.232.97.70",
+				"type": 1,
+				"connectionserverid": "10.232.97.70",
+				"capturerect": [
+					486,
+					555,
+					933,
+					150
+				],
+				"connectiontype": "RDP",
+				"capturedocrtext": "Type of Leave * Please select V Type of Leave *  Please select V Leave Start Date * MM/DD/YYYY  Leave Start Date *  MM/DD/YYYY s Leave End Date * IVIIVi/\t! Illi  Leave End Date *  IVIIVl/\t! Illi s"
+			}
+	]
+}

@@ -1,0 +1,99 @@
+﻿(*CreatedBy: Rekha B     CreatedOn: 3-Aug-2026
+PeerReviewedBy:          PeerReviewedOn:
+Description: This handler helps to open the UsefullInfo Tab
+Pre-Conditions: 
+EditedBy:       EditedOn: 
+Usage:"BE_Admin/Configurations/UsefulInformation".NavigateToUsefulInfo "Useful Information" *)
+To NavigateToUsefulInfo info
+	Try
+		Click Text: info
+		WaitFor 1min, Text:info
+		Assert that ImageFound(text:info,SearchRectangle:"Utility/UtilityScritps".ScreenPart("TopHalf")) 
+		"Utility/UtilityScritps".SetCaptureScreenPath "Useful Information Tab Clicked",Global TestCaseName
+	Catch theException
+		LogError "Failed Screen " & theException
+		"Utility/UtilityScritps".SetCaptureScreenPath  "Configurations > Useful Information tab failed to Load", Global TestCaseName
+		throw theException — re-throw the exception (if desired)
+	End try
+End NavigateToUsefulInfo
+
+"BE_Admin/Configurations/UsefulInformation".NavigateToUsefulInfo "Useful Information"
+
+(*CreatedBy: Rekha B     CreatedOn: 3-Aug-2026
+PeerReviewedBy:          PeerReviewedOn:
+Description: This handler helps to read the data from the UsefullInfo Tab
+Pre-Conditions: 
+EditedBy:       EditedOn: 
+Usage:"BE_Admin/Configurations/UsefulInformation".ReadtheUSInfodata "Useful Information"*)
+"BE_Admin/Configurations/UsefulInformation".ReadtheUsefulInfodata "Useful Information"
+To ReadtheUsefulInfodata titlename
+	Try
+		Put ImageRectangle(Text:titlename, waitFor:2) +[-10,-10,960,385]  into UsefulInfoData
+		put ReadText(UsefulInfoData) into defaultUsefulInfoData
+		Log "The Useful Information Data is:" &defaultUsefulInfoData
+		"Utility/UtilityScritps".SetCaptureScreenPath"Useful Information data is Read-Only", Global TestCaseName
+	Catch theException
+		LogError "Failed Screen " & theException
+		"Utility/UtilityScritps".SetCaptureScreenPath"Useful Information Title name is failed to Load", Global TestCaseName
+		throw theException — re-throw the exception (if desired)
+	End try
+End ReadtheUsefulInfodata
+
+(*CreatedBy: Rekha B     CreatedOn: 03-Aug-2026
+PeerReviewedBy:          PeerReviewedOn:
+Description: This handler helps to edit/modify the data from the UsefullInfo section
+Pre-Conditions: 
+EditedBy:       EditedOn: 
+Usage:"BE_Admin/Configurations/UsefulInformation".UsefulInfodataValidation "Useful Information","ASD123","Last updated on"*)
+
+"BE_Admin/Configurations/UsefulInformation".UsefulInfodataValidation "Useful Information","Last updated on"
+To UsefulInfodataValidation summaryData,Date
+	Try
+		If summaryData is "Useful Information"
+			Put ImageRectangle(text:summaryData, waitFor:2) +[-10,-10,960,360]  into data
+			set the SearchRectangle to data
+			put ReadText(data) into restrictedData
+			Log "Restricted Useful Information Data is: " & restrictedData
+			Put "123@AS%^" into extradata
+			click ImageLocation(text:summaryData)+[-10,60]
+			Typetext extradata
+			If extradata is not restrictedData
+				LogSuccess "The Useful Info Summary Data is not editable"
+			else If Inavlidata equal restrictedData
+				LogError "User Can able to enter/Modify the Useful Information section"
+			End If
+			set the SearchRectangle to []
+			(*else if summaryData is "Copy"
+Put ImageRectangle(text:summaryData, waitFor:2) +[-10,-10,960,360]  into data
+set the SearchRectangle to data
+put ReadText(data) into restrictedData
+Log "Restricted Useful Information Data is: " & restrictedData
+Put "123@AS%^" into extradata
+click ImageLocation(text:summaryData)+[-10,60]
+DoubleClick text:extradata
+typetext controlKey,v
+If extradata is not restrictedData
+	LogSuccess "The Useful Info Summary Data is not editable"
+else If Inavlidata equal restrictedData
+	LogError "User Can able to enter/Modify the Useful Information section"
+End If
+set the SearchRectangle to [] *)
+		else if summaryData is "Refresh"
+			"BE_Admin/ApplicationAccess/BrowserAccess".RefreshBrowser "Configurations"
+			WaitFor 1min, Text: "Configurations"
+		end if
+		Assert that ImageFound(text:Date, IgnoreUnderscores:"Yes", caseSensitive:"Yes", IgnoreSpaces:"Yes", WaitFor:8)
+		ScrollWheelDown 6
+		WaitFor 5, Text:Date
+		Assert that ImageFound(Text:Date,SearchRectangle:"Utility/UtilityScritps".ScreenPart("BottomRightQuadrant"))
+		Put ImageRectangle(text:Date, waitFor:2) +[-10,-10,80,10]  into lastupdatedate
+		set the SearchRectangle to lastupdatedate
+		put ReadText(lastupdatedate) into restrictedDate
+		Log "Useful Information Date Details : " & restrictedDate
+		ScrollWheelUP 6
+	Catch theException
+		LogError "Failed Screen " & theException
+		"Utility/UtilityScritps".SetCaptureScreenPath  "Useful Information Details are failed to Load", Global TestCaseName
+		throw theException — re-throw the exception (if desired)
+	End try
+End UsefulInfodataValidation

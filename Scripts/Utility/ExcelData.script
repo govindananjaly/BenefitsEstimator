@@ -1,0 +1,18 @@
+﻿
+To LoginDetails(resouceFile,xlsxSheetName,register)
+	try
+		set myExcelDB to {type: "excel", file:ResourcePath(resouceFile), writable: "Yes"}
+		open database myExcelDB
+		set TestDataTable to table xlsxSheetName of myExcelDB
+		put the records of TestDataTable where Application is register into Recordset 
+		repeat for each item of Recordset 
+			put item repeatindex() of Recordset into Val
+			insert Val.UserName into User.UserName
+			insert Val.Password into User.Password
+			put Val.Screenshot into Global ScreenshotName
+		end repeat
+		return [User]
+	catch exception
+		throw {name: "Error Code -Resource File", reason:"Unable to Retrieve Credentials from Sheet - "& xlsxSheetName}		
+	end try	
+End LoginDetails

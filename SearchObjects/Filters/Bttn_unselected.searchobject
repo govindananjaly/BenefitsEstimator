@@ -1,0 +1,48 @@
+{
+	"originalcapturelocation": [
+		1592,
+		376,
+		20,
+		22
+	],
+	"lastmodifieddate": 1784104808.1599998,
+	"createddate": 1784104808.1599998,
+	"name": "Filters/Bttn_unselected",
+	"lastfounddate": 1784105040.717,
+	"ocrcapturestring": "□",
+	"lastfoundlocation": [
+		1592,
+		283,
+		20,
+		22
+	],
+	"testlocationdata": [
+		{
+				"connectionportnum": 3389,
+				"properties": {
+					"CropRectangle": "[0,0,0,0]",
+					"Rotate": 0,
+					"Scale": "    1",
+					"HotSpot": "[10,11]",
+					"Tolerance": "_45",
+					"Discrepancy": "_0",
+					"SearchType": "Tolerant of Background"
+				},
+				"sutinfo": {
+					"type": "Unknown RDP"
+				},
+				"name": "Filters/Bttn_unselected.png",
+				"connectionname": "10.232.97.70",
+				"type": 1,
+				"connectionserverid": "10.232.97.70",
+				"capturerect": [
+					1592,
+					376,
+					20,
+					22
+				],
+				"connectiontype": "RDP",
+				"capturedocrtext": "□"
+			}
+	]
+}

@@ -1,0 +1,27 @@
+{
+	"entries": [
+		{
+				"message": "Running BE_Admin/Configurations/TextManagement.script",
+				"identifier": "START",
+				"timestamp": "2026-08-06 11:50:55.857 +0000"
+			},
+		{
+				"message": "(Duration:\"0.132\", Errors:\"1\", Exceptions:\"0\", StartTime:\"2026-08-06 11:50:55 +0000\", Successes:\"0\", TestCase:\"BE_Admin/Configurations/TextManagement.script\", Warnings:\"0\")",
+				"identifier": "EndTestCase",
+				"timestamp": "2026-08-06 11:50:55.993 +0000"
+			},
+		{
+				"image": "C:/Users/contract_brekha/Documents/GitHub/HR_BenefitEstimator/HR-BenefitEstimator.suite/Results/BE_Admin/Configurations/TextManagement/20260806_115055.842/Screen_Error.png",
+				"message": "CapturedErrorScreenshot",
+				"identifier": "Error Screen",
+				"timestamp": "2026-08-06 11:50:56.264 +0000"
+			},
+		{
+				"image": "Screen_Error.png",
+				"message": "STUnknownMessage: ERROR: No Such Command: 'https' -- Execution Time 0:00:00 BE_Admin/Configurations/TextManagement.script",
+				"identifier": "FAILURE",
+				"timestamp": "2026-08-06 11:50:56.266 +0000"
+			}
+	],
+	"createdTimestamp": "2026-08-06 11:50:55.860 +0000"
+}

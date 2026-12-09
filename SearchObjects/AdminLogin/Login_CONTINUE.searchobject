@@ -1,0 +1,48 @@
+{
+	"originalcapturelocation": [
+		916,
+		702,
+		86,
+		20
+	],
+	"lastmodifieddate": 1788508262.654,
+	"createddate": 1788508262.654,
+	"name": "AdminLogin/Login_CONTINUE",
+	"lastfounddate": 1790663511.5050001,
+	"ocrcapturestring": "CONTINUE",
+	"lastfoundlocation": [
+		916,
+		702,
+		86,
+		20
+	],
+	"testlocationdata": [
+		{
+				"connectionportnum": 3389,
+				"properties": {
+					"CropRectangle": "[0,0,0,0]",
+					"Rotate": 0,
+					"Scale": "    1",
+					"HotSpot": "[43,10]",
+					"Tolerance": "_65",
+					"Discrepancy": "_0",
+					"SearchType": "Smoothed for Text"
+				},
+				"sutinfo": {
+					"type": "Unknown RDP"
+				},
+				"name": "AdminLogin/Login_CONTINUE.png",
+				"connectionname": "10.232.97.70",
+				"type": 1,
+				"connectionserverid": "10.232.97.70",
+				"capturerect": [
+					916,
+					702,
+					86,
+					20
+				],
+				"connectiontype": "RDP",
+				"capturedocrtext": "CONTINUE"
+			}
+	]
+}

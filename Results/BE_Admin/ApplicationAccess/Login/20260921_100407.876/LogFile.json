@@ -1,0 +1,113 @@
+{
+	"entries": [
+		{
+				"message": "Running BE_Admin/ApplicationAccess/Login.script",
+				"identifier": "START",
+				"timestamp": "2026-09-21 10:04:07.888 +0000"
+			},
+		{
+				"handlerName": "on_adminlogin",
+				"timestamp": "2026-09-21 10:04:08.945 +0000",
+				"scriptName": "BE_Admin/ApplicationAccess/Login.script",
+				"message": "found at (958, 531)",
+				"image": "(TEXT:\"CONTINUE TO SIGN IN\")",
+				"handlerLine": 3,
+				"identifier": "imagefound"
+			},
+		{
+				"handlerName": "on_adminlogin",
+				"timestamp": "2026-09-21 10:04:09.032 +0000",
+				"message": "at (958, 531)",
+				"scriptName": "BE_Admin/ApplicationAccess/Login.script",
+				"handlerLine": 4,
+				"identifier": "click"
+			},
+		{
+				"handlerName": "on_adminlogin",
+				"timestamp": "2026-09-21 10:04:11.332 +0000",
+				"scriptName": "BE_Admin/ApplicationAccess/Login.script",
+				"message": "found at (91, 200)",
+				"image": "(TEXT:\"Welcome\")",
+				"handlerLine": 5,
+				"identifier": "imagefound"
+			},
+		{
+				"handlerName": "on_adminlogin",
+				"timestamp": "2026-09-21 10:04:11.972 +0000",
+				"scriptName": "BE_Admin/ApplicationAccess/Login.script",
+				"message": "found at (91, 200)",
+				"image": "(TEXT:\"Welcome\")",
+				"handlerLine": 6,
+				"identifier": "waitfor"
+			},
+		{
+				"handlerName": "on_adminlogin",
+				"timestamp": "2026-09-21 10:04:11.977 +0000",
+				"message": "Benefit Estimator Application is launched",
+				"scriptName": "BE_Admin/ApplicationAccess/Login.script",
+				"handlerLine": 7,
+				"identifier": "LogSuccess"
+			},
+		{
+				"handlerName": "on_setcapturescreenpath",
+				"timestamp": "2026-09-21 10:04:12.181 +0000",
+				"message": "Screenshot folder cleared: folderPath",
+				"scriptName": "Utility/UtilityScritps.script",
+				"handlerLine": 27,
+				"identifier": "Log"
+			},
+		{
+				"handlerName": "on_setcapturescreenpath",
+				"timestamp": "2026-09-21 10:04:12.200 +0000",
+				"message": "Screenshot filename will be:",
+				"scriptName": "Utility/UtilityScritps.script",
+				"handlerLine": 32,
+				"identifier": "Log"
+			},
+		{
+				"handlerName": "on_setcapturescreenpath",
+				"timestamp": "2026-09-21 10:04:12.202 +0000",
+				"message": "Clicked on the Continue to Sign in Button_10-04-12 AM.png",
+				"scriptName": "Utility/UtilityScritps.script",
+				"handlerLine": 32,
+				"identifier": "Log"
+			},
+		{
+				"handlerName": "on_setcapturescreenpath",
+				"timestamp": "2026-09-21 10:04:12.357 +0000",
+				"scriptName": "Utility/UtilityScritps.script",
+				"message": "UserCapturedScreenshot",
+				"image": "C:/Users/contract_brekha/Documents/BenefitsEstimator.suite/Results/Screenshots/Clicked on the Continue to Sign in Button_10-04-12 AM.png.png",
+				"handlerLine": 36,
+				"identifier": "capturescreen"
+			},
+		{
+				"handlerName": "on_setcapturescreenpath",
+				"timestamp": "2026-09-21 10:04:12.365 +0000",
+				"message": "Screenshot saved to: C:\\Users\\contract_brekha\\Documents\\BenefitsEstimator.suite\\Results\\Screenshots\\/Clicked on the Continue to Sign in Button_10-04-12 AM.png.png",
+				"scriptName": "Utility/UtilityScritps.script",
+				"handlerLine": 38,
+				"identifier": "Log"
+			},
+		{
+				"handlerName": "on_adminlogin",
+				"timestamp": "2026-09-21 10:04:14.894 +0000",
+				"scriptName": "BE_Admin/ApplicationAccess/Login.script",
+				"message": "at (1067, 297)",
+				"image": "(TEXT:\"Configurations\")",
+				"handlerLine": 50,
+				"identifier": "click"
+			},
+		{
+				"message": "(Duration:\"7.057\", Errors:\"0\", Exceptions:\"0\", StartTime:\"2026-09-21 10:04:07 +0000\", Successes:\"1\", TestCase:\"BE_Admin/ApplicationAccess/Login.script\", Warnings:\"0\")",
+				"identifier": "EndTestCase",
+				"timestamp": "2026-09-21 10:04:14.948 +0000"
+			},
+		{
+				"message": "Execution Time 0:00:07 BE_Admin/ApplicationAccess/Login.script",
+				"identifier": "SUCCESS",
+				"timestamp": "2026-09-21 10:04:15.113 +0000"
+			}
+	],
+	"createdTimestamp": "2026-09-21 10:04:07.890 +0000"
+}

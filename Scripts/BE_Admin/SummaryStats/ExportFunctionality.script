@@ -1,0 +1,123 @@
+﻿(*CreatedBy: Anjaly     CreatedOn: 13-Jul-2026
+PeerReviewedBy:          PeerReviewedOn:
+Description: This handler helps to click on Export to file & Export as XLSX/CSV
+Pre-Conditions: 
+EditedBy:       EditedOn: 
+Usage: Run "BE_Admin/SummaryStats/ExportFunctionality".validateExportBtn *)
+"BE_Admin/SummaryStats/ExportFunctionality".clickExportToFileXlCSV "xlsx"
+"BE_Admin/SummaryStats/ExportFunctionality".validateExportIsXlCSV "xlsx"
+to clickExportToFileXlCSV typee
+	set the SearchRectangle to "Utility/UtilityScritps".ScreenPart("RightHalf")
+	Assert that ImageFound(text:"Export to File", waitFor:8,SearchRectangle: "Utility/UtilityScritps".ScreenPart("RightHalf"))
+	Click text:"Export to File"
+	if typee is "xlsx" then
+		Click text:"Export as XLSX", waitFor:90
+	else if typee is "csv" then
+		Click text:"Export as CSV", waitFor:90
+	end if
+	"Utility/UtilityScritps".SetCaptureScreenPath  "Exported the file", Global TestCaseName	
+	set the SearchRectangle to empty
+end clickExportToFileXlCSV
+
+(*CreatedBy: Arijit     CreatedOn: 13-Jul-2026
+PeerReviewedBy:          PeerReviewedOn:
+Description: This handler helps to validate the exported file format (.xlsx/.csv)
+Pre-Conditions: 
+EditedBy:       EditedOn: 
+Usage: Run "BE_Admin/SummaryStats/ExportFunctionality".validateExportBtn *)
+"BE_Admin/SummaryStats/ExportFunctionality".validateExportIsXlCSV "xlsx"
+to validateExportIsXlCSV typee
+	Try
+		set the SearchRectangle to "Utility/UtilityScritps".ScreenPart("TopHalf")
+		
+		TypeText controlKey,"j", 
+		
+		if ImageFound(text:"Downloads",caseSensitive:"yes") then
+			
+			put ImageRectangle(text:"Downloads", waitFor:160)+[48,50,200,85] into fileName
+			log fileName
+			put ReadText(fileName) into actualFileName
+			Log actualFileName
+			put ReadText(fileName) into actualFileName
+			set the SearchRectangle to empty
+			Log "Actual File Name"&& actualFileName
+			replace CR with "" in actualFileName
+			replace LF with "" in actualFileName
+			replace " " with "" in actualFileName
+			Log "Actual File Name2"&& actualFileName
+			
+			"Utility/UtilityScritps".SetCaptureScreenPath  "Downloads List Opened", Global TestCaseName
+			
+			if typee is "xlsx" then
+				
+				Assert that actualFileName ends with ".xlsx"
+			else if typee is "csv" then
+				Assert that actualFileName ends with ".csv"
+			end if
+			
+			"Utility/UtilityScritps".SetCaptureScreenPath "Downloaded the File", Global TestCaseName	
+			
+		else if ImageFound(text:"Download history",caseSensitive:"yes") then
+			
+			"Utility/UtilityScritps".SetCaptureScreenPath  "Downloads List Opened", Global TestCaseName
+			log "browser is chrome"
+			put ImageRectangle(text:"Download history", waitFor:20,caseSensitive:"yes")+[400,200,750,222] into fileName
+			set the SearchRectangle to fileName
+			put ReadText(fileName) into actualFileName
+			set the SearchRectangle to empty
+			
+			if typee is "xlsx" then
+				Assert that actualFileName ends with ".xlsx"
+			else if typee is "csv" then
+				Assert that actualFileName ends with ".csv"
+			end if
+			
+			"Utility/UtilityScritps".SetCaptureScreenPath  "Downloaded the File", Global TestCaseName	
+end if
+Catch theException
+"Utility/UtilityScritps".SetCaptureScreenPath  "Exporting the file failed !", Global TestCaseName	
+throw theException — re-throw the exception (if desired)
+End try
+
+end validateExportIsXlCSV
+
+(*CreatedBy: Anjaly     CreatedOn: 31-Aug-2026
+PeerReviewedBy:          PeerReviewedOn:
+Description: This handler helps to click on Export to file & Export as XLSX/CSV, and verify file name, and erify Export functionality
+Pre-Conditions: 
+EditedBy:       EditedOn: 
+Usage: Run "BE_Admin/SummaryStats/ExportFunctionality".validateExportBtn *)
+"BE_Admin/SummaryStats/ExportFunctionality".VerifyExport "xlsx"
+To VerifyExport typee,testcase,input
+
+	if testcase is "ExporttoFile" then
+		
+		"BE_Admin/SummaryStats/ExportFunctionality".clickExportToFileXlCSV typee
+		
+	Else if testcase is "Exportrecords" then
+		
+		"BE_Admin/SummaryStats/ExportFunctionality".clickExportToFileXlCSV typee
+		"BE_Admin/SummaryStats/ExportFunctionality".validateExportIsXlCSV typee
+		
+	Else if testcase is "filter" then
+		
+		"BE_Admin/SummaryStats/Filters".NavigateToFilters
+		"BE_Admin/SummaryStats/Filters".SelectStore input
+		"BE_Admin/SummaryStats/ExportFunctionality".clickExportToFileXlCSV typee
+		"BE_Admin/SummaryStats/ExportFunctionality".validateExportIsXlCSV typee
+		
+	end if
+	
+	
+	
+End VerifyExport
+
+
+
+
+
+
+
+
+
+

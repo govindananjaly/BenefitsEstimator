@@ -1,0 +1,435 @@
+﻿(*CreatedBy: Rekha B     CreatedOn: 21-Jul-2026
+PeerReviewedBy:          PeerReviewedOn:
+Description: This handler helps to open the Messages Tab
+Pre-Conditions: 
+EditedBy:       EditedOn: 
+Usage:"BE_Admin/Configurations/Configurations Tab".NavigateToMessages "Messages" *)
+To NavigateToMessages msg
+	Try
+		Click Text: msg
+		WaitFor 1min, Text:msg
+		Assert that ImageFound(text:msg,SearchRectangle:"Utility/UtilityScritps".ScreenPart("TopHalf")) 
+		"Utility/UtilityScritps".SetCaptureScreenPath "Messages Tab Clicked",Global TestCaseName
+	Catch theException
+		LogError "Failed Screen " & theException
+		"Utility/UtilityScritps".SetCaptureScreenPath  "Configurations >Messages tab failed to Load", Global TestCaseName
+		throw theException — re-throw the exception (if desired)
+	End try
+End NavigateToMessages
+
+"BE_Admin/Configurations/Messages".NavigateToMessages "Messages"
+
+(*CreatedBy: Rekha B     CreatedOn: 21-Jul-2026
+PeerReviewedBy:          PeerReviewedOn:
+Description: This handler helps to validate the Message tab Fields
+Pre-Conditions: 
+EditedBy:       EditedOn: 
+Usage:"BE_Admin/Configurations/Configurations Tab".BE_MessageVal*)
+To BE_MessageVal
+	Try
+		If ImageFound(text:"Benefits Estimator", waitFor:5) then
+			Assert that ImageFound(text:"Benefits Estimator",SearchRectangle:"Utility/UtilityScritps".ScreenPart("TopLeftQuadrant"))
+			LogSuccess "Benefits Estimator Name is shown"
+			Assert that ImageFound(text:"Title",SearchRectangle:"Utility/UtilityScritps".ScreenPart("TopLeftQuadrant"))
+			LogSuccess "Benefits Estimator Title is displayed on the screen"
+			Assert that ImageFound(text:"Default Page",SearchRectangle:"Utility/UtilityScritps".ScreenPart("TopLeftQuadrant"))
+			LogSuccess "Benefits Estimator Default Page Text is displayed on the screen"		//else if ImageFound(text:"Personal Summary", waitFor:5)	
+			Assert that ImageFound(text:"Personal Summary")
+			LogSuccess "Personal Summary is displayed on the screen"
+			Assert that ImageFound(text:"Title",SearchRectangle:"Utility/UtilityScritps".ScreenPart("BottomLeftQuadrant"))
+			LogSuccess "Personal Summary Title is displayed on the screen"
+			Assert that ImageFound(text:"Default Page",SearchRectangle:"Utility/UtilityScritps".ScreenPart("BottomLeftQuadrant"))
+			LogSuccess "Personal Summary Default Page Text is displayed on the screen"
+			"Utility/UtilityScritps".SetCaptureScreenPath "Benefit Estimator/Personal Summary Sections are shown", Global TestCaseName
+		end if
+	Catch theException
+		LogError "Failed Screen " & theException
+		"Utility/UtilityScritps".SetCaptureScreenPath "Benefit Estimator/Personal Summary Sections are failed to load", Global TestCaseName
+		throw theException — re-throw the exception (if desired)
+	End try
+End BE_MessageVal
+
+(*CreatedBy: Rekha B     CreatedOn:21-Jul-2026
+PeerReviewedBy:          PeerReviewedOn:
+Description: This handler to save the Benefit estimator Message form 
+Pre-Conditions: 
+EditedBy:       EditedOn: 
+Usage:"BE_Admin/Configurations/Messages".Save*)
+To Save
+	Try
+		ScrollWheelDown 15
+		MoveTo Text:"Save"
+		"Utility/UtilityScritps".SetCaptureScreenPath "Benefit Estimator message Tab Sections is saved", Global TestCaseName
+		Click ImageLocation(Text:"Save",waitFor:2,SearchRectangle:"Utility/UtilityScritps".ScreenPart("BottomRightQuadrant"))+[10,-20]
+	Catch theException
+		LogError "Failed Screen " & theException
+		"Utility/UtilityScritps".SetCaptureScreenPath "Benefit Estimator Sections is failed to Save", Global TestCaseName
+	End try
+End Save
+
+(*CreatedBy: Rekha B     CreatedOn:21-Jul-2026
+PeerReviewedBy:          PeerReviewedOn:
+Description: This handler to validate the Benefit estimator Title &Default page Data 
+Pre-Conditions: 
+EditedBy:       EditedOn: 
+Usage:"BE_Admin/Configurations/Messages".BEFields*)
+"BE_Admin/Configurations/Messages".BEFieldsData "Personal Summary"
+To BEFieldsData messages
+	Try
+		If  messages is  "Benefits Estimator"
+			Put ImageRectangle(ImageName:"Configurations/Messages/Img_BEIcon", waitFor:2) +[-120,-10,560,85]  into BETitle
+			put ReadText(BETitle) into defaultBE_Title
+			Log "The Benefits Estimator Title Data is:" &defaultBE_Title
+			
+			Put ImageRectangle(text:"Default Page", waitFor:2,SearchRectangle:"Utility/UtilityScritps".ScreenPart("TopLeftQuadrant")) +[0,0,1465,105]  into BEDefaultPage
+			put ReadText(BEDefaultPage) into beeDefaultPage
+			Log "The Benefit Estimator Default Data is:" &beeDefaultPage
+			
+		else If messages is "Personal Summary"
+			repeat 10 times
+				if ImageFound(Text:"Title") 
+					exit repeat
+				end if
+				ScrollWheelDown 10
+			end repeat	
+			Put ImageRectangle(text:"Title", waitFor:2,SearchRectangle:"Utility/UtilityScritps".ScreenPart("BottomLeftQuadrant")) +[0,0,460,125]  into BETitle
+			put ReadText(BETitle) into defaultBE_Title
+			Log defaultBE_Title
+			
+			Put ImageRectangle(text:"Default Page", waitFor:2,SearchRectangle:"Utility/UtilityScritps".ScreenPart("BottomLeftQuadrant")) +[0,0,1465,105]  into BEDefaultPage
+			put ReadText(BEDefaultPage) into beeDefaultPage
+			Log beeDefaultPage
+		else if messages is "Crew Member Benefits"
+			Assert that ImageFound(text:messages, IgnoreUnderscores:"Yes", caseSensitive:"Yes", IgnoreSpaces:"Yes", WaitFor:8)
+			repeat 10 times
+				if ImageFound(Text:"Crew Member Benefits") 
+					exit repeat
+				end if
+				ScrollWheelDown 30
+			end repeat	
+			WaitFor 5, Text:messages
+			--Assert that ImageFound(Text:messages,SearchRectangle:"Utility/UtilityScritps".ScreenPart("BottomRightQuadrant"))
+			Put ImageRectangle(text:messages, waitFor:2) +[-10,-10,80,10]  into appverion
+			set the SearchRectangle to appverion
+			put ReadText(appverion) into restrictedversion
+			Log "Useful Information Date Details : " & restrictedversion
+			"Utility/UtilityScritps".SetCaptureScreenPath "Application Version", Global TestCaseName
+			repeat 10 times
+				if ImageFound(Text:"Logout") 
+					exit repeat
+				end if
+				ScrollWheelUp 30
+			end repeat	
+		end if 
+	Catch theException
+		LogError "Failed Screen " & theException
+		"Utility/UtilityScritps".SetCaptureScreenPath "Benefit Estimator Sections is failed to Close", Global TestCaseName
+	End try
+End BEFieldsData
+
+(*CreatedBy: Rekha B     CreatedOn:31-Jul-2026
+PeerReviewedBy:          PeerReviewedOn:
+Description: This handler to edit the Benefits Estimator Title and Default Page Input data Message form 
+Pre-Conditions: 
+EditedBy:       EditedOn: 
+Usage:"BE_Admin/Configurations/Messages".EditBEMessageFields "Benefits Estimator", "Title","123Testing purpose@Createing!@#"*)
+
+"BE_Admin/Configurations/Messages".EditBEMessageFields "Benefits Estimator", "Default Page","123Testing purpose@Createing!@#"
+
+To EditBEMessageFields EditbeField,vardata
+	Put ImageRectangle(ImageName:"Configurations/Messages/Img_BEIcon", waitFor:2) +[-120,-10,560,85]  into BETitle
+	put ReadText(BETitle) into defaultBE_Title
+	Log "The Benefits Estimator Title Data is:" &defaultBE_Title
+	if EditbeField is "Title"
+		set the SearchRectangle to "Utility/UtilityScritps".ScreenPart("TopHalf")
+		click imagelocation(text:EditbeField)+[10,40]
+		Typetext controlKey, "a"
+		Typetext vardata
+		if ImageFound(text:"Please enter no more than 70 characters.", waitFor:2)
+			Log "Title maximum character is reached"
+			"Utility/UtilityScritps".SetCaptureScreenPath "Benefit Estimator Title", Global TestCaseName
+		end if 
+		set the SearchRectangle to []
+	else if EditbeField is "Default Page"
+		set the SearchRectangle to "Utility/UtilityScritps".ScreenPart("TopHalf")
+		click imagelocation(text:EditbeField)+[10,40]
+		Typetext controlKey, "a"
+		Typetext vardata
+		set the SearchRectangle to []
+		if ImageFound(text:"Please enter no more than 500 characters.", waitFor:2)
+			Log "Default is reached maximum character"
+			"Utility/UtilityScritps".SetCaptureScreenPath "Benefit Estimator Default Section", Global TestCaseName
+		else 
+			Log "Maximum characters is not reached and User can enter the data in :" &defaultBE_Title
+		end if 
+	end if
+End EditBEMessageFields
+
+(*CreatedBy: Rekha B     CreatedOn:31-Jul-2026
+PeerReviewedBy:          PeerReviewedOn:
+Description: This handler to edit the Personal Summary Title and Default Page Input data Message form 
+Pre-Conditions: 
+EditedBy:       EditedOn: 
+Usage:"BE_Admin/Configurations/Messages".EditPSMessageFields "Pursonal Summary", "Title","123Testing purpose@Createing!@#"*)
+"BE_Admin/Configurations/Messages".EditPSMessageFields "Personal Summary", "Default Page","123Testing purpose@Createing!@#"
+
+To EditPSMessageFields EditpsField,vardata
+	if EditpsField is "Title"
+		set the SearchRectangle to "Utility/UtilityScritps".ScreenPart("BottomHalf")
+		click imagelocation(text:EditpsField)+[10,40]
+		Typetext controlKey, "a"
+		Typetext vardata
+		if ImageFound(text:"Please enter no more than 70 characters.", waitFor:2)
+			Log "Title maximum character is reached"
+		else
+			Log "Title maximum character is not yet reached, user can continue to enter"
+		end if 
+		"Utility/UtilityScritps".SetCaptureScreenPath "Personal Summary Sections", Global TestCaseName
+		set the SearchRectangle to []
+	else if EditpsField is "Default Page"
+		set the SearchRectangle to "Utility/UtilityScritps".ScreenPart("BottomHalf")
+		click imagelocation(text:EditpsField)+[10,40]
+		Typetext controlKey, "a"
+		Typetext vardata
+		set the SearchRectangle to []
+		if ImageFound(text:"Please enter no more than 500 characters.", waitFor:2)
+			Log "Default is reached maximum character"
+		else 
+			Log "Default Page maximum character is not yet reached, user can continue to enter"
+		end if 
+		"Utility/UtilityScritps".SetCaptureScreenPath "Personal Summary Default Sections", Global TestCaseName
+	end if
+End EditPSMessageFields
+
+(*CreatedBy: Rekha B     CreatedOn:31-Jul-2026
+PeerReviewedBy:          PeerReviewedOn:
+Description: This handler to edit the Personal Summary Title and Default Page Input data Message form then Refresh and Validate the Data
+Pre-Conditions: 
+EditedBy:       EditedOn: 
+Usage:"BE_Admin/Configurations/Messages".*)
+
+"BE_Admin/Configurations/Messages".RefreshScreenThenValidation "Personal Summary"
+To RefreshScreenThenValidation messages
+	Try
+		If  messages is  "Benefits Estimator"
+			Put ImageRectangle(ImageName:"Configurations/Messages/Img_BEIcon", waitFor:2) +[-120,-10,560,85]  into BETitle
+			put ReadText(BETitle) into defaultBE_Title
+			Log "The Benefits Estimator Title Data is:" &defaultBE_Title
+			
+			Put ImageRectangle(text:"Default Page", waitFor:2,SearchRectangle:"Utility/UtilityScritps".ScreenPart("TopLeftQuadrant")) +[0,0,1465,105]  into BEDefaultPage
+			put ReadText(BEDefaultPage) into beeDefaultPage
+			Log "The Benefit Estimator Default Data is:" &beeDefaultPage
+			"Utility/UtilityScritps".SetCaptureScreenPath "Before Refresh the Screen", Global TestCaseName
+			"BE_Admin/ApplicationAccess/BrowserAccess".RefreshBrowser
+			WaitFor 1min,Text:"Configurations"
+			Put ImageRectangle(ImageName:"Configurations/Messages/Img_BEIcon", waitFor:2) +[-120,-10,560,85]  into BETitle1
+			put ReadText(BETitle1) into defaultBE_Title1
+			Log "The Benefits Estimator Title Data is:" &defaultBE_Title1
+			if defaultBE_Title is equal to defaultBE_Title1
+				LogSuccess "After Refresh the Application the Data is remains same"
+			else 
+				Log "Data is not equal"
+			end if	
+			"Utility/UtilityScritps".SetCaptureScreenPath "After Refresh the Screen", Global TestCaseName
+		else If messages is "Personal Summary"
+			repeat 10 times
+				if ImageFound(Text:"Title") 
+					exit repeat
+				end if
+				ScrollWheelDown 30
+			end repeat	
+			Put ImageRectangle(text:"Title", waitFor:2,SearchRectangle:"Utility/UtilityScritps".ScreenPart("BottomLeftQuadrant")) +[0,0,460,125]  into PSTitle
+			put ReadText(PSTitle) into defaultPS_Title
+			Log defaultPS_Title
+			
+			Put ImageRectangle(text:"Default Page", waitFor:2,SearchRectangle:"Utility/UtilityScritps".ScreenPart("BottomLeftQuadrant")) +[0,0,1465,105]  into BEDefaultPage
+			put ReadText(BEDefaultPage) into beeDefaultPage
+			Log beeDefaultPage
+			"Utility/UtilityScritps".SetCaptureScreenPath "Before Refresh the Screen", Global TestCaseName
+			"BE_Admin/ApplicationAccess/BrowserAccess".RefreshBrowser
+			WaitFor 1min,Text:"Configurations"
+			"Utility/UtilityScritps".SetCaptureScreenPath "After Refresh the Screen", Global TestCaseName
+			repeat 10 times
+				if ImageFound(Text:"Title") 
+					exit repeat
+				end if
+				ScrollWheelDown 30
+			end repeat	
+			Put ImageRectangle(text:"Title", waitFor:2,SearchRectangle:"Utility/UtilityScritps".ScreenPart("BottomLeftQuadrant")) +[0,0,460,125]  into PSTitle1
+			put ReadText(PSTitle1) into defaultPS_Title1
+			Log defaultPS_Title1
+			if defaultPS_Title is equal to defaultPS_Title1
+				LogSuccess "Before Refresh the Page and After Refresh the Page - All the Data remains same"
+			else 
+				LogError "Before Refresh the Page and After Refresh the Page - All the Data is not equal after refresh"
+			end if
+		end if 
+	Catch theException
+		LogError "Failed Screen " & theException
+		"Utility/UtilityScritps".SetCaptureScreenPath "Benefit Estimator Sections is failed to Close", Global TestCaseName
+	End try
+End RefreshScreenThenValidation
+
+(*CreatedBy: Rekha B     CreatedOn:21-Jul-2026
+PeerReviewedBy:          PeerReviewedOn:
+Description: This handler to PREVIEW the Benefit estimator Message form 
+Pre-Conditions: 
+EditedBy:       EditedOn: 
+Usage:"BE_Admin/Configurations/Messages".Preview "Preview"*)
+To Preview previewbtn
+	Try
+		repeat 10 times
+			if ImageFound(Text:"Save") 
+				exit repeat
+			end if
+			ScrollWheelDown 30
+		end repeat	
+		MoveTo Text:"Save"
+		"Utility/UtilityScritps".SetCaptureScreenPath "Preview the screen", Global TestCaseName
+		Click ImageLocation(Text:previewbtn,waitFor:2,SearchRectangle:"Utility/UtilityScritps".ScreenPart("BottomRightQuadrant"))
+	Catch theException
+		LogError "Failed Screen " & theException
+		"Utility/UtilityScritps".SetCaptureScreenPath "Benefit Estimator Sections is failed to Preview", Global TestCaseName
+	End try
+End Preview
+
+"BE_Admin/Configurations/Messages".Preview "PREVIEW"
+
+(*CreatedBy: Rekha B     CreatedOn:21-Jul-2026
+PeerReviewedBy:          PeerReviewedOn:
+Description: This handler to close preview the Benefit estimator Message form 
+Pre-Conditions: 
+EditedBy:       EditedOn: 
+Usage:"BE_Admin/Configurations/Messages".ClosePreview*)
+To ClosePreview
+	Try
+		MoveTo Text:"Close Preview"
+		"Utility/UtilityScritps".SetCaptureScreenPath "Preview Screen", Global TestCaseName
+		Click ImageLocation(Text:"Close Preview",waitFor:2,SearchRectangle:"Utility/UtilityScritps".ScreenPart("TopRightQuadrant"))+[10,-20]
+		Assert that ImageFound(text:"Configurations", waitFor:1min)
+		"Utility/UtilityScritps".SetCaptureScreenPath "After Close the Preview Screen", Global TestCaseName
+	Catch theException
+		LogError "Failed Screen " & theException
+		"Utility/UtilityScritps".SetCaptureScreenPath "Benefit Estimator Sections is failed to Close Preview", Global TestCaseName
+		throw theException — re-throw the exception (if desired)
+	End try
+End ClosePreview
+
+
+(*CreatedBy: Rekha B     CreatedOn:31-Jul-2026
+PeerReviewedBy:          PeerReviewedOn:
+Description: This handler to Validate the preview screen 
+Pre-Conditions: 
+EditedBy:       EditedOn: 
+Usage:"BE_Admin/Configurations/Messages".ClosePreview*)
+"BE_Admin/Configurations/Messages".PreviewMessage "Personal Summary"
+To PreviewMessage messages
+	Try
+		If  messages is  "Benefits Estimator"
+			Put ImageRectangle(ImageName:"Configurations/Messages/Img_BEIcon", waitFor:2) +[-130,0,1365,285]  into BETitle
+			put ReadText(BETitle) into defaultBE_Title
+			Log "The Benefits Estimator Title Data is:" &defaultBE_Title
+			
+			"BE_Admin/Configurations/Messages".Preview "PREVIEW"
+			
+			Put ImageRectangle(Text:"CLOSE PREVIEW", waitFor:2)+[-1250,0,-10,680] into BETitle1
+			put ReadText(BETitle1) into defaultBE_Title1
+			Log "The Benefits Estimator Close Preview is Visible and the data is:" &defaultBE_Title1
+			
+			if defaultBE_Title is equal defaultBE_Title1
+				LogSuccess "Both Benefits Estimate Data and Preview Data is matched"
+			else if defaultBE_Title is not contains defaultBE_Title1
+				LogWarning "Both Benefits Estimator data and Preview Data is not matched"
+				
+			end if
+		else If messages is "Personal Summary"
+			repeat 10 times
+				if ImageFound(Text:"Title") 
+					exit repeat
+				end if
+				ScrollWheelDown 30
+			end repeat	
+			Put ImageRectangle(text:"Title", waitFor:2,SearchRectangle:"Utility/UtilityScritps".ScreenPart("BottomLeftQuadrant")) +[0,0,1480,225]  into BETitle
+			put ReadText(BETitle) into defaultBE_Title
+			Log defaultBE_Title
+			
+			"BE_Admin/Configurations/Messages".Preview "PREVIEW"
+			repeat 10 times
+				if ImageFound(Text:"PREVIEW") 
+					exit repeat
+				end if
+				ScrollWheelDown 30
+			end repeat	
+			
+			Put ImageRectangle(ImageName:"Configurations/Messages/PreviewIcon", waitFor:2,SearchRectangle:"Utility/UtilityScritps".ScreenPart("Center")) +[0,0,850,620] into BETitle1
+			put ReadText(BETitle1) into defaultBE_Title1
+			Log "The Benefits Estimator Close Preview is Visible and the data is:" &defaultBE_Title1
+			
+			if defaultBE_Title is equal defaultBE_Title1
+				LogSuccess "Both Benefits Estimate Data and Preview Data is matched"
+			else if defaultBE_Title is not contains defaultBE_Title1
+				LogWarning "Both Benefits Estimator data and Preview Data is not matched"
+				
+			end if
+			repeat 10 times
+				if ImageFound(Text:"Configurations") 
+					exit repeat
+				end if
+				ScrollWheelUP 30
+			end repeat	
+		end if 
+	Catch theException
+		LogError "Failed Screen " & theException
+		"Utility/UtilityScritps".SetCaptureScreenPath "Benefit Estimator Preview Sections is failed to load", Global TestCaseName
+		throw theException — re-throw the exception (if desired)
+	End try
+End PreviewMessage
+
+//InProgress for exit the pview and 
+(*CreatedBy: Rekha B     CreatedOn:04-Aug-2026
+PeerReviewedBy:          PeerReviewedOn:
+Description: This handler to validate the text to enter the in the preview content text 
+Pre-Conditions: 
+EditedBy:       EditedOn: 
+Usage:"BE_Admin/Configurations/Messages".EditPreviewMessage "Personal Summary", "Test@123"*)
+
+"BE_Admin/Configurations/Messages".EditPreviewMessage "Personal Summary", "Test@123"
+To EditPreviewMessage PrevMsg,vardata
+	Try
+		If PrevMsg is "Benefits Estimator"
+			Put ImageRectangle(Text:"CLOSE PREVIEW", waitFor:2)+[-1250,0,-10,680] into BEData
+			put ReadText(BEData) into defaultBEData
+			Typetext text:defaultBEData
+			Typetext controlKey, "a"
+			Typetext vardata
+			Log "The Benefits Estimator Close Preview is Visible and the data is:" &defaultBEData
+			set the SearchRectangle to "Utility/UtilityScritps".ScreenPart("TopHalf")
+			
+			if defaultBEData is not equal vardata
+				Log "The Preview is Read-Only and not editable"
+			else
+				Log "The Preview is editable"
+			end if 
+			set the SearchRectangle to []
+		else if PrevMsg is "Personal Summary"
+			
+			ScrollWheelDown 6
+			Put ImageRectangle(ImageName:"Configurations/Messages/PreviewIcon", waitFor:2,SearchRectangle:"Utility/UtilityScritps".ScreenPart("Center")) +[0,0,850,620] into BETitle1
+			put ReadText(BETitle1) into defaultBE_Title1
+			Log "The Personal Summary Close Preview is Visible and the data is:" &defaultBE_Title1
+			set the SearchRectangle to "Utility/UtilityScritps".ScreenPart("TopHalf")
+			
+			if defaultBEData is not equal vardata
+				Log "The Preview is Read-Only and not editable"
+			else
+				Log "The Preview is editable"
+			end if 
+			set the SearchRectangle to []
+			ScrollWheelUp 6
+		end if 
+	Catch theException
+		LogError "Failed Screen " & theException
+		"Utility/UtilityScritps".SetCaptureScreenPath "Edit Preview is failed to load", Global TestCaseName
+		throw theException — re-throw the exception (if desired)
+	End try
+End EditPreviewMessage

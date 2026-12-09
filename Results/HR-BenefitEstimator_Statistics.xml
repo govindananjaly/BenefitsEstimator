@@ -1,0 +1,19 @@
+﻿<?xml version="1.0" encoding="UTF-8" ?>
+<statistics>
+ <script name="BE_Admin/ApplicationAccess/Login">
+  <LastStatus>Success</LastStatus>
+  <NumberOfRuns>1</NumberOfRuns>
+  <NumberOfFails>0</NumberOfFails>
+  <FirstRun>2026-09-21 10:04:07 +0000</FirstRun>
+  <LastRun>2026-09-21 10:04:07 +0000</LastRun>
+  <TotalTimeOnSuccess>7.070000</TotalTimeOnSuccess>
+ </script>
+ <script name="BE_Admin/Configurations/TextManagement">
+  <LastStatus>Failure</LastStatus>
+  <NumberOfRuns>1</NumberOfRuns>
+  <NumberOfFails>1</NumberOfFails>
+  <FirstRun>2026-08-06 11:50:55 +0000</FirstRun>
+  <LastRun>2026-08-06 11:50:55 +0000</LastRun>
+  <TotalTimeOnSuccess>0.000000</TotalTimeOnSuccess>
+ </script>
+</statistics>

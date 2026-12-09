@@ -1,0 +1,328 @@
+﻿
+(*CreatedBy: Anjaly G    CreatedOn: 07-Sept-2026
+PeerReviewedBy:          PeerReviewedOn:
+Description: This handler helps to open Login as Crew,Navigate to Personal Summary tab 
+Pre-Conditions: 
+EditedBy:       EditedOn: 
+Usage: "BE_Experience/PersonalSummary/PersonalSummaryValidate".NavigatePersonalSummary *)
+"BE_Experience/PersonalSummary/PersonalSummaryValidate".NavigatePersonalSummary
+To NavigatePersonalSummary
+	Try
+		set the SearchRectangle to "Utility/UtilityScritps".ScreenPart("TopHalf")
+		"Utility/UtilityScritps".SetCaptureScreenPath "New Hire available",Global TestCaseName
+		WaitFor 20, Text:"Personal Summary"
+		Click text:"Personal Summary", waitFor:10
+		"Utility/UtilityScritps".SetCaptureScreenPath "Personal Summary page  available",Global TestCaseName
+	Catch theException
+		LogError "Failed Screen " & theException
+		"Utility/UtilityScritps".SetCaptureScreenPath  "Personal Summary page failed to Load", Global TestCaseName
+		throw theException — re-throw the exception (if desired)
+	End try
+End NavigatePersonalSummary
+
+(*CreatedBy: Anjaly G    CreatedOn: 07-Sept-2026
+PeerReviewedBy:          PeerReviewedOn:
+Description: This handler helps to  verify Display Personal Summary Information Message
+Pre-Conditions: 
+EditedBy:       EditedOn: 
+Usage: "BE_Experience/PersonalSummary/PersonalSummaryValidate".DisplayMessage *)
+"BE_Experience/PersonalSummary/PersonalSummaryValidate".DisplayMessage
+To DisplayMessage
+	Try
+		set the SearchRectangle to "Utility/UtilityScritps".ScreenPart("TopHalf")
+		"Utility/UtilityScritps".SetCaptureScreenPath "New Hire available",Global TestCaseName
+		WaitFor 20, Text:"Personal Summary"
+		Click text:"Personal Summary", waitFor:10
+		
+		Assert that ImageFound(text:"This tool is for crew members hired prior to December",SearchRectangle:"Utility/UtilityScritps".ScreenPart("TopHalf")) 
+		
+		set the SearchRectangle to "Utility/UtilityScritps".ScreenPart("HorizontalMiddle")
+		Assert that ImageFound(text:"Here is a summary of your hours and credit ",SearchRectangle:"Utility/UtilityScritps".ScreenPart("HorizontalMiddle")) 
+		"Utility/UtilityScritps".SetCaptureScreenPath "Welcome message available",Global TestCaseName
+		
+		Assert that ImageFound(text:"Measurement Period dates",SearchRectangle:"Utility/UtilityScritps".ScreenPart("HorizontalMiddle")) 
+		"Utility/UtilityScritps".SetCaptureScreenPath "Welcome message available",Global TestCaseName
+		
+		Assert that ImageFound(text:"Hours worked",SearchRectangle:"Utility/UtilityScritps".ScreenPart("HorizontalMiddle")) 
+		"Utility/UtilityScritps".SetCaptureScreenPath "Welcome message available",Global TestCaseName
+		
+	Catch theException
+		LogError "Failed Screen " & theException
+		"Utility/UtilityScritps".SetCaptureScreenPath  "New Hire page failed to Load", Global TestCaseName
+		throw theException — re-throw the exception (if desired)
+	End try
+End DisplayMessage
+
+
+
+(*CreatedBy: Anjaly G    CreatedOn: 07-Sept-2026
+PeerReviewedBy:          PeerReviewedOn:
+Description: This handler helps to open Login as Crew and verify Display Personal Summary Emplyee Information
+Pre-Conditions: 
+EditedBy:       EditedOn: 
+Usage: Run"BE_Admin/NewHire/NewHireValidation".DisplayNewHire *)
+"BE_Experience/PersonalSummary/PersonalSummaryValidate".DisplayEmployeeInfo "Employee number","1099022"
+
+
+To DisplayEmployeeInfo fieldname,input
+	Try
+		
+		set the SearchRectangle to "Utility/UtilityScritps".ScreenPart("TopHalf")
+		"Utility/UtilityScritps".SetCaptureScreenPath "New Hire available",Global TestCaseName
+		WaitFor 120, Text:"Personal Summary"
+		Assert that ImageFound(text:"Name",SearchRectangle:"Utility/UtilityScritps".ScreenPart("HorizontalMiddle")) 
+		
+		Assert that ImageFound(text:"Date of hire",SearchRectangle:"Utility/UtilityScritps".ScreenPart("HorizontalMiddle")) 
+		
+		Assert that ImageFound(text:"Employee number",SearchRectangle:"Utility/UtilityScritps".ScreenPart("HorizontalMiddle")) 
+		
+		Assert that ImageFound(text:"Measurement period dates",SearchRectangle:"Utility/UtilityScritps".ScreenPart("HorizontalMiddle")) 
+		
+		set the SearchRectangle to "Utility/UtilityScritps".ScreenPart("HorizontalMiddle")
+		put ImageRectangle(text:fieldname, waitFor:160)+[0,-20,220,22] into fileName
+		log fileName
+		
+		put ReadText(fileName) into actualFileName
+		Log actualFileName
+		if actualFileName contains input then 
+			LogSuccess "Employee Information Validation Done successfully"
+		Else 
+			LogWarning "Employee Information Validation has failed"
+		end if
+		"Utility/UtilityScritps".SetCaptureScreenPath "Attachment available",Global TestCaseName
+	Catch theException
+		LogError "Failed Screen " & theException
+		"Utility/UtilityScritps".SetCaptureScreenPath  "Personal Summary page failed to Load", Global TestCaseName
+		throw theException — re-throw the exception (if desired)
+	End try
+End DisplayEmployeeInfo
+
+(*CreatedBy: Anjaly G    CreatedOn: 07-Sept-2026
+PeerReviewedBy:          PeerReviewedOn:
+Description: This handler helps to open Login as Crew and verify DisplayPersonalSummaryHours
+Pre-Conditions: 
+EditedBy:       EditedOn: 
+Usage: "BE_Experience/PersonalSummary/PersonalSummaryValidate".DisplayPersonalSummaryHours *)
+
+"BE_Experience/PersonalSummary/PersonalSummaryValidate".DisplayPersonalSummaryHours
+To DisplayPersonalSummaryHours
+	Try 
+		
+		set the SearchRectangle to "Utility/UtilityScritps".ScreenPart("BottomHalf")
+		"Utility/UtilityScritps".SetCaptureScreenPath "New Hire available",Global TestCaseName
+		WaitFor 120, Text:"Personal Summary"
+		Assert that ImageFound(text:"Hours worked",SearchRectangle:"Utility/UtilityScritps".ScreenPart("BottomHalf")) 
+		Assert that ImageFound(text:"Time Off Account hours",SearchRectangle:"Utility/UtilityScritps".ScreenPart("BottomHalf")) 
+		Assert that ImageFound(text:"Other hours",SearchRectangle:"Utility/UtilityScritps".ScreenPart("BottomHalf")) 
+		Assert that ImageFound(text:"Leave of absence credit",SearchRectangle:"Utility/UtilityScritps".ScreenPart("BottomHalf")) 
+		Assert that ImageFound(text:"Transitional duty credit",SearchRectangle:"Utility/UtilityScritps".ScreenPart("BottomHalf")) 
+		Assert that ImageFound(text:"Intermittent FMLA credit",SearchRectangle:"Utility/UtilityScritps".ScreenPart("BottomHalf")) 
+		Assert that ImageFound(text:"Total hours",SearchRectangle:"Utility/UtilityScritps".ScreenPart("BottomHalf")) 
+		"Utility/UtilityScritps".SetCaptureScreenPath "New Hire available",Global TestCaseName		
+		
+	Catch theException
+		LogError "Failed Screen " & theException
+		"Utility/UtilityScritps".SetCaptureScreenPath  "Personal Summary page failed to Load", Global TestCaseName
+		throw theException — re-throw the exception (if desired)
+	End try
+	
+End DisplayPersonalSummaryHours
+
+(*CreatedBy: Anjaly G    CreatedOn: 07-Sept-2026
+PeerReviewedBy:          PeerReviewedOn:
+Description: This handler helps to open Login as Crew and verify DisplayPersonalSummaryHours
+Pre-Conditions: 
+EditedBy:       EditedOn: 
+Usage: "BE_Experience/PersonalSummary/PersonalSummaryValidate".DisplayBenefitResult *)
+
+
+"BE_Experience/PersonalSummary/PersonalSummaryValidate".DisplayBenefitResult "Hours required for dental"
+"BE_Experience/PersonalSummary/PersonalSummaryValidate".DisplayBenefitResult "Status"
+To DisplayBenefitResult fieldname,input
+	Try 
+		ScrollWheelDown 5		
+		set the SearchRectangle to "Utility/UtilityScritps".ScreenPart("BottomHalf")
+		"Utility/UtilityScritps".SetCaptureScreenPath "Display Benefit Result available",Global TestCaseName
+		WaitFor 120, Text:"Results"
+		Assert that ImageFound(text:"Status",SearchRectangle:"Utility/UtilityScritps".ScreenPart("BottomHalf")) 
+		Assert that ImageFound(text:"Hours required for dental and vision",SearchRectangle:"Utility/UtilityScritps".ScreenPart("BottomHalf")) 
+		Assert that ImageFound(text:"Status",SearchRectangle:"Utility/UtilityScritps".ScreenPart("BottomHalf")) 
+		Assert that ImageFound(text:"Current Benefits",SearchRectangle:"Utility/UtilityScritps".ScreenPart("BottomHalf")) 
+		Assert that ImageFound(text:"Action",SearchRectangle:"Utility/UtilityScritps".ScreenPart("BottomHalf")) 
+		"Utility/UtilityScritps".SetCaptureScreenPath "Display Benefit Result fields available",Global TestCaseName		
+		
+	Catch theException
+		LogError "Failed Screen " & theException
+		"Utility/UtilityScritps".SetCaptureScreenPath  "Personal Summary page failed to Load", Global TestCaseName
+		throw theException — re-throw the exception (if desired)
+	End try
+	
+	
+	
+End DisplayBenefitResult
+
+(*CreatedBy: Anjaly G    CreatedOn: 07-Sept-2026
+PeerReviewedBy:          PeerReviewedOn:
+Description: This handler helps to open Login as Crew and verify Display Action Message for Current Medical, Dental and Vision Coverage for Crew Members
+Pre-Conditions: 
+EditedBy:       EditedOn: 
+Usage: Run  "BE_Experience/PersonalSummary/PersonalSummaryValidate".DisplayActionMsgMedical "Total hours",390 *)
+"BE_Experience/PersonalSummary/PersonalSummaryValidate".DisplayActionMsgMedical "Total hours",391,736
+To DisplayActionMsgMedical fieldname,input,input1
+	Try
+		ScrollWheelDown 3		
+		set the SearchRectangle to "Utility/UtilityScritps".ScreenPart("HorizontalMiddle")
+		"Utility/UtilityScritps".SetCaptureScreenPath "Display Benefit Result available",Global TestCaseName
+		put ImageRectangle(text:"Total hours", waitFor:160)+[100,-10,190,25] into fileName
+		log fileName
+		put ReadText(fileName) into actualValue
+		Log "Actual Value : " & actualValue
+		
+		if actualValue > input  then
+			Logsuccess "Dental & Vision Coverage available "
+			Assert that ImageFound(text:"No action required to maintain dental & vision coverage",SearchRectangle:"Utility/UtilityScritps".ScreenPart("BottomHalf")) 
+		End if
+		if actualValue > input and actualValue > input1 then
+			Logsuccess "Medical Dental & Vision Coverage available "
+			Assert that ImageFound(text:"No action required to maintain medical, dental and vision coverage",SearchRectangle:"Utility/UtilityScritps".ScreenPart("BottomHalf")) 
+		end if
+		
+		if actualValue < input  then
+			Logsuccess "No Coverage available "
+			Assert that ImageFound(text:"No action required",SearchRectangle:"Utility/UtilityScritps".ScreenPart("BottomHalf")) 
+		End if
+		
+		"Utility/UtilityScritps".SetCaptureScreenPath "Attachment available",Global TestCaseName
+		Catch theException
+		LogError "Failed Screen " & theException
+		"Utility/UtilityScritps".SetCaptureScreenPath  "Personal Summary page failed to Load", Global TestCaseName
+		throw theException — re-throw the exception (if desired)
+	End try
+End DisplayActionMsgMedical
+
+(*CreatedBy: Anjaly     CreatedOn: 27-Jul-2026
+PeerReviewedBy: Done         PeerReviewedOn: 
+Description: This handler verify Readonly, Editable functionality under Personal Summary> Results Page
+Pre-Conditions:
+EditedBy:       EditedOn:
+Usage: Run "BE_Experience/PersonalSummary/PersonalSummaryValidate".VerifyReadonlyEditablecolumn "Total hours","ABC" *)
+
+"BE_Experience/PersonalSummary/PersonalSummaryValidate".VerifyReadonlyEditablecolumn "Total hours",123
+to VerifyReadonlyEditablecolumn fieldname,input
+
+	Try 
+		ScrollWheelDown 3		
+		set the SearchRectangle to "Utility/UtilityScritps".ScreenPart("HorizontalMiddle")
+		"Utility/UtilityScritps".SetCaptureScreenPath "Display Benefit Result available",Global TestCaseName
+		put ImageRectangle(text:"Total hours", waitFor:2)+[0,30,150,70] into searchBarRect
+		click center of searchBarRect
+		TypeText controlKey,a
+		TypeText backspace
+		typeText inputvalue
+		typetext tabKey
+		
+		put ReadText(searchBarRect) into actualValue
+		Log actualValue
+		If typee is "readonly" then
+			Assert that input is not equal to actualValue
+			LogSuccess "Read Only Column Validation is successful"
+			"Utility/UtilityScritps".SetCaptureScreenPath "Read Only Column Validation is successful", Global TestCaseName
+		End if
+		
+		"Utility/UtilityScritps".SetCaptureScreenPath "Attachment available",Global TestCaseName
+	Catch theException
+		LogError "Failed Screen " & theException
+		"Utility/UtilityScritps".SetCaptureScreenPath  "Personal page failed to Load", Global TestCaseName
+		throw theException — re-throw the exception (if desired)
+	End try
+End VerifyReadonlyEditablecolumn
+
+(*CreatedBy: Anjaly G    CreatedOn: 07-Sept-2026
+PeerReviewedBy:          PeerReviewedOn:
+Description: This handler helps to open Login as Crew and verify DisplayActionMsgDental
+Pre-Conditions: 
+EditedBy:       EditedOn: 
+Usage: Run  "BE_Experience/PersonalSummary/PersonalSummaryValidate".DisplayActionMsgMedical "Total hours",390 *)
+"BE_Experience/PersonalSummary/PersonalSummaryValidate".DisplayActionMsgDental "Total hours",391,736
+To DisplayActionMsgDental fieldname,input,input1
+	Try
+		ScrollWheelDown 3		
+		set the SearchRectangle to "Utility/UtilityScritps".ScreenPart("HorizontalMiddle")
+		"Utility/UtilityScritps".SetCaptureScreenPath "Display Benefit Result available",Global TestCaseName
+		put ImageRectangle(text:"Total hours", waitFor:160)+[100,-10,190,25] into fileName
+		log fileName
+		put ReadText(fileName) into actualValue
+		Log "Actual Value : " & actualValue
+		
+		if actualValue < input  then
+			Logsuccess "No Coverage available "
+			Assert that ImageFound(text:"Dental & vision coverage will end on",SearchRectangle:"Utility/UtilityScritps".ScreenPart("BottomHalf")) 
+			Assert that ImageFound(text:"Dental & vision coverage will end on",SearchRectangle:"Utility/UtilityScritps".ScreenPart("BottomHalf")) 
+			Assert that ImageFound(text:"COBRA will be offered.",SearchRectangle:"Utility/UtilityScritps".ScreenPart("BottomHalf")) 
+			
+		End if
+		
+		"Utility/UtilityScritps".SetCaptureScreenPath "Attachment available",Global TestCaseName
+		Catch theException
+		LogError "Failed Screen " & theException
+		"Utility/UtilityScritps".SetCaptureScreenPath  "Personal Summary page failed to Load", Global TestCaseName
+		throw theException — re-throw the exception (if desired)
+	End try
+End DisplayActionMsgDental
+
+
+(*CreatedBy: Anjaly G   CreatedOn: 07-Sept-2026
+PeerReviewedBy:          PeerReviewedOn:
+Description: This handler helps to verify New Hire functionality
+Pre-Conditions: 
+EditedBy:       EditedOn: 
+Usage:"BE_Experience/NewHire/NewHireValidation".VerifyNewHire "WelcomeMsg"
+*)
+"BE_Experience/PersonalSummary/PersonalSummaryValidate".VerifyPersonalSummary "DisplayBenefitResult","Employee number","1099022"
+To VerifyPersonalSummary typee,fieldname,input,input1
+	Try 
+		"BE_Experience/PersonalSummary/PersonalSummaryValidate".NavigatePersonalSummary
+		if typee is "DisplayInformationMsg" then
+			
+			"BE_Experience/PersonalSummary/PersonalSummaryValidate".DisplayMessage
+			
+		Else if typee is "DisplayEmployeeInfo" then
+			
+			"BE_Experience/PersonalSummary/PersonalSummaryValidate".DisplayEmployeeInfo fieldname,input
+			
+		Else if typee is "DisplayPersonalSummaryHours" then	
+			
+			"BE_Experience/PersonalSummary/PersonalSummaryValidate".DisplayPersonalSummaryHours
+			
+		Else if typee is "DisplayBenefitResult" then
+			
+			"BE_Experience/PersonalSummary/PersonalSummaryValidate".DisplayBenefitResult fieldname
+			
+		Else if typee is "DisplayActionMsgMedical" then
+			
+			"BE_Experience/PersonalSummary/PersonalSummaryValidate".DisplayActionMsgMedical fieldname,input,input1
+			
+		Else if typee is "DisplayActionMsgDental" then
+			
+			"BE_Experience/PersonalSummary/PersonalSummaryValidate".DisplayActionMsgDental
+			
+		Else if typee is "readonly" then
+			
+			"BE_Experience/PersonalSummary/PersonalSummaryValidate".VerifyReadonlyEditablecolumn fieldname,input
+			
+		Else if typee is "DisplayActionMsgCrew" then
+			
+			"BE_Experience/PersonalSummary/PersonalSummaryValidate".ExitNewHire
+			
+		end if
+		
+	Catch theException
+		LogError "Failed Screen " & theException
+		"Utility/UtilityScritps".SetCaptureScreenPath  "Failed to enter field value", Global TestCaseName	
+	End try
+End VerifyPersonalSummary
+
+
+
+
+
